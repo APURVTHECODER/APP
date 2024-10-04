@@ -1,0 +1,6 @@
+<!-- res/drawable/green_background.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#00FF00" /> <!-- Green color, you can adjust the color code as needed -->
+    <corners android:radius="50dp"/>
+</shape>

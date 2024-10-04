@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "831838121830",
+    "firebase_url": "https://monetizemynotes-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "monetizemynotes",
+    "storage_bucket": "monetizemynotes.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831838121830:android:eaa378c146309fb130a2a7",
+        "android_client_info": {
+          "package_name": "com.example.salostop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA80MUec6dEtSKZ5Tt7Z_zw6iz-S4t30Wg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

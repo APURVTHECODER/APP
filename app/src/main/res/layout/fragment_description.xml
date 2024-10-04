@@ -1,0 +1,99 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6.50dp"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:padding="16dp">
+
+
+    <ImageButton
+    android:id="@+id/btnClose"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="end"
+    android:background="@android:color/transparent"
+    android:src="@drawable/baseline_close_24" />
+
+<com.google.android.material.textfield.TextInputLayout
+style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="10dp"
+android:layout_marginBottom="10dp"
+app:boxCornerRadiusBottomEnd="16.90dp"
+app:boxCornerRadiusTopEnd="16.90dp"
+app:boxCornerRadiusTopStart="16.90dp"
+app:boxCornerRadiusBottomStart="16.90dp"
+app:cursorColor="@color/ocean_blue"
+app:endIconMode="clear_text"
+app:hintTextColor="@color/black">
+
+<com.google.android.material.textfield.TextInputEditText
+    android:id="@+id/etProductTitle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:drawablePadding="9.10dp"
+    android:hint="Notes Title"
+    android:inputType="text"/>
+</com.google.android.material.textfield.TextInputLayout>
+
+<com.google.android.material.textfield.TextInputLayout
+style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginBottom="10dp"
+app:boxCornerRadiusBottomEnd="16.90dp"
+app:boxCornerRadiusTopEnd="16.90dp"
+app:boxCornerRadiusTopStart="16.90dp"
+app:boxCornerRadiusBottomStart="16.90dp"
+app:cursorColor="@color/ocean_blue"
+app:endIconMode="clear_text"
+app:hintTextColor="@color/black">
+
+<com.google.android.material.textfield.TextInputEditText
+    android:id="@+id/etProductCat"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:drawablePadding="9.10dp"
+    android:hint="Category"
+    android:inputType="text"/>
+</com.google.android.material.textfield.TextInputLayout>
+
+<com.google.android.material.textfield.TextInputLayout
+style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+android:layout_width="match_parent"
+android:layout_height="200dp"
+android:layout_marginBottom="10dp"
+app:boxCornerRadiusBottomEnd="16.90dp"
+app:boxCornerRadiusTopEnd="16.90dp"
+app:boxCornerRadiusTopStart="16.90dp"
+app:boxCornerRadiusBottomStart="16.90dp"
+app:cursorColor="@color/ocean_blue"
+app:endIconMode="clear_text"
+app:hintTextColor="@color/black">
+
+<com.google.android.material.textfield.TextInputEditText
+    android:id="@+id/etDescription"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:drawablePadding="9.10dp"
+    android:hint="Describe your notes in few points"
+    android:inputType="textMultiLine"
+    android:gravity="top|start"
+    android:scrollbars="vertical"/>
+</com.google.android.material.textfield.TextInputLayout>
+
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="horizontal"
+android:gravity="center">
+
+<!-- Add any additional buttons or content here -->
+
+</LinearLayout>
+
+    </LinearLayout>
