@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
-    id("kotlin-kapt")
     alias(libs.plugins.google.gms.google.services)
 }
 
@@ -62,7 +61,6 @@ dependencies {
     implementation("androidx.room:room-runtime:$room_version")
     annotationProcessor("androidx.room:room-compiler:$room_version")
 
-    kapt("androidx.room:room-compiler:$room_version")
     implementation("androidx.room:room-ktx:$room_version")
 
     //glide
@@ -91,6 +89,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth-api-phone:18.1.0")
     implementation("com.google.android.gms:play-services-auth:20.2.0")
     implementation("com.google.firebase:firebase-dynamic-links-ktx")
-
+    implementation("com.github.shobhitpuri:custom-google-signin-button:2.0.0")
 //    implementation("com.google.apis:google-api-services-playintegrity:v1-rev20220211-1.32.1")
 }

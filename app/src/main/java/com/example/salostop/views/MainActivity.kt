@@ -22,7 +22,9 @@ import com.example.salostop.viewmodels.FirstTimeInfoViewModel
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import kotlinx.coroutines.launch
 import android.content.Intent
+import com.example.salostop.gmail.GmailFragment
 import com.example.salostop.views.login.LoginActivity
+import com.example.salostop.views.onetimeinfo.FirstTimeActivity
 
 class MainActivity : AppCompatActivity() {
 
@@ -32,9 +34,14 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         if (!isUserAuthenticated()) {
             // Redirect to LoginActivity if not authenticated
-            startActivity(Intent(this, LoginActivity::class.java))
+            startActivity(Intent(this, GmailFragment::class.java))
             finish() // Call finish to prevent going back to this activity
             return // Exit this method
+        }
+        if(!userInfo()){
+            startActivity(Intent(this, FirstTimeActivity::class.java))
+            finish() // Call finish to prevent going back to this activity
+            return
         }
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -93,6 +100,11 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+    }
+    private fun userInfo(): Boolean {
+        // Check login status in SharedPreferences
+        val sharedPreferences = getSharedPreferences("appPrefs", MODE_PRIVATE)
+        return sharedPreferences.getBoolean("info", false)
     }
     public fun setupBackPressCallback() {
         val callback = object : OnBackPressedCallback(true) {

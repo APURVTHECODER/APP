@@ -3,6 +3,7 @@ package com.example.salostop.viewmodels
 import android.app.Activity
 import android.content.Context
 import android.util.Log
+import androidx.appcompat.app.AppCompatActivity.MODE_PRIVATE
 import androidx.core.net.toUri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -19,6 +20,7 @@ import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.storage.FirebaseStorage
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.tasks.await
 import java.util.concurrent.TimeUnit
 
 class AuthViewModel : ViewModel() {
@@ -39,13 +41,29 @@ class AuthViewModel : ViewModel() {
             _isCurrentUser.value = true
         }
     }
+    fun userInfo(context: Context, isLoggedIn: Boolean) {
+        val sharedPreferences = context.getSharedPreferences("appPrefs", Context.MODE_PRIVATE)
+        val editor = sharedPreferences.edit()
+        editor.putBoolean("info", isLoggedIn)
+        editor.apply()
+    }
     fun saveLoginState(context: Context, isLoggedIn: Boolean) {
         val sharedPreferences = context.getSharedPreferences("appPrefs", Context.MODE_PRIVATE)
         val editor = sharedPreferences.edit()
         editor.putBoolean("isLoggedIn", isLoggedIn)
         editor.apply()
     }
-
+//    suspend fun addUserInfoGoogle(user: User, email: String) {
+//        val token = Utils.getDeviceToken()
+//        val userInfoReference = databaseRef.child(user.uid!!)
+//        val userInfo = mapOf(
+//            "uid" to user.uid,
+//            "email" to email,
+//            "deviceToken" to token,
+//        )
+//        println("BCCCCCCCC"+email)
+//        userInfoReference.updateChildren(userInfo).await()
+//    }
     fun isUserLoggedIn(context: Context): Boolean {
         val sharedPreferences = context.getSharedPreferences("appPrefs", Context.MODE_PRIVATE)
         return sharedPreferences.getBoolean("isLoggedIn", false)
@@ -136,9 +154,12 @@ class AuthViewModel : ViewModel() {
 
     fun logout(context: Context) {
         // Clear the login state in SharedPreferences
+        Utils.getAuthInstance().signOut()
         saveLoginState(context, false)
         // Optionally, perform Firebase logout if needed
         // Utils.getAuthInstance().signOut()
     }
+
+
 
 }

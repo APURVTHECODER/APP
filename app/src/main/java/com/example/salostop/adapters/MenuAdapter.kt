@@ -2,6 +2,8 @@ package com.example.salostop.adapters;
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Filter
+import android.widget.Filterable
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -9,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.salostop.databinding.ItemMenuBinding
 import com.example.salostop.models.MenuItem;
 import com.example.salostop.models.NotesItem
+import java.util.Locale
 import kotlin.reflect.KFunction1
 
 
@@ -34,6 +37,7 @@ class MenuAdapter(
         fullList = items
         differ.submitList(items)
     }
+
     fun filterItems(selectedCategory: String) {
         val filteredList = when (selectedCategory) {
             "School Subjects" -> fullList.filter { it.title == "Middle School" || it.title == "High School" }

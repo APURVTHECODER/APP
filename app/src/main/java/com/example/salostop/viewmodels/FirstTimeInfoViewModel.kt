@@ -4,6 +4,7 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.example.salostop.models.Notes
+import com.google.android.gms.tasks.Task
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.storage.FirebaseStorage
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,24 +15,24 @@ class FirstTimeInfoViewModel : ViewModel() {
     private val _profileImageUrl = MutableStateFlow<String?>(null)
     val profileImageUrl = _profileImageUrl
 
-    fun uploadFileToStorage(uri: Uri, userUid: String, name: String, bio: String,number: String,deviceToken: String,domain: String,linkedin: String,about: String) {
-        val imageRef = storageRef.child("/uploads/$userUid.jpg") // Use UID for unique filename
+    fun uploadFileToStorage(uri: Uri, userUid: String, name: String, bio: String, number: String, deviceToken: String, domain: String, linkedin: String, about: String, email: String): Task<Uri> {
+        val imageRef = storageRef.child("/uploads/$userUid.jpg")
 
-        imageRef.putFile(uri)
-            .addOnSuccessListener {
-                imageRef.downloadUrl.addOnSuccessListener { downloadUri ->
-                    val profileImageUrl = downloadUri.toString()
-                    Log.d("Upload", "Profile image uploaded: $profileImageUrl")
-                    _profileImageUrl.value = profileImageUrl
-                    saveUserMetadata(userUid, profileImageUrl, name, bio,number,deviceToken,domain,linkedin,about) // Pass name and bio
-                }
+        return imageRef.putFile(uri).continueWithTask { task ->
+            if (!task.isSuccessful) {
+                throw task.exception ?: Exception("Upload failed")
             }
-            .addOnFailureListener { exception ->
-                Log.e("Upload", "Failed to upload profile image: ${exception.message}")
-            }
+            imageRef.downloadUrl // This returns a Task<Uri>
+        }.addOnSuccessListener { downloadUri ->
+            val profileImageUrl = downloadUri.toString()
+            Log.d("Upload", "Profile image uploaded: $profileImageUrl")
+            _profileImageUrl.value = profileImageUrl
+            saveUserMetadata(userUid, profileImageUrl, name, bio, number, deviceToken, domain, linkedin, about, email)
+        }
     }
 
-    private fun saveUserMetadata(userUid: String, profileImageUrl: String, name: String, bio: String,number: String,deviceToken: String,domain: String,linkedin: String,about: String) {
+
+    private fun saveUserMetadata(userUid: String, profileImageUrl: String, name: String, bio: String,number: String,deviceToken: String,domain: String,linkedin: String,about: String,email: String) {
         val userMetadata = mapOf(
             "bio" to bio, // Include profession
             "created" to System.currentTimeMillis().toString(), // Example of setting created timestamp
@@ -48,6 +49,7 @@ class FirstTimeInfoViewModel : ViewModel() {
             "domain" to domain,
             "linkedin" to linkedin,
             "about" to about,
+            "email" to email,
         )
 
         databaseRef.child(userUid).setValue(userMetadata)

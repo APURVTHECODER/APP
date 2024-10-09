@@ -1,8 +1,10 @@
 package com.example.salostop.views.account
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +19,8 @@ import com.bumptech.glide.request.RequestOptions
 import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.FragmentNotificationsBinding
+import com.example.salostop.gmail.GmailActivity
+import com.example.salostop.gmail.GmailFragment
 import com.example.salostop.viewmodels.AuthViewModel
 import com.example.salostop.viewmodels.NotificationsViewModel
 import com.example.salostop.views.MainActivity
@@ -30,6 +34,7 @@ class NotificationsFragment : Fragment() {
     private val selectedImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
             val userUid = Utils.getCurrentUserId() // Replace with actual user UID
+            showProgressBar()
             // Removed the checks for name and bio since they're no longer required
             viewModel.uploadFileToStorage(it, userUid) // Only pass the URI and user UID
             val intent = Intent(requireContext(), MainActivity::class.java)
@@ -46,6 +51,7 @@ class NotificationsFragment : Fragment() {
         viewModel = ViewModelProvider(this).get(NotificationsViewModel::class.java)
 
         val userUid = Utils.getCurrentUserId() // Replace with actual user UID
+        showProgressBar()
         viewModel.fetchUserProfile(userUid)
         observeUserProfile()
         setupLogoutButton() // Set up the logout button
@@ -53,7 +59,6 @@ class NotificationsFragment : Fragment() {
         editProfile()
         return binding.root
     }
-
     private fun editProfile() {
         binding.btnImage.setOnClickListener {
                 selectedImage.launch("image/*")
@@ -69,7 +74,7 @@ class NotificationsFragment : Fragment() {
     }
     private fun navigateToLogin() {
         // Start the LoginActivity
-        val intent = Intent(requireActivity(), LoginActivity::class.java)
+        val intent = Intent(requireActivity(), GmailActivity::class.java)
         startActivity(intent)
         requireActivity().finish() // Optionally finish the current activity
     }
@@ -87,9 +92,17 @@ class NotificationsFragment : Fragment() {
                     .load(it.profileImage)
                     .apply(RequestOptions().circleCrop()) // Use circleCrop without override
                     .into(binding.btnImage)
+                    hideProgressBar()
 
             }
         }
+    }
+    private fun showProgressBar() {
+        binding.progressBar.visibility = View.VISIBLE
+    }
+
+    private fun hideProgressBar() {
+        binding.progressBar.visibility = View.GONE
     }
 
 

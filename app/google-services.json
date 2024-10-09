@@ -13,7 +13,28 @@
           "package_name": "com.example.salostop"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "831838121830-4euqqtf8i1oratg968i0jv4n7f60t70v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.salostop",
+            "certificate_hash": "e6f1dd3c9369fff63e7013d8f20b411ad065f230"
+          }
+        },
+        {
+          "client_id": "831838121830-bqbku82mp7dlvido4q6l68u0sk7v4j3g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.salostop",
+            "certificate_hash": "ffb01cc6dedeb1917878aa6b8dcaaab440844ac2"
+          }
+        },
+        {
+          "client_id": "831838121830-1qqosiqulhsarltd6pj81k7j1rsj4fpo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA80MUec6dEtSKZ5Tt7Z_zw6iz-S4t30Wg"
@@ -21,7 +42,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "831838121830-1qqosiqulhsarltd6pj81k7j1rsj4fpo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

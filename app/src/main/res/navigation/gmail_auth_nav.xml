@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/gmail_auth_nav"
+    app:startDestination="@id/gmailFragment">
+
+    <fragment
+        android:id="@+id/gmailFragment"
+        android:name="com.example.salostop.gmail.GmailFragment"
+        android:label="GmailFragment" />
+</navigation>

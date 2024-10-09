@@ -1,6 +1,10 @@
 package com.example.salostop.views.explore
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,6 +25,11 @@ class HomeFragment : Fragment() {
     private lateinit var menuadapter: MenuAdapter
     private var menuItemsList: List<MenuItem> = emptyList()
     private val viewModel : MenuViewModel by viewModels()
+//    private var currentIndex = 0
+//    private val fullText = "What are you looking for today?"
+//    private var isAnimating = false
+//    private val handler = Handler(Looper.getMainLooper())
+    // Multiple emojis
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -30,8 +39,36 @@ class HomeFragment : Fragment() {
         binding =  FragmentHomeBinding.inflate(layoutInflater)
         bindingItem = ItemMenuBinding.inflate(layoutInflater)
         observeMenuItems()
+//        if (!isAnimating) { // Only start animation if it's not already running
+//            animateText()
+//        }
         return binding.root
     }
+//    private fun animateText() {
+//        binding.searchTitle.text = "" // Clear text initially
+//        currentIndex = 0
+//        isAnimating = true
+//        handler.post(object : Runnable {
+//            override fun run() {
+//                if (currentIndex < fullText.length) {
+//                    binding.searchTitle.append(fullText[currentIndex++].toString()) // Add next character
+//                    handler.postDelayed(this, 100) // Delay between each character
+//                } else {
+//                    // Reset and start over
+//                    handler.postDelayed({
+//                        animateText()
+//                    }, 500) // Delay before restarting
+//                }
+//            }
+//        })
+//    }
+//    override fun onDestroyView() {
+//        super.onDestroyView()
+//        isAnimating = false // Reset flag when view is destroyed
+//        handler.removeCallbacksAndMessages(null) // Stop any running animations
+//        binding.searchTitle.text = "" // Clear the text when fragment is destroyed
+//    }
+
     private fun observeMenuItems() {
         viewModel.menuItems.observe(viewLifecycleOwner) { items ->
             menuadapter = MenuAdapter(::onOrderItemViewClicked, "All")

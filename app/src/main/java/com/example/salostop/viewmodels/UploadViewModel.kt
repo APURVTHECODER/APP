@@ -5,6 +5,8 @@ import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import com.example.salostop.models.FileMetadata
+import com.google.android.gms.tasks.Task
+import com.google.android.gms.tasks.TaskCompletionSource
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
@@ -17,7 +19,22 @@ class UploadViewModel : ViewModel() {
     private val storage = FirebaseStorage.getInstance()
     private val database = FirebaseDatabase.getInstance()
 
-    fun uploadFileToStorage(context: Context, uri: Uri, userUid: String, noteId: String, title: String, category: String, desc: String, fileType: String,status: String,viewCount: Long, downloadCount: Long, likesCount: Long ,likedBy:HashMap<String,Boolean>) {
+    fun uploadFileToStorage(
+        context: Context,
+        uri: Uri,
+        userUid: String,
+        noteId: String,
+        title: String,
+        category: String,
+        desc: String,
+        fileType: String,
+        status: String,
+        viewCount: Long,
+        downloadCount: Long,
+        likesCount: Long,
+        likedBy: HashMap<String, Boolean>
+    ): Task<Uri> {
+
         // Determine the correct file extension based on the file type
         val fileExtension = when (fileType) {
             "PDF" -> ".pdf"
@@ -29,30 +46,51 @@ class UploadViewModel : ViewModel() {
                     mimeType?.startsWith("image/png") == true -> ".png"
                     else -> {
                         Log.e("Upload Error", "Unsupported image type: $mimeType")
-                        return // Exit if unsupported type
+                        return TaskCompletionSource<Uri>().apply {
+                            setException(Exception("Unsupported image type"))
+                        }.task
                     }
                 }
             }
             else -> {
                 Log.e("Upload Error", "Unsupported file type: $fileType")
-                return // Exit if unsupported type
+                return TaskCompletionSource<Uri>().apply {
+                    setException(Exception("Unsupported file type"))
+                }.task
             }
         }
 
         val fileRef = storage.reference.child("uploads/$userUid/$noteId$fileExtension")
 
-        fileRef.putFile(uri)
-            .addOnSuccessListener {
-                fileRef.downloadUrl.addOnSuccessListener { downloadUrl ->
-                    getUsername(userUid) { username ->
-                        saveFileMetadata(downloadUrl.toString(), noteId, userUid, title, category, desc, username,fileType,status, viewCount, downloadCount, likesCount,likedBy)
-                    }
-                }
+        return fileRef.putFile(uri).continueWithTask { task ->
+            if (!task.isSuccessful) {
+                throw task.exception ?: Exception("Upload failed")
             }
-            .addOnFailureListener { exception ->
-                Log.e("Upload Error", "Failed to upload file: ${exception.message}")
+            // Return the download URL as a Task<Uri>
+            fileRef.downloadUrl
+        }.addOnSuccessListener { downloadUrl ->
+            getUsername(userUid) { username ->
+                saveFileMetadata(
+                    downloadUrl.toString(),
+                    noteId,
+                    userUid,
+                    title,
+                    category,
+                    desc,
+                    username,
+                    fileType,
+                    status,
+                    viewCount,
+                    downloadCount,
+                    likesCount,
+                    likedBy
+                )
             }
+        }.addOnFailureListener { exception ->
+            Log.e("Upload Error", "Failed to upload file: ${exception.message}")
+        }
     }
+
 
 
     private fun saveFileMetadata(

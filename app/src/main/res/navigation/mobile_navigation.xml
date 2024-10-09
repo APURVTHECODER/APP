@@ -23,9 +23,6 @@
         <action
             android:id="@+id/action_navigation_notifications_to_noteStatusFragment"
             app:destination="@id/noteStatusFragment" />
-        <action
-            android:id="@+id/action_navigation_notifications_to_loginFragment2"
-            app:destination="@id/loginFragment2" />
     </fragment>
     <fragment
         android:id="@+id/notesFragment"
@@ -43,11 +40,6 @@
             android:id="@+id/action_noteStatusFragment_to_navigation_notifications"
             app:destination="@id/navigation_notifications" />
     </fragment>
-    <fragment
-        android:id="@+id/loginFragment2"
-        android:name="com.example.salostop.views.login.LoginFragment"
-        android:label="fragment_login"
-        tools:layout="@layout/fragment_login" />
     <fragment
         android:id="@+id/secondMenuFragment"
         android:name="com.example.salostop.views.explore.secondmenu.SecondMenuFragment"
@@ -79,5 +71,8 @@
         <action
             android:id="@+id/action_realUploadFragment_to_navigation_dashboard"
             app:destination="@id/navigation_dashboard" />
+        <action
+            android:id="@+id/action_realUploadFragment_to_navigation_home"
+            app:destination="@id/navigation_home" />
     </fragment>
 </navigation>

@@ -2,6 +2,8 @@ package com.example.salostop.views.upload
 
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.InputFilter
 import android.text.TextWatcher
@@ -23,6 +25,8 @@ import com.example.salostop.viewmodels.UploadViewModel
 
 class DashboardFragment : Fragment() {
     private lateinit var binding: FragmentRealUploadBinding
+//    private var currentIndex = 0
+//    private val fullText = "Click here to Upload"
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -30,11 +34,30 @@ class DashboardFragment : Fragment() {
     ): View {
         binding = FragmentRealUploadBinding.inflate(layoutInflater)
         upload()
+//        animateText()
         return binding.root
 
 
     }
-
+//    private fun animateText() {
+//        binding.upload.text = "" // Clear text initially
+//        currentIndex = 0
+//
+//        val handler = Handler(Looper.getMainLooper())
+//        handler.post(object : Runnable {
+//            override fun run() {
+//                if (currentIndex < fullText.length) {
+//                    binding.upload.append(fullText[currentIndex++].toString()) // Add next character
+//                    handler.postDelayed(this, 80) // Delay between each character
+//                } else {
+//                    // Reset and start over
+//                    handler.postDelayed({
+//                        animateText()
+//                    }, 500) // Delay before restarting
+//                }
+//            }
+//        })
+//    }
     private fun upload() {
         binding.addFileBtn.setOnClickListener {
             findNavController().navigate(R.id.action_navigation_dashboard_to_realUploadFragment)

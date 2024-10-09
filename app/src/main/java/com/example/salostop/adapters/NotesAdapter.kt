@@ -29,7 +29,6 @@
     import android.widget.TextView
     import android.widget.Filter
     import android.widget.Filterable
-    import com.example.salostop.FilterProducts
     import java.util.Locale
 
     class NotesAdapter(private val requireContext: Context, private val categoryName: String) : RecyclerView.Adapter<NotesAdapter.NotesAdapterViewHolder>(),
@@ -430,14 +429,6 @@
                 }
 
             })
-
-
-
-
-
-
-
-
 
 
         }
