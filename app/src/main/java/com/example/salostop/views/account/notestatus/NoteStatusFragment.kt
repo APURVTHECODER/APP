@@ -1,6 +1,8 @@
 package com.example.salostop.views.account.notestatus
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -40,13 +42,30 @@ class NoteStatusFragment : Fragment() {
             (activity as? MainActivity)?.showBottomNavigationView()
         }
     }
+    private fun searchProduct() {
+        binding.searchEt.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+            }
 
+            override fun onTextChanged(s: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                val query = s.toString().trim()
+
+                notesAdapter.filter?.filter(query)
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+
+            }
+
+        })
+    }
     private fun observeMenuItems() {
         viewModel.notesItems.observe(viewLifecycleOwner) { items ->
             notesAdapter = StatusAdapter(requireContext())
             notesItemsList = items
             binding.recyclerView.adapter=notesAdapter
             notesAdapter.submitFilteredList(notesItemsList)// Update the adapter
+            searchProduct()
         }
     }
     override fun onResume() {

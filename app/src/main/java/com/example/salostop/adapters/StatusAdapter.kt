@@ -8,6 +8,8 @@ import android.net.Uri
 import android.os.Environment
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.Filter
+import android.widget.Filterable
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -18,8 +20,11 @@ import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.ItemListStatusBinding
 import com.example.salostop.models.NotesItem
+import java.util.Locale
 
-class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<StatusAdapter.StatusAdapterViewHolder>() {
+class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<StatusAdapter.StatusAdapterViewHolder>(),
+    Filterable {
+    private lateinit var originalList:  ArrayList<NotesItem>
     private val diffUtil = object : DiffUtil.ItemCallback<NotesItem>() {
         override fun areItemsTheSame(oldItem: NotesItem, newItem: NotesItem): Boolean {
             return oldItem.title == newItem.title
@@ -34,6 +39,7 @@ class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<
 
     fun submitFilteredList(items: List<NotesItem>) {
         val filteredList = items.filter { it.uid == Utils.getCurrentUserId()}
+        originalList = filteredList as ArrayList<NotesItem>
         differ.submitList(filteredList)
     }
 
@@ -117,4 +123,30 @@ class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<
     }
 
     class StatusAdapterViewHolder(val binding: ItemListStatusBinding) : RecyclerView.ViewHolder(binding.root)
+
+    override fun getFilter(): Filter {
+        return object : Filter() {
+            override fun performFiltering(constraint: CharSequence?): FilterResults {
+                val result = FilterResults()
+                val query = constraint.toString().trim().uppercase(Locale.getDefault())
+
+                result.values = if (query.isEmpty()) {
+                    originalList // Return original list if no query
+                } else {
+                    originalList.filter {
+                        it.title?.uppercase(Locale.getDefault())?.contains(query) == true ||
+                                it.category?.uppercase(Locale.getDefault())?.contains(query) == true ||
+                                it.uploadedBy?.uppercase(Locale.getDefault())?.contains(query) == true ||
+                                it.type?.uppercase(Locale.getDefault())?.contains(query) == true
+                    }
+                }
+                result.count = (result.values as List<*>).size
+                return result
+            }
+
+            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
+                differ.submitList(results?.values as? List<NotesItem>)
+            }
+        }
+    }
 }
