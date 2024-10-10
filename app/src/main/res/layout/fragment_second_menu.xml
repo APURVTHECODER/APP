@@ -20,6 +20,31 @@
             app:titleTextColor="#FFFFFF"
             app:title="NEET"
             app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/searchCv"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_50sdp"
+            app:cardCornerRadius="@dimen/_10sdp"
+            app:cardUseCompatPadding="true"
+            app:layout_collapseMode="pin"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tbHomeFragment"
+            >
+
+            <EditText
+                android:id="@+id/searchEt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:drawableStart="@drawable/baseline_search_24"
+                android:drawablePadding="10dp"
+                android:gravity="center_vertical"
+                android:hint="Search"
+                android:padding="10dp"
+                android:textColorHint="@color/black" />
+
+        </com.google.android.material.card.MaterialCardView>
     </com.google.android.material.appbar.AppBarLayout>
     <RelativeLayout
         android:id="@+id/relativeLayout"

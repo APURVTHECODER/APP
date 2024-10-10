@@ -1,6 +1,8 @@
 package com.example.salostop.views.explore.secondmenu
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -55,7 +57,25 @@ class SecondMenuFragment : Fragment() {
             menuadapter.setItems(menuItemsList) // Set the full list initially
             // Filter items based on the selected category
             menuadapter.filterItems(categoryName)
+            searchProduct()
         }
+    }
+    private fun searchProduct() {
+        binding.searchEt.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                val query = s.toString().trim()
+
+                menuadapter.filter?.filter(query)
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+
+            }
+
+        })
     }
     private fun onOrderItemViewClicked(category: String){
 //        Utils.showToast(requireContext(),category)

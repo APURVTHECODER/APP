@@ -18,7 +18,8 @@ import kotlin.reflect.KFunction1
 class MenuAdapter(
     private val onOrderItemViewClicked: KFunction1<String, Unit>,
     private val categoryName: String
-) : RecyclerView.Adapter<MenuAdapter.MenuAdapterViewHolder>() {
+) : RecyclerView.Adapter<MenuAdapter.MenuAdapterViewHolder>() ,Filterable {
+    private lateinit var originalList:  ArrayList<MenuItem>
     private val diffUtil = object : DiffUtil.ItemCallback<MenuItem>(){
         override fun areItemsTheSame(oldItem: MenuItem, newItem: MenuItem): Boolean {
             return oldItem.title == newItem.title
@@ -33,10 +34,16 @@ class MenuAdapter(
     private var fullList: List<MenuItem> = emptyList() // Hold the complete list
 
     // Method to set the full list initially
+//    fun setItems(items: List<MenuItem>) {
+//        fullList = items
+//        differ.submitList(items)
+//    }
     fun setItems(items: List<MenuItem>) {
         fullList = items
+        originalList = ArrayList(items) // Initialize originalList here
         differ.submitList(items)
     }
+
 
     fun filterItems(selectedCategory: String) {
         val filteredList = when (selectedCategory) {
@@ -70,4 +77,28 @@ class MenuAdapter(
 
     // A simplified ViewHolder class for the adapter
     class MenuAdapterViewHolder(val binding: ItemMenuBinding) : RecyclerView.ViewHolder(binding.root)
+
+    override fun getFilter(): Filter {
+        return object : Filter() {
+            override fun performFiltering(constraint: CharSequence?): FilterResults {
+                val result = FilterResults()
+                val query = constraint.toString().trim().uppercase(Locale.getDefault())
+
+                result.values = if (query.isEmpty()) {
+                    originalList // Return original list if no query
+                } else {
+                    originalList.filter {
+                        it.title?.uppercase(Locale.getDefault())?.contains(query) == true
+                    }
+                }
+                result.count = (result.values as List<*>).size
+                return result
+            }
+
+            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
+                differ.submitList(results?.values as? List<MenuItem>)
+            }
+        }
+    }
+
 }
