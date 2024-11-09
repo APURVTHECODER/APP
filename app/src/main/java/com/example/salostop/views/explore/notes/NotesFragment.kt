@@ -3,15 +3,15 @@ package com.example.salostop.views.explore.notes
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.SearchView
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.example.salostop.LoadAd
 import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.adapters.NotesAdapter
@@ -19,11 +19,17 @@ import com.example.salostop.databinding.FragmentNotesBinding
 import com.example.salostop.models.NotesItem
 import com.example.salostop.viewmodels.NotesViewModel
 import com.example.salostop.views.MainActivity
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import kotlinx.coroutines.launch
 
-class NotesFragment : Fragment() {
+class NotesFragment : Fragment(), LoadAd {
     private lateinit var binding : FragmentNotesBinding
     private lateinit var notesAdapter: NotesAdapter
     private var notesItemsList: List<NotesItem> = emptyList()
+    private var mInterstitialAd: InterstitialAd? = null
     private val viewModel : NotesViewModel by viewModels()
     private lateinit var categoryName: String
     private lateinit var prev_categoryName: String
@@ -41,6 +47,13 @@ class NotesFragment : Fragment() {
         }
         binding.toolbar.title=categoryName
         onBackButton()
+
+        (activity as? MainActivity)?.showAd()
+        // Show the ad
+        (activity as MainActivity).setAdVisibility(true)
+
+        // Change ad position (for example, to center horizontally)
+        (activity as MainActivity).setAdPosition(-1.0f, 5.0f)
 
         return binding.root
     }
@@ -73,11 +86,13 @@ class NotesFragment : Fragment() {
 
     private fun observeMenuItems() {
         viewModel.notesItems.observe(viewLifecycleOwner) { items ->
-            notesAdapter = NotesAdapter(requireContext(), categoryName) // Pass categoryName
+            notesAdapter = NotesAdapter(requireContext(), categoryName,this) // Pass categoryName
             binding.recyclerView.adapter = notesAdapter
             notesAdapter.submitFilteredList(items) // Submit filtered list based on category
+            notesItemsList=items
             searchProduct()
         }
+
     }
     override fun onResume() {
         super.onResume()
@@ -89,6 +104,22 @@ class NotesFragment : Fragment() {
         super.onStart()
         // Set up the back press callback when the fragment is visible
         (activity as? MainActivity)?.setupBackPressCallback()
+    }
+
+    override fun loadAd() {
+        val adRequest = AdRequest.Builder().build()
+        InterstitialAd.load(requireContext(), "ca-app-pub-3940256099942544/1033173712", adRequest, object : InterstitialAdLoadCallback() {
+            override fun onAdFailedToLoad(adError: LoadAdError) {
+                mInterstitialAd = null
+                Log.d("MainActivity", "Ad failed to load: ${adError.message}")
+            }
+
+            override fun onAdLoaded(interstitialAd: InterstitialAd) {
+                mInterstitialAd = interstitialAd
+                // Optionally show the ad immediately or at a later time
+                mInterstitialAd?.show(requireActivity())
+            }
+        })
     }
 
 }

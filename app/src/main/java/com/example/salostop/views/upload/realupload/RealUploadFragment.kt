@@ -4,6 +4,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.OpenableColumns
 import android.text.Editable
 import android.text.InputFilter
 import android.text.TextWatcher
@@ -16,27 +17,50 @@ import android.widget.ProgressBar
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.FragmentDashboardBinding
+import com.example.salostop.notification.Notification
+import com.example.salostop.notification.NotificationApi
+import com.example.salostop.notification.NotificationData
 
 import com.example.salostop.viewmodels.UploadViewModel
 import com.example.salostop.views.MainActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 
 class RealUploadFragment : Fragment() {
     private lateinit var progressBar: ProgressBar
     private lateinit var binding: FragmentDashboardBinding
     private lateinit var viewModel: UploadViewModel
-    private var selectedImageUri: Uri? = null // Store selected image URI
+    private var selectedImageUri: Uri? = null
+    private lateinit var token: String// Store selected image URI
 
     // Image selection logic
     private val selectedImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
             selectedImageUri = it // Store the selected image URI
+            val pdfName = getFileName(it) // Get the file name
+            binding.pdf.text = pdfName
+            binding.pdf.visibility = View.VISIBLE
             // Optionally, you can display a preview of the image here
         }
+    }
+    private fun getFileName(uri: Uri): String {
+        var fileName: String? = null
+        val returnCursor = requireContext().contentResolver.query(uri, null, null, null, null)
+        returnCursor?.use {
+            val nameIndex = it.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            it.moveToFirst()
+            fileName = it.getString(nameIndex)+" file selected successfully!!"
+        }
+        return fileName ?: uri.lastPathSegment ?: "Unknown File"
     }
 
     override fun onCreateView(
@@ -47,10 +71,13 @@ class RealUploadFragment : Fragment() {
         binding = FragmentDashboardBinding.inflate(layoutInflater)
         viewModel = ViewModelProvider(this).get(UploadViewModel::class.java)
         onImageSelectClicked()
-
+        (activity as? MainActivity)?.hideAd()
         // Setting up the product types
         setupProductTypeDropdown()
             onBackButton()
+        lifecycleScope.launch {
+            token=Utils.getDeviceToken()
+        }
         // Set up upload button click listener
         binding.btnAddNotes.setOnClickListener { uploadDetails() }
         progressBar = binding.progressBar
@@ -78,18 +105,13 @@ class RealUploadFragment : Fragment() {
         val description = binding.etDescription.text.toString().trim()
 
         // Validate inputs
-        if (title.length < 10) {
-            Utils.showToast(requireContext(), "Title must contain at least 10 characters.")
+        if (title.length < 2) {
+            Utils.showToast(requireContext(), "Title must contain at least 2 characters.")
             return
         }
 
-        if (category.length < 2) {
-            Utils.showToast(requireContext(), "Category must contain at least 1 character.")
-            return
-        }
-
-        if (description.length < 25) {
-            Utils.showToast(requireContext(), "Description must contain at least 25 characters.")
+        if (description.length < 2) {
+            Utils.showToast(requireContext(), "Description must contain at least 2 characters.")
             return
         }
 
@@ -130,6 +152,8 @@ class RealUploadFragment : Fragment() {
             progressBar.visibility = View.GONE
             setInputFieldsEnabled(true)
             if (task.isSuccessful) {
+                    sendNotification(token,"Uploaded","Now spread it among your friends!!")
+
                 findNavController().navigate(R.id.action_realUploadFragment_to_navigation_home)
                 (activity as? MainActivity)?.showBottomNavigationView()
                 Utils.showToast(requireContext(), "Uploaded successfully!")
@@ -139,6 +163,28 @@ class RealUploadFragment : Fragment() {
             }
         }
     }
+    private fun sendNotification(rectoken: String, send: String, mess: String) {
+        lifecycleScope.launch(Dispatchers.IO) { // Switch to IO dispatcher for network operation
+            val notification = Notification(
+                message = NotificationData(
+                    token = rectoken,
+                    hashMapOf("title" to "$send", "body" to "$mess")
+                )
+            )
+
+            try {
+                val response = NotificationApi.create().sendNotification(notification).execute() // Synchronous call
+                if (response.isSuccessful) {
+                    Log.d("Notification", "Sent successfully!")
+                } else {
+                    Log.e("Notification", "Failed to send notification: ${response.errorBody()?.string()}")
+                }
+            } catch (e: Exception) {
+                Log.e("Notification", "Error sending notification: ${e.message}")
+            }
+        }
+    }
+
     private fun setInputFieldsEnabled(isEnabled: Boolean) {
         binding.etProductTitle.isEnabled = isEnabled
         binding.etProductType.isEnabled = isEnabled

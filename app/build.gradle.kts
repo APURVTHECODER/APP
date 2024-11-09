@@ -7,7 +7,17 @@ plugins {
 android {
     namespace = "com.example.salostop"
     compileSdk = 34
-
+    packagingOptions {
+        exclude("META-INF/DEPENDENCIES")
+        exclude("META-INF/LICENSE")
+        exclude("META-INF/LICENSE.txt")
+        exclude("META-INF/license.txt")
+        exclude("META-INF/NOTICE")
+        exclude("META-INF/NOTICE.txt")
+        exclude("META-INF/notice.txt")
+        exclude("META-INF/ASL2.0")
+        exclude("META-INF/*.kotlin_module")
+    }
     defaultConfig {
         applicationId = "com.example.salostop"
         minSdk = 26
@@ -20,7 +30,10 @@ android {
 
     buildTypes {
         release {
+            // Enables code shrinking, obfuscation, and optimization
+            // Enables resource shrinking
             isMinifyEnabled = false
+//            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -91,4 +104,9 @@ dependencies {
     implementation("com.google.firebase:firebase-dynamic-links-ktx")
     implementation("com.github.shobhitpuri:custom-google-signin-button:2.0.0")
 //    implementation("com.google.apis:google-api-services-playintegrity:v1-rev20220211-1.32.1")
+    implementation("com.google.android.gms:play-services-ads:23.3.0")
+
+
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
+    implementation("com.google.auth:google-auth-library-oauth2-http:1.19.0")
 }

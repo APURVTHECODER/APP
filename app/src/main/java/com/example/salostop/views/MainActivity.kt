@@ -1,8 +1,6 @@
 package com.example.salostop.views
 
-import android.content.Context
 import android.content.res.ColorStateList
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -19,19 +17,68 @@ import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.ActivityMainBinding
 import com.example.salostop.viewmodels.FirstTimeInfoViewModel
-import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import kotlinx.coroutines.launch
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.constraintlayout.widget.ConstraintLayout
+import com.example.salostop.LoadAd
+import com.example.salostop.gmail.GmailActivity
 import com.example.salostop.gmail.GmailFragment
-import com.example.salostop.views.login.LoginActivity
 import com.example.salostop.views.onetimeinfo.FirstTimeActivity
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize.BANNER
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.LoadAdError
+import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
+import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 
-class MainActivity : AppCompatActivity() {
-
+class MainActivity : AppCompatActivity(){
+//    , LoadAd
     private lateinit var binding: ActivityMainBinding
+//    private var mInterstitialAd: InterstitialAd? = null
     private val viewModel: FirstTimeInfoViewModel by viewModels()
+    private val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
+
+
+
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+            if (isGranted) {
+                // Permission granted, you can handle any post-permission logic here
+            } else {
+                // Permission denied, handle accordingly
+                Utils.showToast(this, "Notification permission denied.")
+            }
+        }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        val adView = AdView(this)
+        adView.adUnitId = "ca-app-pub-3940256099942544/9214589741" // Corrected the ad unit ID
+        adView.setAdSize(BANNER) // Ensure to import AdSize
+
+        // Replace ad container with new ad view.
+        binding.adcontainer.removeAllViews()
+        binding.adcontainer.addView(adView)
+
+
+        val backgroundScope = CoroutineScope(Dispatchers.IO)
+        backgroundScope.launch {
+            // Initialize the Google Mobile Ads SDK on a background thread.
+            MobileAds.initialize(this@MainActivity) {}
+        }
+
+        val adRequest = AdRequest.Builder().build()
+        adView.loadAd(adRequest)
         if (!isUserAuthenticated()) {
             // Redirect to LoginActivity if not authenticated
             startActivity(Intent(this, GmailFragment::class.java))
@@ -43,8 +90,7 @@ class MainActivity : AppCompatActivity() {
             finish() // Call finish to prevent going back to this activity
             return
         }
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+
         setStatusBarColor()
         val navView: BottomNavigationView = binding.navView
         val navHostFragment = supportFragmentManager.findFragmentById(R.id.activity_main) as NavHostFragment
@@ -69,14 +115,20 @@ class MainActivity : AppCompatActivity() {
             ),
             intArrayOf(colorSelected, colorUnselected) // Colors corresponding to the states
         )
-
         // Apply the ColorStateList to the bottom navigation view
         navView.itemIconTintList = colorStateList
         navView.itemTextColor = colorStateList
-
+//        Handler(Looper.getMainLooper()).postDelayed({
+//            loadAd() // Load ad after 5 seconds
+//        }, 5000)
         // ATTENTION: This was auto-generated to handle app links
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+                notificationPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
     }
-
 
     fun hideBottomNavigationView() {
         binding.navView.visibility = View.GONE
@@ -109,8 +161,9 @@ class MainActivity : AppCompatActivity() {
     public fun setupBackPressCallback() {
         val callback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+
                 val navController = findNavController(R.id.activity_main)
-                if (navController.currentDestination?.id == R.id.notesFragment || navController.currentDestination?.id == R.id.noteStatusFragment || navController.currentDestination?.id == R.id.secondMenuFragment || navController.currentDestination?.id == R.id.realUploadFragment) {
+                if (navController.currentDestination?.id == R.id.notesFragment || navController.currentDestination?.id == R.id.noteStatusFragment || navController.currentDestination?.id == R.id.secondMenuFragment || navController.currentDestination?.id == R.id.realUploadFragment || navController.currentDestination?.id == R.id.coinsFragment || navController.currentDestination?.id == R.id.bugFragment) {
                     showBottomNavigationView()
                     navController.popBackStack() // Navigate back
                 } else {
@@ -121,4 +174,23 @@ class MainActivity : AppCompatActivity() {
         }
         onBackPressedDispatcher.addCallback(this, callback)
     }
+    fun setAdVisibility(isVisible: Boolean) {
+        binding.adcontainer.visibility = if (isVisible) View.VISIBLE else View.GONE
+    }
+    fun hideAd() {
+        binding.adcontainer.visibility = View.GONE
+    }
+    fun showAd() {
+        binding.adcontainer.visibility = View.VISIBLE
+    }
+    fun setAdPosition(horizontalBias: Float, verticalBias: Float) {
+        val layoutParams = binding.adcontainer.layoutParams as ConstraintLayout.LayoutParams
+
+        // Set horizontal and vertical bias
+        layoutParams.horizontalBias = horizontalBias // between 0 (left) and 1 (right)
+        layoutParams.verticalBias = verticalBias; // between 0 (top) and 1 (bottom)
+
+        binding.adcontainer.layoutParams = layoutParams
+    }
+
 }

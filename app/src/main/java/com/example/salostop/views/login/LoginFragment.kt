@@ -1,5 +1,6 @@
 package com.example.salostop.views.login
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -23,7 +24,22 @@ class LoginFragment : Fragment() {
         binding = FragmentLoginBinding.inflate(layoutInflater)
         getUserNumber()
         onContinueButtonClick()
+        setupTermsClickListener()
         return binding.root
+    }
+    private fun setupTermsClickListener() {
+        binding.termsTextView.setOnClickListener {
+            showTermsDialog() // Show the dialog when terms are clicked
+        }
+    }
+    private fun showTermsDialog() {
+        val termsText = "Your terms and conditions go here."
+        AlertDialog.Builder(requireContext())
+            .setTitle("Terms and Conditions")
+            .setMessage(termsText)
+            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+            .create()
+            .show()
     }
     private fun onContinueButtonClick(){
         binding.btnContinue.setOnClickListener{

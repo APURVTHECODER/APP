@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.AsyncListDiffer
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
+import com.example.salostop.PdfViewerActivity
 import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.ItemListStatusBinding
@@ -57,9 +58,50 @@ class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<
 
 
             tvInfo.setOnClickListener {
-                showDialog(holder.binding.root.context, item.title, item.desc, item.linkedin, item.about)
+                showDialog(holder.binding.root.context, item.title, item.category, item.desc, item.nid)
             }
+            shareButton.setOnClickListener {
+                // Create the sharing intent
+                val shareIntent = Intent().apply {
+                    action = Intent.ACTION_SEND
+                    putExtra(Intent.EXTRA_TEXT,
+                        "Checkout Category: " + item.category + "\n" +
+                                "My Name is: " + item.uploadedBy + "\n" +
+                                "My Notes Title is: " + item.title + "\n" +
+                                "Check this out: https://salostop.page.link/MonetizeYourNotes\n")
+                    // Assuming item.link contains the URL
 
+                    type = "text/plain"
+                }
+                // Start the chooser to let the user select the messaging app
+                val chooser = Intent.createChooser(shareIntent, "Share via")
+                requireContext.startActivity(chooser)
+            }
+            holder.binding.watch.setOnClickListener {
+                val fileType = item.type // Get the type of the file from the item
+                val pdfUrl = item.downloadUrl // Get the actual URL
+                val intent = Intent(requireContext, PdfViewerActivity::class.java)
+
+                when (fileType) {
+                    "PDF" -> {
+                        // It's a PDF URL
+                        intent.putExtra("FILE_TYPE", "PDF")
+                        intent.putExtra("FILE_URL", pdfUrl)
+                    }
+                    "IMAGE" -> {
+                        // It's an image URL
+                        intent.putExtra("FILE_TYPE", "IMAGE")
+                        intent.putExtra("FILE_URL", pdfUrl)
+                    }
+                    else -> {
+                        // Handle unsupported file types if necessary
+                        Utils.showToast(requireContext, "Unsupported file type, sorry")
+                        return@setOnClickListener
+                    }
+                }
+
+                requireContext.startActivity(intent)
+            }
         }
     }
 
@@ -69,40 +111,56 @@ class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<
         val layout = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(32, 32, 32, 32)
-            setBackgroundColor(ContextCompat.getColor(context, R.color.black))
+            setBackgroundColor(getDialogBackgroundColor(context))
         }
 
         val titleTextView = TextView(context).apply {
-            text = title
+            text = "Title of my notes is $title"
             textSize = 20f
             setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD))
-            setTextColor(ContextCompat.getColor(context, R.color.white))
-            setPadding(0, 0, 0, 16)
+            setTextColor(getTitleTextColor(context))
+            setPadding(16, 16, 16, 16)
         }
         layout.addView(titleTextView)
 
         val messageTextView = TextView(context).apply {
-            text = message
+            text = "Category - $message"
             textSize = 16f
-            setTextColor(ContextCompat.getColor(context, R.color.white))
-            setPadding(0, 0, 0, 16)
+            setTextColor(getTitleTextColor(context))
+            setPadding(16, 16, 16, 16)
         }
         layout.addView(messageTextView)
-
-        val linkTextView = TextView(context).apply {
-            text = linkedin
-            setTextColor(ContextCompat.getColor(context, R.color.white))
+        val messageTextView2 = TextView(context).apply {
+            text = "About - $linkedin"
+            textSize = 16f
+            setTextColor(getTitleTextColor(context))
             setPadding(16, 16, 16, 16)
-            paint.isUnderlineText = true
-            setOnClickListener {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(linkedin))
-                context.startActivity(intent)
-            }
         }
-        layout.addView(linkTextView)
+        layout.addView(messageTextView2)
 
         builder.setView(layout)
         builder.create().show()
+    }
+
+    private fun getDialogBackgroundColor(context: Context): Int {
+        return if (isDarkMode(context)) {
+            ContextCompat.getColor(context, R.color.dialog_background_dark) // Dark background for dark mode
+        } else {
+            ContextCompat.getColor(context, R.color.dialog_background_light) // Light background for light mode
+        }
+    }
+
+    private fun getTitleTextColor(context: Context): Int {
+        return if (isDarkMode(context)) {
+            ContextCompat.getColor(context, R.color.dialog_text_dark) // White text for dark mode
+        } else {
+            ContextCompat.getColor(context, R.color.dialog_text_light) // Black text for light mode
+        }
+    }
+
+    private fun isDarkMode(context: Context): Boolean {
+        return (context.resources.configuration.uiMode and
+                android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
     }
 
     private fun downloadFile(url: String, type: String) {

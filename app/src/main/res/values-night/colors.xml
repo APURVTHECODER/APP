@@ -9,6 +9,8 @@
     <color name="white">#FFFFFF</color>
 
     <color name="black">#303943</color>
+    <color name="blackwhite">#CCCCCC</color>
+    <color name="hint">#CCCCCC</color>
     <color name="blue">#429BED</color>
     <color name="brown">#B1736C</color>
     <color name="grey">#303943</color>
@@ -26,14 +28,22 @@
     <color name="teal">#4FC1A6</color>
     <color name="yellow">#F6C747</color>
     <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
+    <color name="purple_700">#364F6B</color>
     <color name="real_grey">#526D82</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="purple_200">#FFBB86FC</color>
     <color name="ocean_blue">#1230AE</color>
     <color name="off_white">#F5EFFF</color>
+    <color name="dialog_background_light">#F2F2F2</color>
+    <color name="dialog_text_light">#000000</color>
+    <color name="dialog_link_light">#007BFF</color>
 
-
+    <!-- Dark Mode -->
+    <color name="dialog_background_dark">#121212</color>
+    <color name="dialog_text_dark">#FFFFFF</color>
+    <color name="dialog_link_dark">#4C9AFF</color> <!-- Lighter blue for dark theme -->
+    <color name="text_color_dark">#D3D3D3</color> <!-- Light gray color for dark theme -->
+    <color name="link_color_dark">#1E90FF</color> <!-- Lighter blue color for dark theme -->
 
 </resources>

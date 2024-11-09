@@ -18,6 +18,7 @@ import com.example.salostop.databinding.FragmentHomeBinding
 import com.example.salostop.databinding.ItemMenuBinding
 import com.example.salostop.models.MenuItem
 import com.example.salostop.viewmodels.MenuViewModel
+import com.example.salostop.views.MainActivity
 
 class HomeFragment : Fragment() {
     private lateinit var binding : FragmentHomeBinding
@@ -39,6 +40,7 @@ class HomeFragment : Fragment() {
         binding =  FragmentHomeBinding.inflate(layoutInflater)
         bindingItem = ItemMenuBinding.inflate(layoutInflater)
         observeMenuItems()
+    (activity as? MainActivity)?.showAd()
 //        if (!isAnimating) { // Only start animation if it's not already running
 //            animateText()
 //        }

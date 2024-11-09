@@ -32,6 +32,7 @@ class GmailActivity : AppCompatActivity() {
             return
         }
 
+
     }
     private fun setStatusBarColor(){
         window?.apply {

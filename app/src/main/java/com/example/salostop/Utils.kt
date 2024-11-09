@@ -1,6 +1,7 @@
 package com.example.salostop
 
 import android.content.Context
+import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.widget.Toast
@@ -40,6 +41,9 @@ object Utils
     }
     fun getCurrentUserId() : String{
         return FirebaseAuth.getInstance().currentUser?.uid.toString()
+    }
+    fun getEmailId(): String{
+        return FirebaseAuth.getInstance().currentUser?.email.toString()
     }
     fun generateRandomNoteId(length: Int = 10): String {
         val chars = ('a'..'z') + ('A'..'Z') + ('0'..'9')

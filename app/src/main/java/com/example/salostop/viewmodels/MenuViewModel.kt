@@ -17,11 +17,12 @@ class MenuViewModel : ViewModel() {
     private fun loadMenuItems() {
         // Hardcoded values
         _menuItems.value = listOf(
+            MenuItem("All Categories", 12),
+            MenuItem("Miscellaneous", 12),
             MenuItem("College Subjects", 12),
             MenuItem("School Subjects", 12),
             MenuItem("Competitive Exams", 12),
             MenuItem("Placement Help", 12),
-            MenuItem("Miscellaneous ", 12),
         )
     }
 }

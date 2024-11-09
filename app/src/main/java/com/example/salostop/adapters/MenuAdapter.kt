@@ -20,6 +20,7 @@ class MenuAdapter(
     private val categoryName: String
 ) : RecyclerView.Adapter<MenuAdapter.MenuAdapterViewHolder>() ,Filterable {
     private lateinit var originalList:  ArrayList<MenuItem>
+    private lateinit var filteredList: List<MenuItem>
     private val diffUtil = object : DiffUtil.ItemCallback<MenuItem>(){
         override fun areItemsTheSame(oldItem: MenuItem, newItem: MenuItem): Boolean {
             return oldItem.title == newItem.title
@@ -40,17 +41,19 @@ class MenuAdapter(
 //    }
     fun setItems(items: List<MenuItem>) {
         fullList = items
+        filteredList = items
         originalList = ArrayList(items) // Initialize originalList here
         differ.submitList(items)
     }
 
 
     fun filterItems(selectedCategory: String) {
-        val filteredList = when (selectedCategory) {
+        filteredList = when (selectedCategory) {
             "School Subjects" -> fullList.filter { it.title == "Middle School" || it.title == "High School" }
             "College Subjects" -> fullList.filter { it.title == "Engineering" || it.title == "Law" || it.title == "Medicine" || it.title == "Humanity" || it.title == "Management" || it.title == "Sciences"} // Adjust this condition based on actual titles
             "Competitive Exams" -> fullList.filter { it.title == "JEE" || it.title == "NEET" || it.title == "CLAT" || it.title == "CAT" || it.title == "UPSC" || it.title == "GMAT/GRE" || it.title == "GATE" || it.title == "TOEFL" || it.title == "DEFENCE"} // Adjust this condition based on actual titles
             "Placement Help" -> fullList.filter { it.title == "DSA/CODING" || it.title == "AI/ML" || it.title == "Full Stack" || it.title == "Data Analytics" || it.title == "Aptitude" || it.title == "Electronics core"} // Adjust this condition based on actual titles
+            "Miscellaneous" -> fullList.filter { it.title=="Other" }
             else -> fullList // No filtering
         }
         differ.submitList(filteredList)
@@ -85,9 +88,9 @@ class MenuAdapter(
                 val query = constraint.toString().trim().uppercase(Locale.getDefault())
 
                 result.values = if (query.isEmpty()) {
-                    originalList // Return original list if no query
+                    filteredList // Return original list if no query
                 } else {
-                    originalList.filter {
+                    filteredList.filter {
                         it.title?.uppercase(Locale.getDefault())?.contains(query) == true
                     }
                 }

@@ -6,13 +6,15 @@
     app:cardElevation="10.40dp"
     app:cardCornerRadius="13.00dp"
     android:background="@color/white"
+    android:backgroundTint="@color/white"
     android:layout_margin="32.50dp"
     >
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="87dp"
-        android:layout_margin="31.20dp">
+        android:layout_margin="31.20dp"
+        android:background="@color/white">
 
         <ProgressBar
             android:id="@+id/progressBar"
@@ -27,9 +29,9 @@
             android:id="@+id/tvMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Loading...."
+            android:text="Loading"
             android:textColor="@color/purple_700"
-            android:textSize="15.60sp"
+            android:textSize="16.60sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

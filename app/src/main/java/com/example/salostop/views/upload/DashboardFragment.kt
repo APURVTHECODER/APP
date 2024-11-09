@@ -22,6 +22,7 @@ import com.example.salostop.databinding.FragmentDashboardBinding
 import com.example.salostop.databinding.FragmentRealUploadBinding
 
 import com.example.salostop.viewmodels.UploadViewModel
+import com.example.salostop.views.MainActivity
 
 class DashboardFragment : Fragment() {
     private lateinit var binding: FragmentRealUploadBinding
@@ -34,6 +35,7 @@ class DashboardFragment : Fragment() {
     ): View {
         binding = FragmentRealUploadBinding.inflate(layoutInflater)
         upload()
+    (activity as? MainActivity)?.hideAd()
 //        animateText()
         return binding.root
 

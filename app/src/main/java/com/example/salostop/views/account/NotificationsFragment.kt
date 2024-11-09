@@ -1,7 +1,9 @@
 package com.example.salostop.views.account
 
+import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -9,6 +11,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -21,16 +24,20 @@ import com.example.salostop.Utils
 import com.example.salostop.databinding.FragmentNotificationsBinding
 import com.example.salostop.gmail.GmailActivity
 import com.example.salostop.gmail.GmailFragment
+import com.example.salostop.models.User
 import com.example.salostop.viewmodels.AuthViewModel
 import com.example.salostop.viewmodels.NotificationsViewModel
 import com.example.salostop.views.MainActivity
 import com.example.salostop.views.login.LoginActivity
+import com.example.salostop.views.onetimeinfo.FirstTimeActivity
+import com.example.salostop.views.onetimeinfo.FirstTimeActivityEdit
 
 class NotificationsFragment : Fragment() {
 
     private lateinit var binding: FragmentNotificationsBinding
     private lateinit var viewModel: NotificationsViewModel
     private val viewModelAuth: AuthViewModel by viewModels()
+    private lateinit var dummy: User
     private val selectedImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
             val userUid = Utils.getCurrentUserId() // Replace with actual user UID
@@ -52,13 +59,83 @@ class NotificationsFragment : Fragment() {
 
         val userUid = Utils.getCurrentUserId() // Replace with actual user UID
         showProgressBar()
+
+        (activity as? MainActivity)?.hideAd()
         viewModel.fetchUserProfile(userUid)
         observeUserProfile()
         setupLogoutButton() // Set up the logout button
         onMyUploadsClick()
         editProfile()
+        setupRedeemCoin()
+        editInfo()
+        setUpSupport()
+        reportBug()
         return binding.root
     }
+
+    private fun setUpSupport() {
+        binding.support.setOnClickListener {
+            // Show an AlertDialog when the 'eligible' icon is clicked
+            AlertDialog.Builder(requireContext())
+                .setTitle("Support Information")
+                .setMessage("Mail to connect.cxo@gmail.com for any further queries")
+                .setPositiveButton("OK") { dialog, _ ->
+                    dialog.dismiss()
+                }
+                .setCancelable(true) // Allow the dialog to be dismissed when clicking outside
+                .show()
+        }
+    }
+
+    private fun reportBug() {
+        binding.bug.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("name", dummy.name) // Replace "key_name" with your key and "YourStringValue" with the string you want to pass
+            }
+            findNavController().navigate(R.id.action_navigation_notifications_to_bugFragment,bundle)
+        }
+    }
+
+    private fun setupRedeemCoin() {
+        binding.coins.setOnClickListener {
+            val bundle = Bundle().apply {
+                putString("upi",dummy.upi)
+                putDouble("earnings",dummy.earnings)
+                putString("transaction", dummy.transaction)
+                putString("user_uid", dummy.uid)
+                putString("user_name", dummy.name)
+                putString("user_email", dummy.emailId)
+                putString("user_mobile_number", dummy.mobileNumber)
+                putString("verification", dummy.verificationStatus)
+                putString("eligibility", dummy.eligibility) // Replace "key_name" with your key and "YourStringValue" with the string you want to pass
+            }
+            findNavController().navigate(R.id.action_navigation_notifications_to_coinsFragment,bundle)
+        }
+    }
+
+    private fun editInfo() {
+        binding.editProfile.setOnClickListener {
+            val intent = Intent(requireActivity(), FirstTimeActivityEdit::class.java) // Replace EditInfoActivity with your target activity
+            val bundle = Bundle().apply {
+                putString("user_uid", dummy.uid)
+                putString("user_name", dummy.name)
+                putString("user_bio", dummy.bio)
+                putString("user_about", dummy.about)
+                putString("user_mobile_number", dummy.mobileNumber)
+                putString("user_linkedin", dummy.linkedin)
+                putString("user_domain", dummy.domain)
+                putString("user_uri", dummy.profileImage)
+                putString("user_email", dummy.emailId)
+                putString("upi", dummy.upi)
+
+
+            }
+            intent.putExtras(bundle)
+            startActivity(intent)
+        }
+    }
+
+
     private fun editProfile() {
         binding.btnImage.setOnClickListener {
                 selectedImage.launch("image/*")
@@ -81,13 +158,48 @@ class NotificationsFragment : Fragment() {
     private fun observeUserProfile() {
         viewModel.userProfile.observe(viewLifecycleOwner) { userProfile ->
             userProfile?.let {
+                dummy=userProfile
                 binding.name.text = it.name
-                binding.bio.text = it.bio
+//                binding.bio.text = it.bio
                 binding.num.text=it.mobileNumber
-                binding.upload.text= it.numofuploadedFiles.toString()
-                binding.earning.text= it.earnings.toString()
-                binding.download.text=it.downloadCount.toString()
+                // Function to format the number as "K" if greater than 1000
+                fun formatNumber(number: Int): String {
+                    return if (number >= 1000) {
+                        // Format the number to keep only the first digit and add "K"
+                        val formattedNumber = (number / 100).toFloat() / 10 // Keeps only one digit after the decimal
+                        "${formattedNumber}K"
+                    } else {
+                        number.toString() // Return the number as is if it's less than 1000
+                    }
+                }
+
+                // Function to format Double earnings with similar "K" logic
+                fun formatEarnings(earnings: Double): String {
+                    return if (earnings >= 1000) {
+                        // Format the earnings with one decimal place followed by "K"
+                        val formattedEarnings = (earnings / 100).toFloat() / 10
+                        "${formattedEarnings}K"
+                    } else {
+                        earnings.toString() // Return the earnings as is if less than 1000
+                    }
+                }
+
+// Set the formatted text for each view
+                binding.upload.text = formatNumber(it.numofuploadedFiles)
+                binding.earning.text = formatEarnings(it.earnings) // Use formatEarnings for Double
+                binding.download.text = formatNumber(it.downloadCount)
+
                 binding.link.text=it.linkedin
+                val verificationStatus = it.verificationStatus
+                val textView: TextView = binding.verification
+
+                when (verificationStatus) {
+                    "VERIFIED" -> textView.setTextColor(Color.parseColor("#46923c")) // Green color
+                    "NOT VERIFIED" ->  textView.setTextColor(Color.parseColor("#D21404"))
+                    else -> textView.setTextColor(Color.BLACK) // Default color for unexpected values
+                }
+
+                textView.text = verificationStatus
                 Glide.with(this)
                     .load(it.profileImage)
                     .apply(RequestOptions().circleCrop()) // Use circleCrop without override

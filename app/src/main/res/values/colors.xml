@@ -9,7 +9,9 @@
     <color name="white">#FFFFFF</color>
 
     <color name="black">#303943</color>
+    <color name="hint">#999999</color>
     <color name="blue">#D2E0FB</color>
+    <color name="blackwhite">#303943</color>
     <color name="brown">#B1736C</color>
     <color name="grey">#303943</color>
     <color name="indigo">#6C79DB</color>
@@ -33,7 +35,19 @@
     <color name="ocean_blue">#4F75FF</color>
     <color name="off_white">#F5EFFF</color>
     <color name="real_grey">#526D82</color>
+    <color name="dialog_background_light">#F2F2F2</color>
+    <color name="dialog_text_light">#000000</color>
+    <color name="dialog_link_light">#007BFF</color>
+    <color name="text_color_dark">#D3D3D3</color> <!-- Light gray color for dark theme -->
+    <color name="link_color_dark">#1E90FF</color> <!-- Lighter blue color for dark theme -->
+    <!-- Dark Mode -->
+    <color name="dialog_background_dark">#121212</color>
+    <color name="dialog_text_dark">#FFFFFF</color>
+    <color name="dialog_link_dark">#4C9AFF</color> <!-- Lighter blue for dark theme -->
+    <color name="text_color_light">#FFFFFF</color> <!-- White color for light theme -->
+    <color name="link_color_light">#007BFF</color> <!-- Blue color for links in light theme -->
 <!--    #FF3700B3-->
+    <!-- res/values/colors.xml -->
 
 
 

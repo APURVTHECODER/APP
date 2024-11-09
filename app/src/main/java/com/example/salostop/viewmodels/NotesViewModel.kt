@@ -19,7 +19,6 @@ class NotesViewModel : ViewModel() {
     init {
         loadNotesItems()
     }
-
     private fun loadNotesItems() {
         val reference = database.getReference("Files")
         val referenceUser = database.getReference("AllUsers").child("Users")

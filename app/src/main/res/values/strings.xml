@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MonetizeUrNotzz</string>
+    <string name="app_name">StudyMint</string>
     <string name="title_home">Explore</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="in_progress">In progress…</string>
@@ -40,7 +40,7 @@
         <item>Aptitude</item>
         <item>CAT</item>
         <item>CLAT</item>
-        <item>DATA Analytics</item>
+        <item>Data Analytics</item>
         <item>DEFENCE</item>
         <item>DEFENCE</item>
         <item>DSA/CODING</item>
@@ -61,6 +61,7 @@
         <item>Sciences</item>
         <item>TOEFL</item>
         <item>UPSC</item>
+        <item>Other</item>
     </string-array>
 
 </resources>

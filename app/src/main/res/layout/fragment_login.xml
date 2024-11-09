@@ -84,6 +84,7 @@
                 app:cornerRadius="10.40dp"/>
 
             <TextView
+                android:id="@+id/termsTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -93,7 +94,9 @@
                 android:text="By clicking, I accept the Terms &amp; Conditions and Privacy Policy."
                 android:textStyle="bold"
                 android:textSize="@dimen/_10sdp"
-                android:gravity="center"/>
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"/>
         </LinearLayout>
     </ScrollView>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

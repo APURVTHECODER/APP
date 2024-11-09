@@ -1,13 +1,21 @@
     package com.example.salostop.adapters;
 
+    import android.annotation.SuppressLint
     import android.app.DownloadManager
     import android.content.Context
     import android.content.Intent
     import android.graphics.Typeface
     import android.net.Uri
     import android.os.Environment
+    import android.text.SpannableString
+    import android.text.Spanned
+    import android.text.method.LinkMovementMethod
+    import android.text.style.ClickableSpan
+    import android.text.style.ForegroundColorSpan
+    import android.text.style.UnderlineSpan
     import android.util.Log
     import android.view.LayoutInflater
+    import android.view.View
     import android.view.ViewGroup
     import androidx.core.content.ContextCompat
     import androidx.recyclerview.widget.AsyncListDiffer
@@ -29,88 +37,115 @@
     import android.widget.TextView
     import android.widget.Filter
     import android.widget.Filterable
+    import androidx.transition.Visibility
+    import com.example.salostop.LoadAd
+    import kotlinx.coroutines.CoroutineScope
+    import kotlinx.coroutines.Dispatchers
+    import kotlinx.coroutines.Job
+    import kotlinx.coroutines.delay
+    import kotlinx.coroutines.launch
     import java.util.Locale
-
-    class NotesAdapter(private val requireContext: Context, private val categoryName: String) : RecyclerView.Adapter<NotesAdapter.NotesAdapterViewHolder>(),
+    class NotesAdapter(private val requireContext: Context, private val categoryName: String,private val adLoader: LoadAd) : RecyclerView.Adapter<NotesAdapter.NotesAdapterViewHolder>(),
         Filterable {
 
         private lateinit var originalList:  ArrayList<NotesItem>
+
         private val diffUtil = object : DiffUtil.ItemCallback<NotesItem>(){
 
     override fun areItemsTheSame(oldItem: NotesItem, newItem: NotesItem): Boolean {
-        return oldItem.title == newItem.title
+        return oldItem.nid == newItem.nid
     }
-
     override fun areContentsTheSame(oldItem: NotesItem, newItem: NotesItem): Boolean {
         return oldItem == newItem
     }
-
         }
     val differ = AsyncListDiffer(this,diffUtil)
         // New method to submit filtered list
+        private var debounceJob: Job? = null
+
         fun submitFilteredList(items: List<NotesItem>) {
-//            originalList = ArrayList(items) // Store the complete list for filtering
-            val filteredList = items.filter { it.category == categoryName && it.status == "ACCEPTED" }
-            originalList = filteredList as ArrayList<NotesItem>
-            differ.submitList(filteredList)
+            debounceJob?.cancel() // Cancel any previous debounce job
+
+            debounceJob = CoroutineScope(Dispatchers.Main).launch {
+                delay(100) // Delay to wait for the final data to settle (adjust time as needed)
+
+                val filteredList = items.filter { it.category == categoryName && it.status == "ACCEPTED" }
+                val matchingItem = items.find { it.category == categoryName }
+
+                // Only show one Toast message
+                if (matchingItem == null) {
+                    Utils.showToast(requireContext, "Nothing found in this category be the first one and help others!!")
+                }
+                originalList = filteredList as ArrayList<NotesItem>
+                differ.submitList(filteredList)
+            }
         }
-
-
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotesAdapterViewHolder {
         return NotesAdapterViewHolder(ItemPokemonBinding.inflate(LayoutInflater.from(parent.context) , parent, false))
     }
-
     override fun onBindViewHolder(holder: NotesAdapterViewHolder, position: Int) {
         // Accessing the item directly
         val item = differ.currentList[position]
-
         holder.binding.apply {
             textViewName.text = item.title
             textViewType1.text = item.category
             textViewType2.text = item.uploadedBy
-            likesCount.text = item.likesCount.toString()
-            viewCount.text = item.viewCount.toString()
-            downloadCount.text = item.downloadCount.toString()
+            // Function to format the number as "K" if greater than 1000
+            fun formatNumber(number: Long): String {
+                return if (number >= 1000) {
+                    // Format the number to keep only the first digit and add "K"
+                    val formattedNumber = (number / 100).toFloat() / 10 // Keeps only one digit after the decimal
+                    "${formattedNumber}K"
+                } else {
+                    number.toString() // Return the number as is if it's less than 1000
+                }
+            }
+            likesCount.text = formatNumber(item.likesCount)
+            viewCount.text = formatNumber(item.viewCount)
+            downloadCount.text = formatNumber(item.downloadCount)
             shareButton.setOnClickListener {
                 // Create the sharing intent
                 val shareIntent = Intent().apply {
                     action = Intent.ACTION_SEND
-                    putExtra(Intent.EXTRA_TEXT, "Check this out: https://salostop.page.link/MonetizeYourNotes") // Assuming item.link contains the URL
+                    putExtra(Intent.EXTRA_TEXT,
+                            "Checkout Category: " + categoryName + "\n" +
+                            "My Name is: " + item.uploadedBy + "\n" +
+                            "My Notes Title is: " + item.title + "\n" +
+                                    "Check this out: https://salostop.page.link/MonetizeYourNotes\n")
+                    // Assuming item.link contains the URL
+
                     type = "text/plain"
                 }
                 // Start the chooser to let the user select the messaging app
                 val chooser = Intent.createChooser(shareIntent, "Share via")
                 requireContext.startActivity(chooser)
             }
-
             Glide.with(imageViewName.context)
                 .load(item.imageUrl)
                 .circleCrop()
                 .into(imageViewName)
         }
-
-        // Handle likes and views
         checkUserLiked(item.uid, item.nid, holder)
         holder.binding.likeButton.setOnClickListener {
             toggleLike(item.nid,   holder,item.uid)
         }
         holder.binding.imageViewName.setOnClickListener {
-            showDialog(holder.binding.root.context, item.bio,item.domain,item.linkedin,item.about)
+            showDialog(holder.binding.root.context, item.bio,item.uploadedBy,item.linkedin,item.about)
         }
         holder.binding.infoButton.setOnClickListener {
-            showDialog(holder.binding.root.context, item.title, item.desc, item.linkedin, item.about)
+            showDialogOther(holder.binding.root.context, item.title, item.category, item.desc, item.nid)
         }
-
         holder.binding.downloadButton.setOnClickListener {
+            adLoader.loadAd()
             incrementCount("downloadCount", item.nid,item.uid)
             downloadFile(item.downloadUrl,item.type)
         }
         holder.binding.view.setOnClickListener {
+            adLoader.loadAd()
             incrementCount("viewCount", item.nid,item.uid)
             val fileType = item.type // Get the type of the file from the item
             val pdfUrl = item.downloadUrl // Get the actual URL
             val intent = Intent(requireContext, PdfViewerActivity::class.java)
-
             when (fileType) {
                 "PDF" -> {
                     // It's a PDF URL
@@ -128,13 +163,10 @@
                     return@setOnClickListener
                 }
             }
-
             requireContext.startActivity(intent)
         }
-
-
     }
-        private fun showDialog(
+        private fun showDialogOther(
             context: Context,
             title: String,
             message: String,
@@ -143,78 +175,149 @@
         ) {
             // Create the AlertDialog builder
             val builder = androidx.appcompat.app.AlertDialog.Builder(context)
-
-            // Create a LinearLayout to hold the dialog's content
             val layout = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(32, 32, 32, 32) // Padding for the entire layout
-                setBackgroundColor(ContextCompat.getColor(context, R.color.black)) // Set background color
+                setBackgroundColor(getDialogBackgroundColor(context)) // Set background color dynamically based on theme
             }
-
-            // Title TextView
+            val titleTextView = TextView(context).apply {
+                text = "Title - $title"
+                textSize = 20f
+                setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD)) // Use a custom font
+                setTextColor(getTitleTextColor(context)) // Set text color dynamically based on theme
+                setPadding(16, 16, 16, 16) // Padding for spacing
+            }
+            layout.addView(titleTextView)
+            val messageTextView = TextView(context).apply {
+                text = "Category - $message"
+                textSize = 16f // Slightly larger text size for better readability
+                setTextColor(getTextColor(context)) // Set text color dynamically based on theme
+                setPadding(16, 16, 16, 16) // Padding for spacing
+            }
+            layout.addView(messageTextView)
+            val messageTextView2 = TextView(context).apply {
+                text = "About - $linkedin"
+                textSize = 16f // Slightly larger text size for better readability
+                setTextColor(getTextColor(context)) // Set text color dynamically based on theme
+                setPadding(16, 16, 16, 16) // Padding for spacing
+            }
+            layout.addView(messageTextView2)
+            val messageTextView3 = TextView(context).apply {
+                text = "NotesID - $about"
+                textSize = 16f // Slightly larger text size for better readability
+                setTextColor(getTextColor(context)) // Set text color dynamically based on theme
+                setPadding(16, 16, 16, 16) // Padding for spacing
+            }
+            layout.addView(messageTextView3)
+            builder.setView(layout)
+            val dialog = builder.create()
+            dialog.show()
+        }
+        @SuppressLint("SetTextI18n")
+        private fun showDialog(
+            context: Context,
+            title: String,
+            message: String,
+            linkedin: String,
+            about: String
+        ) {
+            val builder = androidx.appcompat.app.AlertDialog.Builder(context)
+            val layout = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(32, 32, 32, 32) // Padding for the entire layout
+                setBackgroundColor(getDialogBackgroundColor(context)) // Set background color dynamically based on theme
+            }
             val titleTextView = TextView(context).apply {
                 text = title
                 textSize = 20f
                 setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD)) // Use a custom font
-                setTextColor(ContextCompat.getColor(context, R.color.white)) // Set text color
-                setPadding(0, 0, 0, 16) // Bottom margin for spacing
+                setTextColor(getTitleTextColor(context)) // Set text color dynamically based on theme
+                setPadding(16, 16, 16, 16) // Padding for spacing
             }
             layout.addView(titleTextView)
-
-            // Message TextView
             val messageTextView = TextView(context).apply {
-                text = message
+                text = "Name - $message"
                 textSize = 16f // Slightly larger text size for better readability
-                setTextColor(ContextCompat.getColor(context, R.color.white)) // Set text color
-                setPadding(0, 0, 0, 16) // Bottom margin for spacing
+                setTextColor(getTextColor(context)) // Set text color dynamically based on theme
+                setPadding(16, 16, 16, 16) // Padding for spacing
             }
             layout.addView(messageTextView)
-
-            // EditText field 1
-            val editText1 = EditText(context).apply {
-                setText(message)
-                setPadding(16, 16, 16, 16) // Padding inside the EditText
-                setBackgroundColor(ContextCompat.getColor(context, R.color.black)) // Background color
-                setTextColor(ContextCompat.getColor(context, R.color.white)) // Text color
+            val messageTextView2 = TextView(context).apply {
+                text = "Status - $about"
+                textSize = 16f // Slightly larger text size for better readability
+                setTextColor(getTextColor(context)) // Set text color dynamically based on theme
+                setPadding(16, 16, 16, 16) // Padding for spacing
             }
-            layout.addView(editText1)
-
-            // EditText field 2
-            val editText3 = EditText(context).apply {
-                setText(about)
-                setPadding(16, 16, 16, 16) // Padding inside the EditText
-                setBackgroundColor(ContextCompat.getColor(context, R.color.black)) // Background color
-                setTextColor(ContextCompat.getColor(context, R.color.white)) // Text color
-            }
-            layout.addView(editText3)
-    // Assuming you're still inside the showDialog function
+            layout.addView(messageTextView2)
             val linkTextView = TextView(context).apply {
-                text = linkedin // Display text for the link
-                setTextColor(ContextCompat.getColor(context, R.color.white)) // Text color
-                setPadding(16, 16, 16, 16) // Padding inside the TextView
-
-                // Make the text clickable and open the link
-                setOnClickListener {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(linkedin)) // Assuming 'linkedin' is your URL
-                    context.startActivity(intent)
-                }
-
-                // Optional: Make it look like a link
-                paint.isUnderlineText = true // Underline the text
+                val fullText = "Follow me - $linkedin"
+                val spannable = SpannableString(fullText)
+                spannable.setSpan(
+                    ForegroundColorSpan(getTextColor(context)), // Use the appropriate color for text
+                    0, "Follow me - ".length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                val linkStartIndex = "Follow me - ".length
+                val linkEndIndex = fullText.length
+                spannable.setSpan(
+                    ForegroundColorSpan(getLinkTextColor(context)), // Use the link color dynamically
+                    linkStartIndex, linkEndIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                spannable.setSpan(object : ClickableSpan() {
+                    override fun onClick(widget: View) {
+                        // Open the URL when clicked
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(linkedin))
+                        context.startActivity(intent)
+                    }
+                }, linkStartIndex, linkEndIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                spannable.setSpan(UnderlineSpan(), linkStartIndex, linkEndIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                text = spannable
+                setPadding(16, 16, 16, 16)
+                movementMethod = LinkMovementMethod.getInstance() // Ensure that links work in the TextView
             }
-
-    // Add the TextView to your layout
             layout.addView(linkTextView)
-
-
-            // Set the layout to the dialog
             builder.setView(layout)
-
-            // Create the dialog
             val dialog = builder.create()
-            // Show the dialog
             dialog.show()
         }
+
+        private fun getDialogBackgroundColor(context: Context): Int {
+            return if (isDarkMode(context)) {
+                ContextCompat.getColor(context, R.color.dialog_background_dark) // Dark background for dark mode
+            } else {
+                ContextCompat.getColor(context, R.color.dialog_background_light) // Light background for light mode
+            }
+        }
+
+        private fun getTitleTextColor(context: Context): Int {
+            return if (isDarkMode(context)) {
+                ContextCompat.getColor(context, R.color.dialog_text_dark) // White text for dark mode
+            } else {
+                ContextCompat.getColor(context, R.color.dialog_text_light) // Black text for light mode
+            }
+        }
+
+        private fun getTextColor(context: Context): Int {
+            return if (isDarkMode(context)) {
+                ContextCompat.getColor(context, R.color.dialog_text_dark) // White text for dark mode
+            } else {
+                ContextCompat.getColor(context, R.color.dialog_text_light) // Black text for light mode
+            }
+        }
+
+        private fun getLinkTextColor(context: Context): Int {
+            return if (isDarkMode(context)) {
+                ContextCompat.getColor(context, R.color.dialog_link_dark) // Lighter blue for dark mode
+            } else {
+                ContextCompat.getColor(context, R.color.dialog_link_light) // Standard blue for light mode
+            }
+        }
+
+        // Helper function to check if the device is in dark mode
+        private fun isDarkMode(context: Context): Boolean {
+            return (context.resources.configuration.uiMode and
+                    android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        }
+
         private fun checkUserLiked(userId: String, noteId: String, holder: NotesAdapterViewHolder) {
             // Reference to the specific note document in Firebase Realtime Database
             val userNoteRef = FirebaseDatabase.getInstance().getReference("Files/$userId/$noteId")
@@ -292,7 +395,7 @@
 
                 override fun onComplete(databaseError: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
                     if (committed) {
-                        Utils.showToast(requireContext, "Like count incremented successfully")
+//                        Utils.showToast(requireContext, "Like count incremented successfully")
                     } else {
                         Utils.showToast(requireContext, "Failed to increment likes: $databaseError")
                         println("Error: $databaseError")
@@ -313,7 +416,7 @@
 
                 override fun onComplete(databaseError: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
                     if (committed) {
-                        Utils.showToast(requireContext, "Like count decremented successfully")
+//                        Utils.showToast(requireContext, "Like count decremented successfully")
                     } else {
                         Utils.showToast(requireContext, "Failed to decrement likes: $databaseError")
                         println("Error: $databaseError")
@@ -321,15 +424,6 @@
                 }
             })
         }
-
-
-
-
-
-
-
-
-
         private fun incrementCount(countType: String, noteId: String,uid: String) {
             val database = FirebaseDatabase.getInstance().getReference("Files/$uid/$noteId")
 
@@ -351,11 +445,6 @@
                 }
             })
         }
-
-
-
-
-
         override fun getItemCount(): Int{
             return differ.currentList.size
         }
@@ -403,15 +492,7 @@
 
             val downloadManager = requireContext.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
             downloadManager.enqueue(request)
-
             Utils.showToast(requireContext,"Download started")
-
-
-
-
-
-
-
             val database = FirebaseDatabase.getInstance().getReference("AllUsers/Users/${Utils.getCurrentUserId()}")
             database.child("downloadCount").runTransaction(object : Transaction.Handler {
                 override fun doTransaction(currentCount: MutableData): Transaction.Result {
@@ -432,8 +513,5 @@
 
 
         }
-
-    // A simplified ViewHolder class for the adapter
     class NotesAdapterViewHolder(val binding: ItemPokemonBinding) : RecyclerView.ViewHolder(binding.root)
-
     }

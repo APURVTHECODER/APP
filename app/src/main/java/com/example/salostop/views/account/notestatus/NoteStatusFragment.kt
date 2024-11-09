@@ -32,6 +32,7 @@ class NoteStatusFragment : Fragment() {
     ): View? {
         binding =  FragmentNoteStatusBinding.inflate(layoutInflater)
         observeMenuItems()
+        (activity as? MainActivity)?.hideAd()
         onBackButton()
         return binding.root
     }
@@ -63,7 +64,7 @@ class NoteStatusFragment : Fragment() {
         viewModel.notesItems.observe(viewLifecycleOwner) { items ->
             notesAdapter = StatusAdapter(requireContext())
             notesItemsList = items
-            binding.recyclerView.adapter=notesAdapter
+            binding.recyclerViewMenu.adapter=notesAdapter
             notesAdapter.submitFilteredList(notesItemsList)// Update the adapter
             searchProduct()
         }

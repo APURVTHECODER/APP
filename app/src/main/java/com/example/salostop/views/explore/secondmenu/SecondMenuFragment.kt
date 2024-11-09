@@ -1,6 +1,8 @@
 package com.example.salostop.views.explore.secondmenu
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
 import androidx.fragment.app.Fragment
@@ -36,11 +38,13 @@ class SecondMenuFragment : Fragment() {
         binding =  FragmentSecondMenuBinding.inflate(layoutInflater)
         bindingItem = ItemMenuBinding.inflate(layoutInflater)
         observeMenuItems()
+        (activity as? MainActivity)?.showAd()
         arguments?.let {
             categoryName = it.getString("category_name_previous", "")
         }
         binding.toolbar.title=categoryName
         onBackButton()
+        (activity as MainActivity).setAdVisibility(true)
         return binding.root
     }
     private fun onBackButton() {
@@ -56,7 +60,15 @@ class SecondMenuFragment : Fragment() {
             binding.recyclerViewMenu.adapter=menuadapter
             menuadapter.setItems(menuItemsList) // Set the full list initially
             // Filter items based on the selected category
+            // Delay the display of the RecyclerView
             menuadapter.filterItems(categoryName)
+            Handler(Looper.getMainLooper()).postDelayed({
+                // Show RecyclerView after 2 seconds
+                binding.recyclerViewMenu.visibility = View.VISIBLE
+                // Filter items based on the selected category
+
+            }, 0) // 2000 milliseconds = 2 seconds
+
             searchProduct()
         }
     }

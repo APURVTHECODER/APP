@@ -17,6 +17,10 @@ data class User(
     val linkedin: String = "",
     val about: String = "",
     val domain: String = "",
+    val eligibility: String = "",
+    val upi: String = "",
+    val transaction: String = "",
+    val verificationStatus: String = "",
 ) {
     // No-argument constructor
     constructor() : this("", "", "", 0.0, "",  HashMap() , 0, "", 0, null, "USER", "", System.currentTimeMillis().toString())

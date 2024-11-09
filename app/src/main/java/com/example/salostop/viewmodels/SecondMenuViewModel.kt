@@ -39,6 +39,7 @@ class SecondMenuViewModel : ViewModel() {
             MenuItem("Data Analytics", 12),
             MenuItem("Aptitude", 12),
             MenuItem("Electronics core", 12),
+            MenuItem("Other", 12),
             // Add more items as needed
         )
     }

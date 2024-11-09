@@ -87,23 +87,23 @@
                         android:textColor="@color/black"
                         android:textSize="15.00sp"
                         android:layout_marginEnd="30dp"/>
+<!--                    <ImageView-->
+<!--                        android:id="@+id/tvEdit"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:gravity="start"-->
+<!--                        android:textColor="@color/white"-->
+<!--                        android:textSize="19.50sp"-->
+<!--                        android:layout_marginEnd="20dp"-->
+<!--                        android:src="@drawable/baseline_edit_24"/>-->
                     <ImageView
-                        android:id="@+id/tvEdit"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="start"
-                        android:textColor="@color/white"
-                        android:textSize="19.50sp"
-                        android:layout_marginEnd="20dp"
-                        android:src="@drawable/baseline_edit_24"/>
-                    <ImageView
-                        android:id="@+id/tvAmount"
+                        android:id="@+id/shareButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:textColor="@color/white"
                         android:textSize="19.50sp"
-                        android:layout_marginEnd="20dp"
+                        android:layout_marginEnd="17dp"
                         android:src="@drawable/baseline_share_24"/>
                     <ImageView
                         android:id="@+id/tvInfo"
@@ -112,7 +112,17 @@
                         android:gravity="center"
                         android:textColor="@color/white"
                         android:textSize="19.50sp"
+                        android:layout_marginEnd="17dp"
                         android:src="@drawable/baseline_info_outline_24"/>
+                    <ImageView
+                        android:id="@+id/watch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/white"
+                        android:textSize="19.50sp"
+
+                        android:src="@drawable/baseline_remove_red_eye_24_new"/>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

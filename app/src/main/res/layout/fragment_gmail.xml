@@ -1,106 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".views.login.LoginFragment"
-    >
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        > <!-- Ensures content fills the viewport -->
+    tools:context=".views.login.LoginFragment">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/_10sdp"> <!-- Add padding to avoid clipping -->
-
-            <ImageView
-                android:padding="@dimen/_10sdp"
-                android:id="@+id/LogInImage"
-                android:layout_width="@dimen/_300sdp"
-                android:layout_height="@dimen/_180sdp"
-                android:scaleType="centerCrop"
-                android:layout_gravity="center"
-/>
+            >
 
             <ImageView
                 android:id="@+id/Icon"
-                android:layout_width="200.00dp"
-                android:layout_height="200.00dp"
+                android:layout_width="@dimen/_300sdp"
+                android:layout_height="@dimen/_320sdp"
                 android:layout_gravity="center"
-                android:src="@drawable/homelogo"/>
+                android:layout_marginEnd="16dp"
+                android:layout_marginStart="16dp"
+                android:src="@drawable/lat" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="13.00dp"
-                android:text="Join Us Inspire All"
-                android:textStyle="bold"
+                android:layout_marginTop="13dp"
                 android:fontFamily="sans-serif-smallcaps"
-                android:textColor="@color/black"
-                android:textSize="22.10sp"/>
+                android:text="Join Us Inspire All"
+                android:textColor="@color/blackwhite"
+                android:textSize="22.10sp"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:id="@+id/signInButton"
                 android:layout_width="300dp"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:backgroundTint="@color/purple_700"
+                android:layout_height="70dp"
                 android:layout_gravity="center"
                 android:layout_marginTop="30dp"
                 android:background="@drawable/rounded_button"
-                android:orientation="horizontal"
-                >
+                android:backgroundTint="@color/purple_700"
+                android:gravity="center"
+                android:orientation="horizontal">
+
                 <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
-                    android:src="@drawable/google"/>
+                    android:src="@drawable/google" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sign in with Google"
-                    android:textSize="20sp"
                     android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/white"/>
+                    android:text="Sign in with Google"
+                    android:textColor="@color/white"
+                    android:textSize="20sp" />
 
 
             </LinearLayout>
 
-
-
             <TextView
+                android:id="@+id/termsTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="55dp"
-                android:layout_marginStart="@dimen/_30sdp"
-                android:layout_marginEnd="@dimen/_30sdp"
-                android:text="By clicking, I accept the Terms &amp; Conditions and Privacy Policy."
-                android:textStyle="bold"
-                android:textColor="@color/black"
+                android:layout_margin="@dimen/_30sdp"
+                android:gravity="center"
+                android:text="By clicking, I accept the Terms &amp; Conditions\nand Privacy Policy."
+                android:textColor="@color/blackwhite"
                 android:textSize="@dimen/_10sdp"
-                android:gravity="center" />
+                android:textStyle="bold" />
         </LinearLayout>
 
-    </ScrollView>
     <FrameLayout
+        android:backgroundTint="@color/white"
         android:visibility="gone"
         android:id="@+id/progressLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_width="250dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center"
+        >
 
         <include layout="@layout/progress_dialog" />
-
     </FrameLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
-
+</FrameLayout>
