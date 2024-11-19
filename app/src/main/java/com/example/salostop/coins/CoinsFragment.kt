@@ -2,24 +2,29 @@ package com.example.salostop.coins
 
 import android.app.AlertDialog
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import androidx.room.SkipQueryVerification
 import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.FragmentCoinsBinding
+import com.example.salostop.notification.Notification
+import com.example.salostop.notification.NotificationApi
+import com.example.salostop.notification.NotificationData
 import com.example.salostop.viewmodels.RedeemViewModel
 import com.example.salostop.views.MainActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class CoinsFragment : Fragment() {
     private lateinit var binding: FragmentCoinsBinding
     private lateinit var viewModel: RedeemViewModel
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -27,9 +32,8 @@ class CoinsFragment : Fragment() {
         // Inflate the layout for this fragment
         binding = FragmentCoinsBinding.inflate(layoutInflater)
         viewModel = ViewModelProvider(this).get(RedeemViewModel::class.java)
-
         // Retrieve arguments with nullable types
-        val redeemText = arguments?.getString("eligibility")
+
         val coin = arguments?.getDouble("earnings") ?: 0.0 // Default to 0.0 if null
         val upi = arguments?.getString("upi")
         val trans = arguments?.getString("transaction")
@@ -38,7 +42,8 @@ class CoinsFragment : Fragment() {
         val name = arguments?.getString("user_name")
         val number = arguments?.getString("user_mobile_number")
         val email = arguments?.getString("user_email")
-
+        val redeemText = arguments?.getString("eligibility")
+        val token = arguments?.getString("token")
         // Set text views with null safety
         binding.eligibility.text = redeemText ?: "Not Available"
         binding.transac.text = trans ?: "Not Available"
@@ -53,9 +58,32 @@ class CoinsFragment : Fragment() {
         // Handle upi text
         binding.upi.text = if (upi.isNullOrEmpty()) "Not Available" else upi
         onBackButton()
+        if(coin>500){
+            sendNotification(token!!,"Hurray","Now redeem coins to get your hard earned money!!")
+        }
         return binding.root
     }
+    private fun sendNotification(rectoken: String, send: String, mess: String) {
+        lifecycleScope.launch(Dispatchers.IO) { // Switch to IO dispatcher for network operation
+            val notification = Notification(
+                message = NotificationData(
+                    token = rectoken,
+                    hashMapOf("title" to "$send", "body" to "$mess")
+                )
+            )
 
+            try {
+                val response = NotificationApi.create().sendNotification(notification).execute() // Synchronous call
+                if (response.isSuccessful) {
+                    Log.d("Notification", "Sent successfully!")
+                } else {
+                    Log.e("Notification", "Failed to send notification: ${response.errorBody()?.string()}")
+                }
+            } catch (e: Exception) {
+                Log.e("Notification", "Error sending notification: ${e.message}")
+            }
+        }
+    }
     private fun redeemInfo() {
         binding.info.setOnClickListener {
             // Show an AlertDialog when the 'eligible' icon is clicked
@@ -131,50 +159,52 @@ class CoinsFragment : Fragment() {
         trans:String?,
     ) {
         // Ensure `coin` is not null and `upi` is not null before proceeding
-        if (coin != null && upi != null && eligibility=="ELIGIBLE" && verification=="VERIFIED") {
-            if ((coin * 0.10) > 100) {
-                binding.redeem.setOnClickListener {
-                    // Calculate redeem amount and call ViewModel to save request
-                    val amount = coin * 0.10
-                    if (id != null && name != null && number != null && email != null) {
-                        viewModel.saveRedeemRequest(id, name, amount, Utils.getCurrentDate(), "PENDING", number, email)
-
-                        // Show a success dialog
-                        AlertDialog.Builder(requireContext())
-                            .setTitle("Redeem Request Successful")
-                            .setMessage("Note: The current UPI-ID will be considered as final and no further changes will be accepted for this request, you can wait until the transaction is processed and avoid raising multiple request as it can delay the process!!")
-                            .setPositiveButton("OK") { dialog, _ ->
-                                dialog.dismiss()
-                            }
-                            .setCancelable(false)
-                            .show()
-                    } else {
-                        // Handle the case where required data is missing
-                        Toast.makeText(requireContext(), "Details Missing" , Toast.LENGTH_SHORT).show()
+        if (upi != null) {
+            if (coin != null && upi.isNotEmpty() && eligibility=="ELIGIBLE" && verification=="VERIFIED") {
+                if ((coin * 0.20) > 100) {
+                    binding.redeem.setOnClickListener {
+                        // Calculate redeem amount and call ViewModel to save request
+                        val amount = coin * 0.20
+                        if (id != null && name != null && number != null && email != null) {
+                            viewModel.saveRedeemRequest(id, name, amount, Utils.getCurrentDate(), "PENDING", number, email,upi)
+                            viewModel.updateTransactionStatus(id)
+                            // Show a success dialog
+                            AlertDialog.Builder(requireContext())
+                                .setTitle("Redeem Request Successful")
+                                .setMessage("Note: The current UPI-ID will be considered as final and no further changes will be accepted for this request, you can wait until the transaction is processed and avoid raising multiple request as it can delay the process!!")
+                                .setPositiveButton("OK") { dialog, _ ->
+                                    dialog.dismiss()
+                                }
+                                .setCancelable(false)
+                                .show()
+                        } else {
+                            // Handle the case where required data is missing
+                            Toast.makeText(requireContext(), "Details Missing" , Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                } else {
+                    binding.redeem.setOnClickListener {
+                        // Show a toast message if the balance is insufficient
+                        Toast.makeText(requireContext(), "Insufficient balance to redeem", Toast.LENGTH_SHORT).show()
                     }
                 }
-            } else {
+            }
+            else if(trans=="PENDING TRANSACTION")
+            {
                 binding.redeem.setOnClickListener {
-                    // Show a toast message if the balance is insufficient
-                    Toast.makeText(requireContext(), "Insufficient balance to redeem", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        requireContext(),
+                        "Already a transaction in process please wait",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
-            }
-        }
-        else if(trans=="PENDING TRANSACTION")
-        {
-            binding.redeem.setOnClickListener {
-                Toast.makeText(
-                    requireContext(),
-                    "Already a transaction in process please wait",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
 
-        }
-        else {
-            binding.redeem.setOnClickListener {
-                // Show a toast message if required fields are null
-                Toast.makeText(requireContext(), "Make sure your profile is verified and eligible", Toast.LENGTH_SHORT).show()
+            }
+            else {
+                binding.redeem.setOnClickListener {
+                    // Show a toast message if required fields are null
+                    Toast.makeText(requireContext(), "Make sure to give UPI-id , profile is verified & eligible", Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

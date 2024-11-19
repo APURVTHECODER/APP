@@ -1,5 +1,6 @@
 package com.example.salostop.views
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
@@ -19,11 +20,15 @@ import com.example.salostop.databinding.ActivityMainBinding
 import com.example.salostop.viewmodels.FirstTimeInfoViewModel
 import kotlinx.coroutines.launch
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkInfo
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import com.example.salostop.LoadAd
 import com.example.salostop.gmail.GmailActivity
@@ -47,6 +52,8 @@ class MainActivity : AppCompatActivity(){
     private val viewModel: FirstTimeInfoViewModel by viewModels()
     private val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
 
+    private val handler = Handler(Looper.getMainLooper())
+    private val checkInterval: Long = 5000 // Check every 5 seconds
 
 
     private val notificationPermissionLauncher =
@@ -61,6 +68,11 @@ class MainActivity : AppCompatActivity(){
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
+        // Check for internet connection on app launch
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        if (!isInternetAvailable()) {
+            showNoInternetDialog()  // Show dialog if no internet
+        }
         setContentView(binding.root)
         val adView = AdView(this)
         adView.adUnitId = "ca-app-pub-3940256099942544/9214589741" // Corrected the ad unit ID
@@ -106,7 +118,6 @@ class MainActivity : AppCompatActivity(){
             val token = Utils.getDeviceToken() // Now this is a suspend call
             viewModel.updateDeviceToken(Utils.getCurrentUserId(), token)
         }
-
         // Create a ColorStateList for the bottom navigation items
         val colorStateList = ColorStateList(
             arrayOf(
@@ -129,7 +140,23 @@ class MainActivity : AppCompatActivity(){
             }
         }
     }
-
+    fun showNoInternetDialog() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("No Internet")
+            .setMessage("You are not connected to the internet. The app will close.")
+            .setCancelable(false)
+            .setPositiveButton("OK") { dialog, id ->
+                // Close the app when user clicks "OK"
+                finish()  // Close the app
+            }
+        val alert = builder.create()
+        alert.show()
+    }
+    fun isInternetAvailable(): Boolean {
+        val connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val activeNetwork: NetworkInfo? = connectivityManager.activeNetworkInfo
+        return activeNetwork?.isConnected == true
+    }
     fun hideBottomNavigationView() {
         binding.navView.visibility = View.GONE
     }
@@ -191,6 +218,25 @@ class MainActivity : AppCompatActivity(){
         layoutParams.verticalBias = verticalBias; // between 0 (top) and 1 (bottom)
 
         binding.adcontainer.layoutParams = layoutParams
+    }
+    private val checkInternetRunnable = object : Runnable {
+        override fun run() {
+            if (!isInternetAvailable()) {
+                showNoInternetDialog() // Show dialog if no internet
+            } else {
+                handler.postDelayed(this, checkInterval) // Recheck after 5 seconds
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handler.post(checkInternetRunnable) // Start checking internet when the activity is in the foreground
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(checkInternetRunnable) // Stop checking when the activity is paused
     }
 
 }

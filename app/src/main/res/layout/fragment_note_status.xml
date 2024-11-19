@@ -43,6 +43,9 @@
             <EditText
                 android:textColor="@color/black"
                 android:id="@+id/searchEt"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:imeOptions="actionSearch"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@android:color/transparent"

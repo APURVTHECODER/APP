@@ -18,31 +18,59 @@
         app:navigationIcon="@drawable/baseline_arrow_back_24"
         />
 
-    <TextView
-        android:id="@+id/tvTxt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/toolbar"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:layout_marginTop="13.00dp"
-        android:text="             Please fill details of the bug"
-        android:textColor="@color/black"
-        android:textSize="18.20sp"
-        android:textStyle="bold"
-        />
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/tvTxt">
+        android:layout_below="@id/toolbar">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6.50dp"
             android:orientation="vertical">
+            <androidx.cardview.widget.CardView
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10.40dp"
+                android:id="@+id/inside"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                app:boxStrokeColor="@color/black"
+                android:layout_gravity="center"
+                android:layout_marginEnd="25dp"
+                android:layout_marginStart="25dp"
+                app:cardBackgroundColor="@color/white"
+                app:layout_constraintBottom_toTopOf="@id/img"
+                app:layout_constraintTop_toBottomOf="@id/img1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="4dp">
 
+                <!-- ImageView in the center of the CardView -->
+                <ImageView
+                    android:id="@+id/imageInCard"
+                    android:layout_width="75dp"
+                    android:layout_height="75dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/uploadicon"
+                    android:contentDescription="Centered image" />
+                <TextView
+                    android:id="@+id/pdf"
+                    android:maxLines="1"
+                    android:visibility="gone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/toolbar"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:layout_marginTop="13.00dp"
+                    android:text="FILE SELECTED SUCCESSFULLY!!"
+                    android:textColor="@color/blue"
+                    android:textSize="18.20sp"
+                    android:textStyle="bold"
+                    />
+            </androidx.cardview.widget.CardView>
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
@@ -122,21 +150,6 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center">
-                <TextView
-                    android:id="@+id/pdf"
-                    android:visibility="gone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/toolbar"
-                    android:layout_gravity="center"
-                    android:gravity="center"
-
-                    android:layout_marginTop="13.00dp"
-                    android:text="FILE SELECTED SUCCESSFULLY!!"
-                    android:textColor="@color/lightTeal"
-                    android:textSize="18.20sp"
-                    android:textStyle="bold"
-                    />
                 <com.google.android.material.textfield.TextInputLayout
                     android:layout_marginTop="@dimen/_8sdp"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -149,19 +162,20 @@
                     app:boxCornerRadiusBottomStart="16.90dp"
                     app:hintTextColor="@color/black">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/inside"
-                        android:gravity="center"
-                        android:backgroundTint="@color/blue"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="9.10dp"
-                        app:cornerRadius="@dimen/_15sdp"
-                        android:hint="Add Screenshot"/>
+<!--                    <com.google.android.material.button.MaterialButton-->
+<!--                        android:id="@+id/inside"-->
+<!--                        android:gravity="center"-->
+<!--                        android:backgroundTint="@color/blue"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:drawablePadding="9.10dp"-->
+<!--                        app:cornerRadius="@dimen/_15sdp"-->
+<!--                        android:textColorHint="@color/white"-->
+<!--                        android:hint="Add Screenshot"/>-->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAddNotes"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="60dp"
                         android:layout_gravity="center"
                         android:backgroundTint="@color/purple_700"
                         android:text="Report"

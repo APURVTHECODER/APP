@@ -92,6 +92,45 @@ class NoteStatusViewModel : ViewModel() {
             }
         })
     }
+    fun deleteNote(noteId: String, userId: String) {
+        val referenceFiles = database.getReference("Files").child(userId)
+        val referenceUser = database.getReference("AllUsers").child("Users").child(userId) // Reference to user data
+
+        // Delete the note by noteId (nid)
+        referenceFiles.child(noteId).removeValue()
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    Log.d("NoteStatusViewModel", "Note deleted successfully")
+
+                    // Optionally, update the LiveData here to remove the deleted note from the UI
+                    _notesItems.value = _notesItems.value?.filter { it.nid != noteId }
+
+                    // Now update numofuploadedFiles for the user
+                    referenceUser.child("numofuploadedFiles").get().addOnSuccessListener { snapshot ->
+                        // Get the current numofuploadedFiles value (default to 0 if not found)
+                        val currentUploadedFilesCount = snapshot.getValue(Int::class.java) ?: 0
+
+                        // Reduce the count by 1
+                        val newUploadedFilesCount = currentUploadedFilesCount - 1
+
+                        // Set the new value back to the database
+                        referenceUser.child("numofuploadedFiles").setValue(newUploadedFilesCount)
+                            .addOnSuccessListener {
+                                Log.d("NoteStatusViewModel", "User's uploaded files count updated successfully")
+                            }
+                            .addOnFailureListener { exception ->
+                                Log.e("NoteStatusViewModel", "Failed to update user's uploaded files count: ${exception.message}")
+                            }
+                    }.addOnFailureListener { exception ->
+                        Log.e("NoteStatusViewModel", "Failed to retrieve current numofuploadedFiles: ${exception.message}")
+                    }
+
+                } else {
+                    Log.e("NoteStatusViewModel", "Failed to delete note: ${task.exception?.message}")
+                }
+            }
+    }
+
 }
 
 

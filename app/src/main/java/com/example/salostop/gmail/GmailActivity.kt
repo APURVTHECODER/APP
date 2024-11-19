@@ -2,6 +2,7 @@ package com.example.salostop.gmail
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -18,6 +19,7 @@ class GmailActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_gmail)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setStatusBarColor()
         saveUserInfo()
         if (isUserLoggedIn() && saveUserInfo()) {

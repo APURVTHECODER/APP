@@ -36,7 +36,7 @@
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="0dp"
-        android:layout_height="260dp"
+        android:layout_height="250dp"
         android:background="@android:color/transparent"
         app:elevation="0dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior"
@@ -65,6 +65,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
+                    android:fontFamily="@font/circularstd"
                     android:text="@string/main_title"
                     android:textColor="@color/white"
                     android:textSize="32sp"
@@ -77,27 +78,30 @@
                     android:paddingTop="16dp"
                    >
 
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/searchCv"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/_60sdp"
-                        app:cardCornerRadius="@dimen/_20sdp"
-                        app:cardUseCompatPadding="true"
-                        android:layout_marginEnd="@dimen/_10sdp">
+<!--                    <com.google.android.material.card.MaterialCardView-->
+<!--                        android:id="@+id/searchCv"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="@dimen/_60sdp"-->
+<!--                        app:cardCornerRadius="20dp"-->
+<!--                        app:cardUseCompatPadding="true"-->
+<!--                        android:layout_marginEnd="@dimen/_10sdp">-->
 
-                        <EditText
-                            android:id="@+id/searchEt"
-                            android:textColor="@color/black"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@android:color/white"
-                            android:drawableStart="@drawable/baseline_search_24"
-                            android:drawablePadding="10dp"
-                            android:gravity="center_vertical"
-                            android:hint="Search"
-                            android:padding="10dp"
-                            android:textColorHint="@color/black" />
-                    </com.google.android.material.card.MaterialCardView>
+<!--                        <EditText-->
+<!--                            android:id="@+id/searchEt"-->
+<!--                            android:textColor="@color/black"-->
+<!--                            android:layout_width="match_parent"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            android:background="@android:color/white"-->
+<!--                            android:drawableStart="@drawable/baseline_search_24"-->
+<!--                            android:drawablePadding="10dp"-->
+<!--                            android:gravity="center_vertical"-->
+<!--                            android:hint="Search"-->
+<!--                            android:maxLines="1"-->
+<!--                            android:singleLine="true"-->
+<!--                            android:imeOptions="actionSearch"-->
+<!--                            android:padding="10dp"-->
+<!--                            android:textColorHint="@color/black" />-->
+<!--                    </com.google.android.material.card.MaterialCardView>-->
                 </androidx.appcompat.widget.Toolbar>
             </LinearLayout>
         </com.google.android.material.appbar.CollapsingToolbarLayout>

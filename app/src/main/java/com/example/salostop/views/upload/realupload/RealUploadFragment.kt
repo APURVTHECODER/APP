@@ -48,6 +48,7 @@ class RealUploadFragment : Fragment() {
             selectedImageUri = it // Store the selected image URI
             val pdfName = getFileName(it) // Get the file name
             binding.pdf.text = pdfName
+            binding.imageInCard.visibility = View.GONE
             binding.pdf.visibility = View.VISIBLE
             // Optionally, you can display a preview of the image here
         }
@@ -106,19 +107,24 @@ class RealUploadFragment : Fragment() {
 
         // Validate inputs
         if (title.length < 2) {
-            Utils.showToast(requireContext(), "Title must contain at least 2 characters.")
+            Utils.showToast(requireContext(), "Title must contain at least 2 characters")
             return
         }
 
         if (description.length < 2) {
-            Utils.showToast(requireContext(), "Description must contain at least 2 characters.")
+            Utils.showToast(requireContext(), "Description must contain at least 2 characters")
             return
         }
 
         if (selectedImageUri == null) {
-            Utils.showToast(requireContext(), "Please select an image to upload.")
+            Utils.showToast(requireContext(), "Please select an image to upload")
             return
         }
+        if (category.length<=0) {
+            Utils.showToast(requireContext(), "Category cannot be empty")
+            return
+        }
+
 
         // Determine the file type based on the URI's MIME type
         val mimeType = requireContext().contentResolver.getType(selectedImageUri!!)

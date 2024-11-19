@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.example.salostop.R
+import com.example.salostop.Utils
 import com.example.salostop.adapters.NotesAdapter
 import com.example.salostop.adapters.StatusAdapter
 import com.example.salostop.databinding.FragmentNoteStatusBinding
@@ -32,6 +33,10 @@ class NoteStatusFragment : Fragment() {
     ): View? {
         binding =  FragmentNoteStatusBinding.inflate(layoutInflater)
         observeMenuItems()
+        val verify = arguments?.getString("verification")
+        if(verify!="VERIFIED"){
+            Utils.showToast(requireContext(),"Please get your profile verified & wait 24 hours")
+        }
         (activity as? MainActivity)?.hideAd()
         onBackButton()
         return binding.root
@@ -62,7 +67,10 @@ class NoteStatusFragment : Fragment() {
     }
     private fun observeMenuItems() {
         viewModel.notesItems.observe(viewLifecycleOwner) { items ->
-            notesAdapter = StatusAdapter(requireContext())
+            notesAdapter = StatusAdapter(requireContext()) { note ->
+                // When delete button is clicked, call deleteNote in the ViewModel
+                viewModel.deleteNote(note.nid, note.uid)
+            }
             notesItemsList = items
             binding.recyclerViewMenu.adapter=notesAdapter
             notesAdapter.submitFilteredList(notesItemsList)// Update the adapter

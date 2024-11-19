@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardViewBackground"
     android:layout_width="match_parent"
-    android:layout_height="180dp"
+    android:layout_height="130dp"
     android:layout_margin="8dp"
     android:clickable="true"
     android:focusable="true"
@@ -19,12 +19,13 @@
         android:layout_height="match_parent"
         android:background="@color/white"
         android:clipToPadding="false"
-        android:padding="8dp">
+        android:padding="15dp">
         <LinearLayout
             android:id="@+id/top"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:layout_marginTop="7dp"
             android:weightSum="1">
 
             <TextView
@@ -37,17 +38,18 @@
                 android:gravity="center_vertical"
                 android:fontFamily="@font/circularstd_medium"
                 android:maxLines="1"
-                android:paddingStart="8dp"
                 android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 tools:text="Science" />
 
-            <ImageView
+        </LinearLayout>
+
+        <ImageView
             android:id="@+id/imageViewName"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
             android:layout_alignParentTop="true"
             android:fontFamily="@font/circularstd_medium"
             android:textColor="@color/black"
@@ -57,49 +59,33 @@
             android:textStyle="bold"
             android:ellipsize="end"
             android:paddingStart="8dp"/>
-        </LinearLayout>
 
         <TextView
-            android:paddingTop="@dimen/_8sdp"
-            android:id="@+id/textViewType1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/top"
-            android:maxLines="1"
-            android:layout_alignParentStart="true"
-            android:layout_marginBottom="8dp"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:text="Grass"
-            android:textColor="@color/black"
-            android:textSize="14sp" />
-
-        <TextView
+            android:layout_marginTop="3dp"
             android:id="@+id/textViewType2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
-            android:layout_below="@id/textViewType1"
+            android:layout_below="@id/top"
             android:maxLines="1"
             android:layout_marginBottom="8dp"
-            android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:text="Grass"
             android:textColor="@color/black"
             android:textSize="14sp" />
+
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/textViewType2"
-            android:layout_marginTop="3dp"
+            android:layout_marginTop="7dp"
             android:orientation="horizontal">
 
             <ImageView
                 android:id="@+id/likeButton"
                 android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginStart="10dp" />
+                android:layout_height="24dp" />
 
             <TextView
                 android:id="@+id/likesCount"
@@ -110,23 +96,8 @@
                 android:text="100"
                 android:textColor="@color/black"
                 android:textSize="16sp"
-                android:layout_marginEnd="17dp"/>
+                android:layout_marginEnd="10dp"/>
 
-            <ImageView
-                android:id="@+id/infoButton"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginStart="3dp"
-                android:src="@drawable/baseline_info_outline_24"
-                android:layout_marginEnd="12dp" />
-
-            <ImageView
-                android:id="@+id/shareButton"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-
-                android:src="@drawable/baseline_share_24"
-                android:layout_marginEnd="12dp" />
 
             <ImageView
                 android:id="@+id/downloadButton"
@@ -142,7 +113,7 @@
                 android:text="100"
                 android:textColor="@color/black"
                 android:textSize="16sp"
-                android:layout_marginEnd="17dp" />
+                android:layout_marginEnd="10dp" />
 
             <ImageView
                 android:id="@+id/view"
@@ -162,6 +133,28 @@
                 android:textSize="16sp"
                 android:layout_marginEnd="4dp" />
 
+
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/textViewType2"
+            android:layout_marginTop="7dp"
+            android:orientation="horizontal"
+            android:layout_alignParentEnd="true">
+            <ImageView
+                android:id="@+id/infoButton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="3dp"
+                android:src="@drawable/baseline_info_outline_24_single"
+                android:layout_marginEnd="10dp" />
+
+            <ImageView
+                android:id="@+id/shareButton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_share_24" />
         </LinearLayout>
 
     </RelativeLayout>

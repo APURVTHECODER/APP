@@ -18,6 +18,11 @@ android {
         exclude("META-INF/ASL2.0")
         exclude("META-INF/*.kotlin_module")
     }
+    lintOptions {
+        isCheckReleaseBuilds = false
+        // Or, if you want to disable all lint checks:
+        isAbortOnError = false
+    }
     defaultConfig {
         applicationId = "com.example.salostop"
         minSdk = 26

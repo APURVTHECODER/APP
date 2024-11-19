@@ -32,6 +32,11 @@ import kotlinx.coroutines.launch
 class FirstTimeActivityEdit : AppCompatActivity() {
     private lateinit var binding: ActivityFirstTimeEditBinding
     private lateinit var viewModel: FirstTimeInfoViewModel
+    private var initialName: String? = null
+    private var initialBio: String? = null
+    private var initialDomain: String? = null
+    private var initialLinkedin: String? = null
+    private var initialUpiId: String? = null
     private var name: String? = null
     private var bio: String? = null
     private var domain: String? = null
@@ -41,45 +46,40 @@ class FirstTimeActivityEdit : AppCompatActivity() {
     private lateinit var userNumber: String
     private lateinit var deviceToken: String
     private lateinit var progressLayout: FrameLayout
+    private var initialImageUri: String = ""
 
     private var selectedImageUri: Uri? = null // Store selected image URI
 
     private val selectedImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
-            selectedImageUri = it // Store the selected image URI
-            // Load the image using Glide in a circular format
-//            binding.hintTextView.visibility=View.GONE
+            selectedImageUri = it
             Glide.with(binding.btnImage.context)
                 .load(selectedImageUri)
-                .transform(CircleCrop()) // This transforms the image into a circle
-                .into(binding.btnImage) // Show selected image
-
-            enableUploadButton() // Enable the upload button if all fields are filled
+                .transform(CircleCrop()) // Use CircleCrop to display circular image
+                .into(binding.btnImage) // Display the selected image
+            enableUploadButton() // Enable the upload button if any change is made
         }
-    }
-    private fun areAllFieldsFilled(): Boolean {
-        return !binding.username.text.isNullOrEmpty() &&
-                !binding.bio.text.isNullOrEmpty() &&
-                !binding.phone.text.isNullOrEmpty() &&
-                !binding.linkedin.text.isNullOrEmpty() &&
-                !binding.about.text.isNullOrEmpty() &&
-                !binding.domain.text.isNullOrEmpty()
-    }
-    private fun onContinueClick() {
-        name = binding.username.text.toString()
-        bio = binding.bio.text.toString()
-        // Other fields can also be read here if necessary
     }
 
     private fun enableUploadButton() {
-        binding.uploadButton.isEnabled = !name.isNullOrEmpty() &&
-                !bio.isNullOrEmpty() &&
-                !binding.phone.text.isNullOrEmpty() &&
-                !binding.linkedin.text.isNullOrEmpty() &&
-                !binding.about.text.isNullOrEmpty() &&
-                !binding.domain.text.isNullOrEmpty() &&
-                selectedImageUri != null
+        val nameChanged = binding.username.text.toString() != (initialName ?: "")
+        val bioChanged = binding.bio.text.toString() != (initialBio ?: "")
+        val domainChanged = binding.domain.text.toString() != (initialDomain ?: "")
+        val linkedinChanged = binding.linkedin.text.toString() != (initialLinkedin ?: "")
+        val upiChanged = binding.upi.text.toString() != (initialUpiId ?: "")
+        val imageChanged = selectedImageUri?.toString() != initialImageUri
+        val isNameEmpty = binding.username.text.toString().isEmpty()
+        val isBioEmpty = binding.bio.text.toString().isEmpty()
+        val isDomainEmpty = binding.domain.text.toString().isEmpty()
+        val isPhoneEmpty = binding.phone.text.toString().isEmpty()
+        // Enable the "Save" button if any of the fields or the image has changed
+        binding.uploadButton.isEnabled = !(isNameEmpty || isBioEmpty || isDomainEmpty || isPhoneEmpty) &&
+                (nameChanged || bioChanged || domainChanged || linkedinChanged || upiChanged || imageChanged)
+
+        // For debugging, you can print out the result
+//        Utils.showToast(this, "nameChanged, bioChanged=$upiChanged, domainChanged=$imageChanged")
     }
+
 
     private fun saveUserInfo(context: Context, info: Boolean) {
         val sharedPreferences = context.getSharedPreferences("appPrefs", Context.MODE_PRIVATE)
@@ -94,6 +94,8 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         val aboutText = binding.about.text.toString() // Get about text
         val domainText = binding.domain.text.toString() // Get domain text
         val upi= binding.upi.text.toString() ?: ""
+        val currname= binding.username.text.toString() ?: ""
+        val currbio = binding.bio.text.toString() ?: ""
 
         if (selectedImageUri != null && !name.isNullOrEmpty() && !bio.isNullOrEmpty()) {
             progressLayout.visibility = View.VISIBLE
@@ -103,17 +105,18 @@ class FirstTimeActivityEdit : AppCompatActivity() {
                 delay(1000) // Wait for 1 second before proceeding
 
                 val userUid = Utils.getCurrentUserId()
-                viewModel.uploadFileToStorage(selectedImageUri!!, userUid, name!!, bio!!, phoneNumber, deviceToken, domainText, linkedinUrl, aboutText, Utils.getEmailId(),"NOT ELIGIBLE",upi,"NO TRANSACTION","NOT VERIFIED")
+                viewModel.uploadFileToStorage(selectedImageUri!!, userUid, currname, currbio, phoneNumber, deviceToken, domainText, linkedinUrl, aboutText, Utils.getEmailId(),"NOT ELIGIBLE",upi,"NO TRANSACTION","NOT VERIFIED")
                     .addOnCompleteListener { task ->
                         progressLayout.visibility = View.GONE
                         setInputFieldsEnabled(true)
                         if (task.isSuccessful) {
+
                             startActivity(Intent(this@FirstTimeActivityEdit, MainActivity::class.java))
                         } else {
                             viewModel.updateUserMetadata(
                                 userUid,
-                                name = name,
-                                bio = bio,
+                                name = currname,
+                                bio = currbio,
                                 number = phoneNumber,
                                 deviceToken = deviceToken,
                                 domain = domainText,
@@ -121,6 +124,7 @@ class FirstTimeActivityEdit : AppCompatActivity() {
                                 about = aboutText,
                                 email = Utils.getEmailId(),
                                 upi = upi,
+                                verificationStatus = "NOT VERIFIED"
                             )
                             startActivity(Intent(this@FirstTimeActivityEdit, MainActivity::class.java))
 //                            Utils.showToast(this@FirstTimeActivity, "Upload failed: ${task.exception?.message}")
@@ -162,6 +166,13 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         val upi = intent.getStringExtra("upi") ?: ""
         val useremail = Utils.getEmailId()
 //        Utils.showToast(this,useremail)
+        initialImageUri = userimg
+        initialName = intent.getStringExtra("user_name") ?: "" // Use empty string if null
+        initialBio = intent.getStringExtra("user_bio") ?: ""
+        initialDomain = intent.getStringExtra("user_domain") ?: ""
+        initialLinkedin = intent.getStringExtra("user_linkedin") ?: ""
+        initialUpiId = intent.getStringExtra("upi") ?: ""
+
         // Set text to fields and update variables
         binding.username.setText(userName)
         name = userName // Update variable
@@ -173,6 +184,8 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         binding.about.setText(userAbout)
         binding.domain.setText(userDomain)
         binding.upi.setText(upi)
+        binding.name.text = userName
+        binding.num.text = userPhone
         upiId=upi
         if (!userimg.isNullOrEmpty()) {
             Glide.with(this)
@@ -189,12 +202,7 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         enableUploadButton()
         setupBackClick()
         binding.btnImage.setOnClickListener {
-            // Check if all required fields are filled
-            if (areAllFieldsFilled()) {
-                selectedImage.launch("image/*")
-            } else {
-                Utils.showToast(this, "Please fill all fields before selecting an image.")
-            }
+            selectedImage.launch("image/*")
         }
         binding.uploadButton.setOnClickListener {
             saveUserInfo(this,true)
@@ -211,19 +219,46 @@ class FirstTimeActivityEdit : AppCompatActivity() {
 
     private fun setupTextWatchers() {
         binding.username.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) { name = s.toString(); enableUploadButton() }
+            override fun afterTextChanged(s: Editable?) {
+                enableUploadButton() // Recheck if the fields are modified
+            }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
 
         binding.bio.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) { bio = s.toString(); enableUploadButton() }
+            override fun afterTextChanged(s: Editable?) {
+                enableUploadButton() // Recheck if the fields are modified
+            }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
 
-        // Add other TextWatchers similarly for domain, linkedin, about, and phone...
+        binding.domain.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                enableUploadButton() // Recheck if the fields are modified
+            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+
+        binding.linkedin.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                enableUploadButton() // Recheck if the fields are modified
+            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+
+        binding.upi.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                enableUploadButton() // Recheck if the fields are modified
+            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
     }
+
 
     private fun getDeviceToken() {
         FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->

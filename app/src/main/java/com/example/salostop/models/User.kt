@@ -13,7 +13,7 @@ data class User(
     val emailId: String? = null,
     val role: String = "USER",
     var profileImage: String = "",
-    val created: String = System.currentTimeMillis().toString(),
+    val created: String = "",
     val linkedin: String = "",
     val about: String = "",
     val domain: String = "",
@@ -21,7 +21,9 @@ data class User(
     val upi: String = "",
     val transaction: String = "",
     val verificationStatus: String = "",
+    val paidEarnings:  Double = 0.0,
+    val totalDownloadCount:  Int = 0,
 ) {
     // No-argument constructor
-    constructor() : this("", "", "", 0.0, "",  HashMap() , 0, "", 0, null, "USER", "", System.currentTimeMillis().toString())
+    constructor() : this("", "", "", 0.0, "",  HashMap() , 0, "", 0, null, "USER", "", System.currentTimeMillis().toString(),"","","","","","","",0.0,0)
 }

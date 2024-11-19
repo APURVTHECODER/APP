@@ -1,5 +1,8 @@
 package com.example.salostop.views.explore.notes
 
+import android.animation.ObjectAnimator
+import android.annotation.SuppressLint
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.os.Parcelable
 import android.text.Editable
@@ -9,6 +12,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.cardview.widget.CardView
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -20,7 +24,9 @@ import com.example.salostop.databinding.FragmentNotesBinding
 import com.example.salostop.models.NotesItem
 import com.example.salostop.viewmodels.NotesViewModel
 import com.example.salostop.views.MainActivity
+import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
@@ -62,7 +68,6 @@ class NotesFragment : Fragment(), LoadAd {
 
         // Change ad position (for example, to center horizontally)
         (activity as MainActivity).setAdPosition(-1.0f, 5.0f)
-
         return binding.root
     }
 
@@ -132,19 +137,58 @@ class NotesFragment : Fragment(), LoadAd {
         }
     }
 
-    override fun loadAd() {
+    override fun loadAd(onAdCompleted: () -> Unit) {
         val adRequest = AdRequest.Builder().build()
+
+        // Load the interstitial ad
         InterstitialAd.load(requireContext(), "ca-app-pub-3940256099942544/1033173712", adRequest, object : InterstitialAdLoadCallback() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 mInterstitialAd = null
                 Log.d("MainActivity", "Ad failed to load: ${adError.message}")
+                // Call the callback immediately if the ad fails to load
+                onAdCompleted()
             }
 
             override fun onAdLoaded(interstitialAd: InterstitialAd) {
                 mInterstitialAd = interstitialAd
-                // Optionally show the ad immediately or at a later time
+                // Show the ad
                 mInterstitialAd?.show(requireActivity())
+
+                // Listen for when the ad is dismissed (ad completed)
+                mInterstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
+                    override fun onAdDismissedFullScreenContent() {
+                        super.onAdDismissedFullScreenContent()
+                        // Ad is dismissed, now execute the callback
+                        onAdCompleted()
+                    }
+
+                    override fun onAdFailedToShowFullScreenContent(adError: AdError) {
+                        super.onAdFailedToShowFullScreenContent(adError)
+                        // Handle failure to show the ad and proceed with the callback
+                        Log.d("MainActivity", "Ad failed to show: ${adError.message}")
+                        onAdCompleted()
+                    }
+                }
             }
         })
     }
+
+
+//    override fun loadAd() {
+//        val adRequest = AdRequest.Builder().build()
+//        InterstitialAd.load(requireContext(), "ca-app-pub-3940256099942544/1033173712", adRequest, object : InterstitialAdLoadCallback() {
+//            override fun onAdFailedToLoad(adError: LoadAdError) {
+//                mInterstitialAd = null
+//                Log.d("MainActivity", "Ad failed to load: ${adError.message}")
+//            }
+//
+//            override fun onAdLoaded(interstitialAd: InterstitialAd) {
+//                mInterstitialAd = interstitialAd
+//                // Optionally show the ad immediately or at a later time
+//                mInterstitialAd?.show(requireActivity())
+//            }
+//        })
+//    }
+
+
 }

@@ -70,12 +70,13 @@ class FirstTimeInfoViewModel : ViewModel() {
                 getDownloadCount(userUid) { downloadCount ->
                     getEligible(userUid) { dbEligibility ->
                         getTransaction(userUid) { dbtransaction ->
-                            getVerification(userUid){ dbverificationStatus->
+                            getPaid(userUid) { dbpaid ->
 
                                 // Determine the values for numofuploadedFiles, earnings, and downloadCount
                                 val numofUploadedFiles = numFiles ?: 0
                                 val totalEarnings = earnings ?: 0
                                 val totalDownloadCount = downloadCount ?: 0
+                                val paid = dbpaid ?: 0.0
                                 val finalEligibility = if (dbEligibility == "ELIGIBLE") {
                                     dbEligibility // Keep the existing eligibility
                                 } else {
@@ -89,11 +90,6 @@ class FirstTimeInfoViewModel : ViewModel() {
                                     transaction
                                 } else {
                                     dbtransaction // Change to NOT ELIGIBLE
-                                }
-                                val finalVerification = if (dbverificationStatus == "VERIFIED") {
-                                    dbverificationStatus // Keep the existing eligibility
-                                } else {
-                                    verificationStatus
                                 }
                                 val userMetadata = mapOf(
                                     "bio" to bio,
@@ -115,7 +111,8 @@ class FirstTimeInfoViewModel : ViewModel() {
                                     "eligibility" to finalEligibility,
                                     "upi" to upi,
                                     "transaction" to finalTransact,
-                                    "verificationStatus" to finalVerification
+                                    "verificationStatus" to verificationStatus,
+                                    "paidEarnings" to paid
                                 )
 
                                 // Save the metadata to the database
@@ -178,6 +175,19 @@ class FirstTimeInfoViewModel : ViewModel() {
             }
         })
     }
+    private fun getPaid(userUid: String, callback: (Double?) -> Unit) {
+        databaseRef.child(userUid).child("paidEarnings").addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val downloadCount = snapshot.getValue(Double::class.java)
+                callback(downloadCount)
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                Log.e("Database", "Failed to fetch download count: ${error.message}")
+                callback(null)
+            }
+        })
+    }
     private fun getTransaction(userUid: String, callback: (String?) -> Unit) {
         databaseRef.child(userUid).child("transaction").addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -223,7 +233,8 @@ class FirstTimeInfoViewModel : ViewModel() {
         linkedin: String? = null,
         about: String? = null,
         email: String? = null,
-        upi: String? =null
+        upi: String? =null,
+        verificationStatus: String?
     ) {
         val updates = mutableMapOf<String, Any>()
 
@@ -236,6 +247,7 @@ class FirstTimeInfoViewModel : ViewModel() {
         about?.let { updates["about"] = it }
         email?.let { updates["email"] = it }
         upi?.let { updates["upi"] = it }
+        verificationStatus?.let { updates["verificationStatus"] = it }
 
         if (updates.isNotEmpty()) {
             databaseRef.child(userUid).updateChildren(updates)

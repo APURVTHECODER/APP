@@ -1,12 +1,10 @@
 package com.example.salostop.views.account
 
-import android.app.AlertDialog
-import android.content.Context
+
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
-import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -15,7 +13,9 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -25,17 +25,23 @@ import com.example.salostop.databinding.FragmentNotificationsBinding
 import com.example.salostop.gmail.GmailActivity
 import com.example.salostop.gmail.GmailFragment
 import com.example.salostop.models.User
+import com.example.salostop.notification.Notification
+import com.example.salostop.notification.NotificationApi
+import com.example.salostop.notification.NotificationData
 import com.example.salostop.viewmodels.AuthViewModel
 import com.example.salostop.viewmodels.NotificationsViewModel
 import com.example.salostop.views.MainActivity
 import com.example.salostop.views.login.LoginActivity
 import com.example.salostop.views.onetimeinfo.FirstTimeActivity
 import com.example.salostop.views.onetimeinfo.FirstTimeActivityEdit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class NotificationsFragment : Fragment() {
 
     private lateinit var binding: FragmentNotificationsBinding
     private lateinit var viewModel: NotificationsViewModel
+    private lateinit var token: String// Store selected image URI
     private val viewModelAuth: AuthViewModel by viewModels()
     private lateinit var dummy: User
     private val selectedImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
@@ -56,7 +62,9 @@ class NotificationsFragment : Fragment() {
     ): View {
         binding = FragmentNotificationsBinding.inflate(inflater, container, false)
         viewModel = ViewModelProvider(this).get(NotificationsViewModel::class.java)
-
+        lifecycleScope.launch {
+            token=Utils.getDeviceToken()
+        }
         val userUid = Utils.getCurrentUserId() // Replace with actual user UID
         showProgressBar()
 
@@ -65,27 +73,25 @@ class NotificationsFragment : Fragment() {
         observeUserProfile()
         setupLogoutButton() // Set up the logout button
         onMyUploadsClick()
-        editProfile()
         setupRedeemCoin()
+
         editInfo()
-        setUpSupport()
+//        setUpSupport()
         reportBug()
         return binding.root
     }
 
-    private fun setUpSupport() {
-        binding.support.setOnClickListener {
-            // Show an AlertDialog when the 'eligible' icon is clicked
-            AlertDialog.Builder(requireContext())
-                .setTitle("Support Information")
-                .setMessage("Mail to connect.cxo@gmail.com for any further queries")
-                .setPositiveButton("OK") { dialog, _ ->
-                    dialog.dismiss()
-                }
-                .setCancelable(true) // Allow the dialog to be dismissed when clicking outside
-                .show()
-        }
-    }
+//    private fun setUpSupport() {
+//        binding.support.setOnClickListener {
+//            // Show an AlertDialog with a blank line between two lines of text
+//            AlertDialog.Builder(requireContext())
+//                .setTitle("Support Information")
+//                .setMessage("Mail to connect.cxo@gmail.com for any further queries\n\nPlease feel free to reach out!")  // Adding \n\n for a blank line
+//                .setCancelable(true) // Allow the dialog to be dismissed when clicking outside
+//                .show()
+//        }
+//
+//    }
 
     private fun reportBug() {
         binding.bug.setOnClickListener {
@@ -100,7 +106,7 @@ class NotificationsFragment : Fragment() {
         binding.coins.setOnClickListener {
             val bundle = Bundle().apply {
                 putString("upi",dummy.upi)
-                putDouble("earnings",dummy.earnings)
+                putDouble("earnings",dummy.earnings-dummy.paidEarnings)
                 putString("transaction", dummy.transaction)
                 putString("user_uid", dummy.uid)
                 putString("user_name", dummy.name)
@@ -108,11 +114,32 @@ class NotificationsFragment : Fragment() {
                 putString("user_mobile_number", dummy.mobileNumber)
                 putString("verification", dummy.verificationStatus)
                 putString("eligibility", dummy.eligibility) // Replace "key_name" with your key and "YourStringValue" with the string you want to pass
+                putString("token", token)
             }
             findNavController().navigate(R.id.action_navigation_notifications_to_coinsFragment,bundle)
         }
     }
+    private fun sendNotification(rectoken: String, send: String, mess: String) {
+        lifecycleScope.launch(Dispatchers.IO) { // Switch to IO dispatcher for network operation
+            val notification = Notification(
+                message = NotificationData(
+                    token = rectoken,
+                    hashMapOf("title" to "$send", "body" to "$mess")
+                )
+            )
 
+            try {
+                val response = NotificationApi.create().sendNotification(notification).execute() // Synchronous call
+                if (response.isSuccessful) {
+                    Log.d("Notification", "Sent successfully!")
+                } else {
+                    Log.e("Notification", "Failed to send notification: ${response.errorBody()?.string()}")
+                }
+            } catch (e: Exception) {
+                Log.e("Notification", "Error sending notification: ${e.message}")
+            }
+        }
+    }
     private fun editInfo() {
         binding.editProfile.setOnClickListener {
             val intent = Intent(requireActivity(), FirstTimeActivityEdit::class.java) // Replace EditInfoActivity with your target activity
@@ -136,11 +163,7 @@ class NotificationsFragment : Fragment() {
     }
 
 
-    private fun editProfile() {
-        binding.btnImage.setOnClickListener {
-                selectedImage.launch("image/*")
-        }
-    }
+
 
     private fun setupLogoutButton() {
         binding.logout.setOnClickListener {
@@ -156,6 +179,20 @@ class NotificationsFragment : Fragment() {
         requireActivity().finish() // Optionally finish the current activity
     }
     private fun observeUserProfile() {
+        viewModel.getTotalDownloadCount(Utils.getCurrentUserId()).observe(viewLifecycleOwner, Observer { totalDownloadCount ->
+            // Update the TextView with the total download count
+            fun formatNumber(number: Int): String {
+                return if (number >= 1000) {
+                    // Format the number to keep only the first digit and add "K"
+                    val formattedNumber = (number / 100).toFloat() / 10 // Keeps only one digit after the decimal
+                    "${formattedNumber}K"
+                } else {
+                    number.toString() // Return the number as is if it's less than 1000
+                }
+            }
+//            binding.download.text =formatNumber(totalDownloadCount)
+        })
+
         viewModel.userProfile.observe(viewLifecycleOwner) { userProfile ->
             userProfile?.let {
                 dummy=userProfile
@@ -176,20 +213,21 @@ class NotificationsFragment : Fragment() {
                 // Function to format Double earnings with similar "K" logic
                 fun formatEarnings(earnings: Double): String {
                     return if (earnings >= 1000) {
-                        // Format the earnings with one decimal place followed by "K"
-                        val formattedEarnings = (earnings / 100).toFloat() / 10
-                        "${formattedEarnings}K"
+                        // Round to the nearest one decimal place and format it with "K"
+                        val formattedEarnings = (earnings / 1000).toFloat() // Convert to 'K' scale (dividing by 1000)
+                        String.format("%.1fK", formattedEarnings) // Format to 1 decimal place
                     } else {
                         earnings.toString() // Return the earnings as is if less than 1000
                     }
                 }
 
+                binding.download.text =formatNumber(it.totalDownloadCount)
 // Set the formatted text for each view
                 binding.upload.text = formatNumber(it.numofuploadedFiles)
-                binding.earning.text = formatEarnings(it.earnings) // Use formatEarnings for Double
-                binding.download.text = formatNumber(it.downloadCount)
-
-                binding.link.text=it.linkedin
+                    binding.earning.text = formatEarnings(it.earnings)
+                 // Use formatEarnings for Double
+//
+//                binding.link.text=it.linkedin
                 val verificationStatus = it.verificationStatus
                 val textView: TextView = binding.verification
 
@@ -220,7 +258,10 @@ class NotificationsFragment : Fragment() {
 
     private fun onMyUploadsClick() {
         binding.uploadButton.setOnClickListener {
-            findNavController().navigate(R.id.action_navigation_notifications_to_noteStatusFragment)
+            val bundle = Bundle().apply {
+                putString("verification", dummy.verificationStatus)
+            }
+            findNavController().navigate(R.id.action_navigation_notifications_to_noteStatusFragment,bundle)
         }
     }
 }

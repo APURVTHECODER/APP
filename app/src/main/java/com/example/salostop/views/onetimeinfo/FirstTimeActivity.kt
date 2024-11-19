@@ -13,7 +13,6 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.net.toUri
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CircleCrop
@@ -64,39 +63,13 @@ class FirstTimeActivity : AppCompatActivity() {
                 .transform(CircleCrop()) // This transforms the image into a circle
                 .into(binding.btnImage) // Show selected image
 
-            enableUploadButton() // Enable the upload button if all fields are filled
+            // Enable the upload button if all fields are filled
         }
     }
     private fun startReminder() {
         handler.post(reminderRunnable) // Start the reminder task
     }
 
-    private fun stopReminder() {
-        handler.removeCallbacks(reminderRunnable) // Stop the reminder task
-    }
-    private fun areAllFieldsFilled(): Boolean {
-        return !binding.username.text.isNullOrEmpty() &&
-                !binding.bio.text.isNullOrEmpty() &&
-                !binding.phone.text.isNullOrEmpty() &&
-                !binding.linkedin.text.isNullOrEmpty() &&
-                !binding.about.text.isNullOrEmpty() &&
-                !binding.domain.text.isNullOrEmpty()
-    }
-    private fun onContinueClick() {
-        name = binding.username.text.toString()
-        bio = binding.bio.text.toString()
-        // Other fields can also be read here if necessary
-    }
-
-    private fun enableUploadButton() {
-        binding.uploadButton.isEnabled = !name.isNullOrEmpty() &&
-                !bio.isNullOrEmpty() &&
-                !binding.phone.text.isNullOrEmpty() &&
-                !binding.linkedin.text.isNullOrEmpty() &&
-                !binding.about.text.isNullOrEmpty() &&
-                !binding.domain.text.isNullOrEmpty() &&
-                selectedImageUri != null
-    }
 
     private fun saveUserInfo(context: Context, info: Boolean) {
         val sharedPreferences = context.getSharedPreferences("appPrefs", Context.MODE_PRIVATE)
@@ -104,7 +77,7 @@ class FirstTimeActivity : AppCompatActivity() {
         editor.putBoolean("info", info)
         editor.apply()
     }
-    private fun  uploadDetails() {
+    private fun uploadDetails() {
         // Retrieve values from input fields
         val phoneNumber = binding.phone.text.toString()
         val linkedinUrl = binding.linkedin.text.toString()
@@ -112,15 +85,17 @@ class FirstTimeActivity : AppCompatActivity() {
         val domainText = binding.domain.text.toString() // Get domain text
         val upi = binding.upi.text.toString() ?: ""
 
+        // The image must be selected and all other fields must be filled
         if (selectedImageUri != null && !name.isNullOrEmpty() && !bio.isNullOrEmpty()) {
             progressLayout.visibility = View.VISIBLE
             setInputFieldsEnabled(false)
+
             // Start a coroutine for delay
             CoroutineScope(Dispatchers.Main).launch {
                 delay(1000) // Wait for 1 second before proceeding
 
                 val userUid = Utils.getCurrentUserId()
-                viewModel.uploadFileToStorage(selectedImageUri!!, userUid, name!!, bio!!, phoneNumber, deviceToken, domainText, linkedinUrl, aboutText, Utils.getEmailId(), "NOT ELIGIBLE",upi,"NO TRANSACTION","NOT VERIFIED")
+                viewModel.uploadFileToStorage(selectedImageUri!!, userUid, name!!, bio!!, phoneNumber, deviceToken, domainText, linkedinUrl, aboutText, Utils.getEmailId(), "NOT ELIGIBLE", upi, "NO TRANSACTION", "NOT VERIFIED")
                     .addOnCompleteListener { task ->
                         progressLayout.visibility = View.GONE
                         setInputFieldsEnabled(true)
@@ -138,9 +113,9 @@ class FirstTimeActivity : AppCompatActivity() {
                                 about = aboutText,
                                 email = Utils.getEmailId(),
                                 upi = upi,
+                                verificationStatus = "NOT VERIFIED"
                             )
                             startActivity(Intent(this@FirstTimeActivity, MainActivity::class.java))
-//                            Utils.showToast(this@FirstTimeActivity, "Upload failed: ${task.exception?.message}")
                         }
                     }
             }
@@ -148,6 +123,7 @@ class FirstTimeActivity : AppCompatActivity() {
             Utils.showToast(this, "Please fill all fields and select an image before uploading.")
         }
     }
+
 
     private fun setInputFieldsEnabled(isEnabled: Boolean) {
         binding.username.isEnabled = isEnabled
@@ -165,7 +141,6 @@ class FirstTimeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityFirstTimeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         viewModel = ViewModelProvider(this).get(FirstTimeInfoViewModel::class.java)
         getDeviceToken()
         val userUid = intent.getStringExtra("user_uid") ?: ""
@@ -187,8 +162,11 @@ class FirstTimeActivity : AppCompatActivity() {
         email=useremail
         startReminder()
         binding.linkedin.setText(userLinkedin)
+        linkedin= userLinkedin
         binding.about.setText(userAbout)
+        about=userAbout
         binding.domain.setText(userDomain)
+        domain= userDomain
         if (!userimg.isNullOrEmpty()) {
             Glide.with(this)
                 .load(userimg) // Load the image from the URL
@@ -201,15 +179,13 @@ class FirstTimeActivity : AppCompatActivity() {
         progressLayout = findViewById(R.id.progressLayout)
         // Add TextWatchers for the input fields
         setupTextWatchers()
-        enableUploadButton()
+
+
         binding.btnImage.setOnClickListener {
-            // Check if all required fields are filled
-            if (areAllFieldsFilled()) {
-                selectedImage.launch("image/*")
-            } else {
-                Utils.showToast(this, "Please fill all fields before selecting an image.")
-            }
+            // Image upload can happen any time
+            selectedImage.launch("image/*") // Let the user choose an image without restrictions
         }
+
         binding.uploadButton.setOnClickListener {
             saveUserInfo(this,true)
             uploadDetails() } // Trigger upload on button click
@@ -217,19 +193,20 @@ class FirstTimeActivity : AppCompatActivity() {
 
     private fun setupTextWatchers() {
         binding.username.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) { name = s.toString(); enableUploadButton() }
+            override fun afterTextChanged(s: Editable?) { name = s.toString(); }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
 
         binding.bio.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) { bio = s.toString(); enableUploadButton() }
+            override fun afterTextChanged(s: Editable?) { bio = s.toString(); }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
 
-        // Add other TextWatchers similarly for domain, linkedin, about, and phone...
+        // Add other TextWatchers for domain, linkedin, about, and phone...
     }
+
 
     private fun getDeviceToken() {
         FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
@@ -241,5 +218,6 @@ class FirstTimeActivity : AppCompatActivity() {
             }
         }
     }
+
 }
 

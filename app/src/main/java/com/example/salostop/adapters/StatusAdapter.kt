@@ -1,5 +1,6 @@
 package com.example.salostop.adapters;
 
+import android.app.AlertDialog
 import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
@@ -23,7 +24,7 @@ import com.example.salostop.databinding.ItemListStatusBinding
 import com.example.salostop.models.NotesItem
 import java.util.Locale
 
-class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<StatusAdapter.StatusAdapterViewHolder>(),
+class StatusAdapter(private val requireContext: Context,private val deleteClickListener: (NotesItem) -> Unit) : RecyclerView.Adapter<StatusAdapter.StatusAdapterViewHolder>(),
     Filterable {
     private lateinit var originalList:  ArrayList<NotesItem>
     private val diffUtil = object : DiffUtil.ItemCallback<NotesItem>() {
@@ -98,10 +99,33 @@ class StatusAdapter(private val requireContext: Context) : RecyclerView.Adapter<
                         Utils.showToast(requireContext, "Unsupported file type, sorry")
                         return@setOnClickListener
                     }
+
                 }
 
                 requireContext.startActivity(intent)
             }
+            delete.setOnClickListener {
+                // Show the confirmation dialog
+                val builder = AlertDialog.Builder(requireContext)
+                builder.setTitle("Warning")
+                    .setMessage("Be cautious, this will be deleted permanently and cannot be restored by any means.")
+                    .setCancelable(false) // Prevent dialog from being dismissed by tapping outside
+
+                    // "Yes" button - delete the note
+                    .setPositiveButton("Yes") { dialog, _ ->
+                        deleteClickListener(item)  // Invoke the delete function
+                        dialog.dismiss()  // Dismiss the dialog
+                    }
+
+                    // "No" button - just close the dialog
+                    .setNegativeButton("No") { dialog, _ ->
+                        dialog.dismiss()  // Just close the dialog, no action taken
+                    }
+
+                // Show the dialog
+                builder.create().show()
+            }
+
         }
     }
 

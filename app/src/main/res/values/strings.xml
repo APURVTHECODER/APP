@@ -32,6 +32,14 @@
     <string name="dashboard_tab_3">Evolution</string>
     <string name="dashboard_tab_4">Moves</string>
     <string name="title_notifications">Account</string>
+    <string name="upload_rules">
+        While uploading kindly adhere to these guidelines:\n\n
+        1. Content Integrity And Accuracy.\n\n
+        2. Respectful And Constructive Content.\n\n
+        3. Privacy And Confidentiality.\n\n
+        4. No Spam or Self-Promotion.\n\n
+        5. Community Responsibility And Reporting.
+    </string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="full_name">full name</string>

@@ -48,6 +48,9 @@
                 android:drawablePadding="10dp"
                 android:gravity="center_vertical"
                 android:hint="Search"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:imeOptions="actionSearch"
                 android:padding="10dp"
                 android:textColorHint="@color/black" />
         </com.google.android.material.card.MaterialCardView>

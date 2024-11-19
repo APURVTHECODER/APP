@@ -31,6 +31,7 @@ class BugFragment : Fragment() {
             val fileName = getFileName(it)
             binding.pdf.text = fileName
             binding.pdf.visibility = View.VISIBLE
+            binding.imageInCard.visibility= View.GONE
         }
     }
 

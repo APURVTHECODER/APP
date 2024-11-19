@@ -88,18 +88,28 @@
         val item = differ.currentList[position]
         holder.binding.apply {
             textViewName.text = item.title
-            textViewType1.text = item.category
+//            textViewType1.text = item.category
             textViewType2.text = item.uploadedBy
             // Function to format the number as "K" if greater than 1000
             fun formatNumber(number: Long): String {
-                return if (number >= 1000) {
-                    // Format the number to keep only the first digit and add "K"
-                    val formattedNumber = (number / 100).toFloat() / 10 // Keeps only one digit after the decimal
-                    "${formattedNumber}K"
-                } else {
-                    number.toString() // Return the number as is if it's less than 1000
+                return when {
+                    number >= 1_000_000 -> {
+                        // For numbers greater than or equal to 1 million, format with "M"
+                        val formattedNumber = (number / 100_000).toFloat() / 10 // Keep one digit after the decimal
+                        "${formattedNumber}M"
+                    }
+                    number >= 1_000 -> {
+                        // For numbers greater than or equal to 1 thousand, format with "K"
+                        val formattedNumber = (number / 100).toFloat() / 10 // Keep one digit after the decimal
+                        "${formattedNumber}K"
+                    }
+                    else -> {
+                        // For numbers less than 1000, return the number as is
+                        number.toString()
+                    }
                 }
             }
+
             likesCount.text = formatNumber(item.likesCount)
             viewCount.text = formatNumber(item.viewCount)
             downloadCount.text = formatNumber(item.downloadCount)
@@ -136,36 +146,46 @@
             showDialogOther(holder.binding.root.context, item.title, item.category, item.desc, item.nid)
         }
         holder.binding.downloadButton.setOnClickListener {
-            adLoader.loadAd()
-            incrementCount("downloadCount", item.nid,item.uid)
-            downloadFile(item.downloadUrl,item.type)
-        }
-        holder.binding.view.setOnClickListener {
-            adLoader.loadAd()
-            incrementCount("viewCount", item.nid,item.uid)
-            val fileType = item.type // Get the type of the file from the item
-            val pdfUrl = item.downloadUrl // Get the actual URL
-            val intent = Intent(requireContext, PdfViewerActivity::class.java)
-            when (fileType) {
-                "PDF" -> {
-                    // It's a PDF URL
-                    intent.putExtra("FILE_TYPE", "PDF")
-                    intent.putExtra("FILE_URL", pdfUrl)
-                }
-                "IMAGE" -> {
-                    // It's an image URL
-                    intent.putExtra("FILE_TYPE", "IMAGE")
-                    intent.putExtra("FILE_URL", pdfUrl)
-                }
-                else -> {
-                    // Handle unsupported file types if necessary
-                    Utils.showToast(requireContext, "Unsupported file type, sorry")
-                    return@setOnClickListener
-                }
+            // Load the ad and wait until it is completed before starting the download
+            adLoader.loadAd {
+                // Ad is completed (either dismissed or failed to show), now proceed with the download
+                incrementCount("downloadCount", item.nid, item.uid)
+                incrementCount("totalDownloadCount", item.nid, item.uid)
+                incrementCount("earnings", item.nid, item.uid)
+                downloadFile(item.downloadUrl, item.type)
             }
-            requireContext.startActivity(intent)
+        }
+
+        holder.binding.view.setOnClickListener {
+            adLoader.loadAd {
+                incrementCount("viewCount", item.nid, item.uid)
+                val fileType = item.type // Get the type of the file from the item
+                val pdfUrl = item.downloadUrl // Get the actual URL
+                val intent = Intent(requireContext, PdfViewerActivity::class.java)
+                when (fileType) {
+                    "PDF" -> {
+                        // It's a PDF URL
+                        intent.putExtra("FILE_TYPE", "PDF")
+                        intent.putExtra("FILE_URL", pdfUrl)
+                    }
+
+                    "IMAGE" -> {
+                        // It's an image URL
+                        intent.putExtra("FILE_TYPE", "IMAGE")
+                        intent.putExtra("FILE_URL", pdfUrl)
+                    }
+
+                    else -> {
+                        // Handle unsupported file types if necessary
+                        Utils.showToast(requireContext, "Unsupported file type, sorry")
+                        return@loadAd
+                    }
+                }
+                requireContext.startActivity(intent)
+            }
         }
     }
+
         private fun showDialogOther(
             context: Context,
             title: String,
@@ -243,7 +263,7 @@
             }
             layout.addView(messageTextView)
             val messageTextView2 = TextView(context).apply {
-                text = "Status - $about"
+                text = "Bio - $about"
                 textSize = 16f // Slightly larger text size for better readability
                 setTextColor(getTextColor(context)) // Set text color dynamically based on theme
                 setPadding(16, 16, 16, 16) // Padding for spacing
@@ -425,8 +445,12 @@
             })
         }
         private fun incrementCount(countType: String, noteId: String,uid: String) {
-            val database = FirebaseDatabase.getInstance().getReference("Files/$uid/$noteId")
-
+            val database = if(countType=="earnings" || countType=="totalDownloadCount"){
+                FirebaseDatabase.getInstance().getReference("AllUsers/Users/$uid/")
+            }
+            else{
+                FirebaseDatabase.getInstance().getReference("Files/$uid/$noteId")
+            }
             database.child(countType).runTransaction(object : Transaction.Handler {
                 override fun doTransaction(currentCount: MutableData): Transaction.Result {
                     val count = currentCount.value as Long? ?: 0L // Ensure to treat it as Long

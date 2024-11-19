@@ -46,6 +46,7 @@ class NotesViewModel : ViewModel() {
                         val status = noteSnapshot.child("status").getValue(String::class.java) ?: ""
                         val desc = noteSnapshot.child("desc").getValue(String::class.java) ?: ""
 
+
                         referenceUser.addListenerForSingleValueEvent(object : ValueEventListener {
                             override fun onDataChange(userSnapshot: DataSnapshot) {
                                 if (userSnapshot.exists()) {
