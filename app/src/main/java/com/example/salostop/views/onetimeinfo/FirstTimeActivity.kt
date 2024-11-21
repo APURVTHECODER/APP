@@ -2,6 +2,7 @@ package com.example.salostop.views.onetimeinfo
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -36,7 +37,7 @@ class FirstTimeActivity : AppCompatActivity() {
     private var linkedin: String? = null
     private var about: String? = null
     private lateinit var email: String
-    private lateinit var userNumber: String
+    private var userNumber: String? = null
     private lateinit var deviceToken: String
     private lateinit var progressLayout: FrameLayout
 
@@ -86,10 +87,10 @@ class FirstTimeActivity : AppCompatActivity() {
         val upi = binding.upi.text.toString() ?: ""
 
         // The image must be selected and all other fields must be filled
-        if (selectedImageUri != null && !name.isNullOrEmpty() && !bio.isNullOrEmpty()) {
+        if (selectedImageUri != null && !name.isNullOrEmpty() && !bio.isNullOrEmpty() && !userNumber.isNullOrEmpty() && !domain.isNullOrEmpty()) {
             progressLayout.visibility = View.VISIBLE
             setInputFieldsEnabled(false)
-
+//            Utils.showToast(this,userNumber.toString())
             // Start a coroutine for delay
             CoroutineScope(Dispatchers.Main).launch {
                 delay(1000) // Wait for 1 second before proceeding
@@ -106,7 +107,7 @@ class FirstTimeActivity : AppCompatActivity() {
                                 userUid,
                                 name = name,
                                 bio = bio,
-                                number = phoneNumber,
+                                number = userNumber,
                                 deviceToken = deviceToken,
                                 domain = domainText,
                                 linkedin = linkedinUrl,
@@ -140,6 +141,7 @@ class FirstTimeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityFirstTimeBinding.inflate(layoutInflater)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setContentView(binding.root)
         viewModel = ViewModelProvider(this).get(FirstTimeInfoViewModel::class.java)
         getDeviceToken()
@@ -167,6 +169,8 @@ class FirstTimeActivity : AppCompatActivity() {
         about=userAbout
         binding.domain.setText(userDomain)
         domain= userDomain
+        binding.phone.setText(userPhone)
+        userNumber= userPhone
         if (!userimg.isNullOrEmpty()) {
             Glide.with(this)
                 .load(userimg) // Load the image from the URL
@@ -174,7 +178,6 @@ class FirstTimeActivity : AppCompatActivity() {
                 .into(binding.btnImage)
             selectedImageUri = Uri.parse(userimg)// Set the image into your ImageView
         }
-        userNumber = intent.getStringExtra("USER_NUMBER").toString()
         email = intent.getStringExtra("EMAIL").toString()
         progressLayout = findViewById(R.id.progressLayout)
         // Add TextWatchers for the input fields
@@ -200,6 +203,18 @@ class FirstTimeActivity : AppCompatActivity() {
 
         binding.bio.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) { bio = s.toString(); }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+
+        binding.phone.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) { userNumber = s.toString(); }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
+
+        binding.domain.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) { domain = s.toString(); }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })

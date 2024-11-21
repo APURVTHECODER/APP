@@ -141,7 +141,7 @@ class NotesFragment : Fragment(), LoadAd {
         val adRequest = AdRequest.Builder().build()
 
         // Load the interstitial ad
-        InterstitialAd.load(requireContext(), "ca-app-pub-3940256099942544/1033173712", adRequest, object : InterstitialAdLoadCallback() {
+        InterstitialAd.load(requireContext(), "ca-app-pub-5109313279104968/7357421934", adRequest, object : InterstitialAdLoadCallback() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 mInterstitialAd = null
                 Log.d("MainActivity", "Ad failed to load: ${adError.message}")

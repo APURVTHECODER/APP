@@ -75,7 +75,7 @@ class MainActivity : AppCompatActivity(){
         }
         setContentView(binding.root)
         val adView = AdView(this)
-        adView.adUnitId = "ca-app-pub-3940256099942544/9214589741" // Corrected the ad unit ID
+        adView.adUnitId = "ca-app-pub-5109313279104968/2102231416" // Corrected the ad unit ID
         adView.setAdSize(BANNER) // Ensure to import AdSize
 
         // Replace ad container with new ad view.
