@@ -1,5 +1,6 @@
 package com.example.salostop.views.onetimeinfo
 
+import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -70,17 +71,18 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         val linkedinChanged = binding.linkedin.text.toString() != (initialLinkedin ?: "")
         val upiChanged = binding.upi.text.toString() != (initialUpiId ?: "")
         val imageChanged = selectedImageUri?.toString() != initialImageUri
-        val isNameEmpty = binding.username.text.toString().isEmpty()
-        val isBioEmpty = binding.bio.text.toString().isEmpty()
-        val isDomainEmpty = binding.domain.text.toString().isEmpty()
+        val isNameEmpty = binding.username.text.toString().trim().isEmpty()
+        val isBioEmpty = binding.bio.text.toString().trim().isEmpty()
+        val isDomainEmpty = binding.domain.text.toString().trim().isEmpty()
+        val isNumEmpty = binding.phone.text.toString().trim().isEmpty()
         val isPhoneEmpty = binding.phone.text.toString() != (initialNumber ?: "")
         val isAboutEmpty = binding.about.text.toString() != (initialAbout ?: "")
         // Enable the "Save" button if any of the fields or the image has changed
-        binding.uploadButton.isEnabled = !(isNameEmpty || isBioEmpty || isDomainEmpty) &&
+        binding.uploadButton.isEnabled = !(isNameEmpty || isBioEmpty || isDomainEmpty || isNumEmpty) &&
                 (nameChanged || bioChanged || domainChanged || linkedinChanged || upiChanged || imageChanged || isPhoneEmpty || isAboutEmpty )
 
         // For debugging, you can print out the result
-//        Utils.showToast(this, "nameChanged, bioChanged=$upiChanged, domainChanged=$imageChanged")
+//        Utils.showToast(this, "domainChanged=$isPhoneEmpty, linkedinChanged=$isAboutEmpty")
     }
 
 
@@ -173,9 +175,9 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         initialBio = intent.getStringExtra("user_bio") ?: ""
         initialDomain = intent.getStringExtra("user_domain") ?: ""
         initialLinkedin = intent.getStringExtra("user_linkedin") ?: ""
-        initialUpiId = intent.getStringExtra("user_about") ?: ""
+        initialUpiId = intent.getStringExtra("upi") ?: ""
         initialNumber = intent.getStringExtra("user_mobile_number") ?: ""
-        initialAbout = intent.getStringExtra("user_mobile_number") ?: ""
+        initialAbout = intent.getStringExtra("user_about") ?: ""
         // Set text to fields and update variables
         binding.username.setText(userName)
         name = userName // Update variable
@@ -209,8 +211,27 @@ class FirstTimeActivityEdit : AppCompatActivity() {
             selectedImage.launch("image/*")
         }
         binding.uploadButton.setOnClickListener {
-            saveUserInfo(this,true)
-            uploadDetails() } // Trigger upload on button click
+            // Create the confirmation dialog
+            val builder = AlertDialog.Builder(this)
+            builder.setTitle("Important")
+            builder.setMessage("Are you sure you want to edit your details? It will require re-verification for updated details.")
+                .setCancelable(false) // Prevents dismissing by tapping outside
+                .setPositiveButton("Yes") { dialog, id ->
+                    // User clicked Yes, proceed with saving the user info and uploading details
+                    saveUserInfo(this, true)
+                    uploadDetails()
+                    dialog.dismiss() // Dismiss the dialog after confirmation
+                }
+                .setNegativeButton("No") { dialog, id ->
+                    // User clicked No, just dismiss the dialog without any action
+                    dialog.dismiss()
+                }
+
+            // Show the dialog
+            val alert = builder.create()
+            alert.show()
+        }
+// Trigger upload on button click
     }
 
     private fun setupBackClick() {
@@ -225,22 +246,41 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         binding.username.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 enableUploadButton() // Recheck if the fields are modified
+                name=s.toString()
+                // Validate the phone number
+                if (name!!.trim().isEmpty()) {
+                    binding.username.error = "Cannot be empty" // Show error if not 10 digits
+                } else {
+                    binding.username.error = null // Clear the error if valid
+                }
             }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
         binding.phone.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
-                userNumber = s.toString();
-                enableUploadButton() // Recheck if the fields are modified
+                userNumber = s.toString()
+                enableUploadButton()
+                // Validate the phone number
+                if (userNumber?.length != 10) {
+                    binding.phone.error = "Phone number must be 10 digits" // Show error if not 10 digits
+                } else {
+                    binding.phone.error = null // Clear the error if valid
+                }
             }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
-
         binding.bio.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 enableUploadButton() // Recheck if the fields are modified
+                bio=s.toString()
+                // Validate the phone number
+                if (bio!!.trim().isEmpty()) {
+                    binding.bio.error = "Cannot be empty" // Show error if not 10 digits
+                } else {
+                    binding.bio.error = null // Clear the error if valid
+                }
             }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
@@ -249,6 +289,13 @@ class FirstTimeActivityEdit : AppCompatActivity() {
         binding.domain.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 enableUploadButton() // Recheck if the fields are modified
+                domain=s.toString()
+                // Validate the phone number
+                if (domain!!.trim().isEmpty()) {
+                    binding.domain.error = "Cannot be empty" // Show error if not 10 digits
+                } else {
+                    binding.domain.error = null // Clear the error if valid
+                }
             }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}

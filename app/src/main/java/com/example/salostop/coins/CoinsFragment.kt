@@ -1,12 +1,16 @@
 package com.example.salostop.coins
 
 import android.app.AlertDialog
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -14,6 +18,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.FragmentCoinsBinding
+import com.example.salostop.databinding.PopupInfoBinding
 import com.example.salostop.notification.Notification
 import com.example.salostop.notification.NotificationApi
 import com.example.salostop.notification.NotificationData
@@ -58,10 +63,42 @@ class CoinsFragment : Fragment() {
         // Handle upi text
         binding.upi.text = if (upi.isNullOrEmpty()) "Not Available" else upi
         onBackButton()
+        setupnetEarnInfo()
         if(coin>500){
             sendNotification(token!!,"Hurray","Now redeem coins to get your hard earned money!!")
         }
         return binding.root
+    }
+    private fun setupnetEarnInfo() {
+        binding.imageView.setOnClickListener { view ->
+            // Inflate the layout for the PopupWindow using view binding
+            val popupBinding = PopupInfoBinding.inflate(LayoutInflater.from(requireContext()))
+
+            // Create the PopupWindow
+            val popupWindow = PopupWindow(
+                popupBinding.root, // Use the root view of the inflated layout
+                resources.getDimensionPixelSize(R.dimen.popup_width), // Width
+                LinearLayout.LayoutParams.WRAP_CONTENT, // Height
+                // Height
+                true // Make the window dismissable when tapped outside
+            )
+
+            // Set a transparent background for the popup
+            popupWindow.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            popupWindow.isOutsideTouchable = true
+            popupWindow.isFocusable = true
+
+            // Show the PopupWindow near the "i" button
+            popupWindow.showAsDropDown(view, 0, 0)
+
+            // Set the content inside the Popup (text or other data)
+            popupBinding.popupText.text = "This field displays your net earnings."
+
+            // Close the PopupWindow if clicked inside
+            popupBinding.root.setOnClickListener {
+                popupWindow.dismiss() // Dismiss the popup when clicked inside
+            }
+        }
     }
     private fun sendNotification(rectoken: String, send: String, mess: String) {
         lifecycleScope.launch(Dispatchers.IO) { // Switch to IO dispatcher for network operation

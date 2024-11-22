@@ -12,7 +12,7 @@
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
         android:layout_width="0dp"
-        android:background="@drawable/gradient2_background"
+        android:background="@color/greenblue"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,9 +22,9 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@drawable/gradient2_background"
+            android:background="@color/greenblue"
             app:navigationIcon="@drawable/baseline_arrow_back_24"
-            app:titleTextColor="#FFFFFF"
+            app:titleTextColor="@color/primary_font_color"
             app:title="Uploaded Files"
             app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
 

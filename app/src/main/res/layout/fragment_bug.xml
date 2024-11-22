@@ -12,8 +12,8 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/gradient2_background"
-        app:titleTextColor="@color/white"
+        android:background="@color/greenblue"
+        app:titleTextColor="@color/primary_font_color"
         app:title="Report Bug"
         app:navigationIcon="@drawable/baseline_arrow_back_24"
         />
@@ -46,7 +46,11 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="4dp">
-
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/dotted_border"
+                android:layout_gravity="center">
                 <!-- ImageView in the center of the CardView -->
                 <ImageView
                     android:id="@+id/imageInCard"
@@ -70,6 +74,7 @@
                     android:textSize="18.20sp"
                     android:textStyle="bold"
                     />
+                </FrameLayout>
             </androidx.cardview.widget.CardView>
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -177,10 +182,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="60dp"
                         android:layout_gravity="center"
-                        android:backgroundTint="@color/dark_blue"
+                        android:backgroundTint="@color/greenblue"
                         android:text="Report"
                         android:textAllCaps="false"
-                        android:textColor="@color/white"
+                        android:textColor="@color/primary_font_color"
                         app:cornerRadius="10.40dp"/>
                 </com.google.android.material.textfield.TextInputLayout>
 

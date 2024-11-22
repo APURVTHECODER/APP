@@ -63,7 +63,7 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="Approved"
-                        android:textColor="@color/white"
+                        android:textColor="@color/primary_font_color"
                         android:textSize="12.00sp" />
                 </LinearLayout>
                 <LinearLayout

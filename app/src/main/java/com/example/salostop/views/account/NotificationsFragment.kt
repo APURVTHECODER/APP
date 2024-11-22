@@ -1,14 +1,20 @@
 package com.example.salostop.views.account
 
 
+import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
@@ -22,6 +28,7 @@ import com.bumptech.glide.request.RequestOptions
 import com.example.salostop.R
 import com.example.salostop.Utils
 import com.example.salostop.databinding.FragmentNotificationsBinding
+import com.example.salostop.databinding.PopupInfoBinding
 import com.example.salostop.gmail.GmailActivity
 import com.example.salostop.gmail.GmailFragment
 import com.example.salostop.models.User
@@ -74,13 +81,141 @@ class NotificationsFragment : Fragment() {
         setupLogoutButton() // Set up the logout button
         onMyUploadsClick()
         setupRedeemCoin()
-
+        setupVerifyInfo()
         editInfo()
+        setupUploadInfo()
+        setupDownloadInfo()
+        setupCoinInfo()
 //        setUpSupport()
         reportBug()
         return binding.root
     }
 
+    private fun setupVerifyInfo() {
+        binding.imageView.setOnClickListener { view ->
+            // Inflate the layout for the PopupWindow using view binding
+            val popupBinding = PopupInfoBinding.inflate(LayoutInflater.from(requireContext()))
+
+            // Create the PopupWindow
+            val popupWindow = PopupWindow(
+                popupBinding.root, // Use the root view of the inflated layout
+                resources.getDimensionPixelSize(R.dimen.popup_width), // Width
+                LinearLayout.LayoutParams.WRAP_CONTENT, // Height
+                true // Make the window dismissable when tapped outside
+            )
+
+            // Set a transparent background for the popup
+            popupWindow.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            popupWindow.isOutsideTouchable = true
+            popupWindow.isFocusable = true
+
+            // Show the PopupWindow near the "i" button
+            popupWindow.showAsDropDown(view, 0, 0)
+
+            // Set the content inside the Popup (text or other data)
+            popupBinding.popupText.text = "Profile verification status."
+
+            // Close the PopupWindow if clicked inside
+            popupBinding.root.setOnClickListener {
+                popupWindow.dismiss() // Dismiss the popup when clicked inside
+            }
+        }
+    }
+
+    private fun setupUploadInfo() {
+        binding.info3.setOnClickListener { view ->
+            // Inflate the layout for the PopupWindow using view binding
+            val popupBinding = PopupInfoBinding.inflate(LayoutInflater.from(requireContext()))
+
+            // Create the PopupWindow
+            val popupWindow = PopupWindow(
+                popupBinding.root, // Use the root view of the inflated layout
+                resources.getDimensionPixelSize(R.dimen.popup_width), // Width
+                LinearLayout.LayoutParams.WRAP_CONTENT, // Height
+                // Height
+                true // Make the window dismissable when tapped outside
+            )
+
+            // Set a transparent background for the popup
+            popupWindow.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            popupWindow.isOutsideTouchable = true
+            popupWindow.isFocusable = true
+
+            // Show the PopupWindow near the "i" button
+            popupWindow.showAsDropDown(view, 0, 0)
+
+            // Set the content inside the Popup (text or other data)
+            popupBinding.popupText.text = "Your uploads."
+
+            // Close the PopupWindow if clicked inside
+            popupBinding.root.setOnClickListener {
+                popupWindow.dismiss() // Dismiss the popup when clicked inside
+            }
+        }
+    }
+
+    private fun setupDownloadInfo() {
+        binding.info.setOnClickListener { view ->
+            // Inflate the layout for the PopupWindow using view binding
+            val popupBinding = PopupInfoBinding.inflate(LayoutInflater.from(requireContext()))
+
+            // Create the PopupWindow
+            val popupWindow = PopupWindow(
+                popupBinding.root, // Use the root view of the inflated layout
+                resources.getDimensionPixelSize(R.dimen.popup_width), // Width
+                LinearLayout.LayoutParams.WRAP_CONTENT, // Height
+                true // Make the window dismissable when tapped outside
+            )
+
+            // Set a transparent background for the popup
+            popupWindow.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            popupWindow.isOutsideTouchable = true
+            popupWindow.isFocusable = true
+
+            // Show the PopupWindow near the "i" button
+            popupWindow.showAsDropDown(view, 0, 0)
+
+            // Set the content inside the Popup (text or other data)
+            popupBinding.popupText.text = "Your files downloaded by other users."
+
+            // Close the PopupWindow if clicked inside
+            popupBinding.root.setOnClickListener {
+                popupWindow.dismiss() // Dismiss the popup when clicked inside
+            }
+        }
+    }
+
+    private fun setupCoinInfo() {
+        binding.info2.setOnClickListener { view ->
+            // Inflate the layout for the PopupWindow using view binding
+            val popupBinding = PopupInfoBinding.inflate(LayoutInflater.from(requireContext()))
+
+            // Create the PopupWindow
+            val popupWindow = PopupWindow(
+                popupBinding.root, // Use the root view of the inflated layout
+                resources.getDimensionPixelSize(R.dimen.popup_width), // Width
+                LinearLayout.LayoutParams.WRAP_CONTENT, // Height
+                // Height
+                true // Make the window dismissable when tapped outside
+            )
+
+            // Set a transparent background for the popup
+            popupWindow.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            popupWindow.isOutsideTouchable = true
+            popupWindow.isFocusable = true
+
+            // Show the PopupWindow near the "i" button
+            popupWindow.showAsDropDown(view, 0, 0)
+
+            // Set the content inside the Popup (text or other data)
+            popupBinding.popupText.text = "Lifetime earnings."
+
+            // Close the PopupWindow if clicked inside
+            popupBinding.root.setOnClickListener {
+                popupWindow.dismiss() // Dismiss the popup when clicked inside
+            }
+        }
+    }
 //    private fun setUpSupport() {
 //        binding.support.setOnClickListener {
 //            // Show an AlertDialog with a blank line between two lines of text
@@ -167,11 +302,24 @@ class NotificationsFragment : Fragment() {
 
     private fun setupLogoutButton() {
         binding.logout.setOnClickListener {
-            // Call logout function from AuthViewModel
-            viewModelAuth.logout(requireContext())
-            navigateToLogin() // Navigate back to login screen
+            // Create an AlertDialog to confirm logout
+            AlertDialog.Builder(requireContext())
+                .setTitle("Confirm Logout")
+                .setMessage("Are you sure you want to logout?")
+                .setPositiveButton("Yes") { dialog, _ ->
+                    // If user clicks "Yes", call logout function from AuthViewModel
+                    viewModelAuth.logout(requireContext())
+                    navigateToLogin() // Navigate back to login screen
+                    dialog.dismiss() // Dismiss the dialog
+                }
+                .setNegativeButton("No") { dialog, _ ->
+                    // If user clicks "No", just dismiss the dialog
+                    dialog.dismiss()
+                }
+                .show() // Display the dialog
         }
     }
+
     private fun navigateToLogin() {
         // Start the LoginActivity
         val intent = Intent(requireActivity(), GmailActivity::class.java)

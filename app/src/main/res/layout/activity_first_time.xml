@@ -220,7 +220,7 @@
                                     android:textColorHint="@color/black"
                                     android:layout_height="wrap_content"
                                     android:drawablePadding="6dp"
-                                    android:hint="Your domain"
+                                    android:hint="Your domain/sector"
                                     android:inputType="text"
                                     android:textSize="12sp" />
                             </com.google.android.material.textfield.TextInputLayout>
@@ -401,10 +401,10 @@
                     android:layout_gravity="center"
                     android:layout_margin="13.00dp"
                     android:layout_marginHorizontal="26.00dp"
-                    android:backgroundTint="@color/dark_blue"
+                    android:backgroundTint="@color/greenblue"
                     android:text="Save"
                     android:textAllCaps="false"
-                    android:textColor="@color/white"
+                    android:textColor="@color/primary_font_color"
                     app:cornerRadius="10.40dp"
             />
 

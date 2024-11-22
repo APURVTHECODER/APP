@@ -10,17 +10,19 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        >
 
         <RelativeLayout
             android:id="@+id/solid"
             android:layout_width="match_parent"
-            android:layout_height="150dp">
+            android:layout_height="160dp"
+            >
 
             <LinearLayout
-                android:background="@drawable/gradient2_background"
+                android:background="@drawable/background_gradient"
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
+                android:layout_height="160dp"
                 android:orientation="vertical">
 
                 <LinearLayout
@@ -56,31 +58,48 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:orientation="vertical"
-                        android:layout_marginBottom="15dp">
-
-                        <!-- Name -->
+        >
                         <TextView
                             android:id="@+id/name"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="4dp"
                             android:text="Username"
-                            android:textColor="#fff"
-                            android:textSize="18sp"
+                            android:textColor="@color/black"
+                            android:textSize="22sp"
                             android:textStyle="bold" />
-
-                        <!-- Verification Status -->
-                        <TextView
-                            android:id="@+id/verification"
+                        <!-- Name and ImageView in a horizontal layout -->
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins_light"
-                            android:text="Verification Status"
-                            android:textColor="#fff"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="4dp">
+
+                            <!-- Name -->
+
+                            <!-- Verification Status -->
+                            <TextView
+                                android:layout_gravity="center"
+                                android:id="@+id/verification"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semi_bold"
+                                android:text="Verification Status"
+                                android:textColor="@color/black"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                            <!-- ImageView -->
+                            <ImageView
+                                android:id="@+id/imageView"
+                                android:layout_gravity="top"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_marginStart="8dp"
+                                android:src="@drawable/baseline_info_outline_24_single" /> <!-- Replace with your image resource -->
+                        </LinearLayout>
+
 
                     </LinearLayout>
+
 
                 </LinearLayout>
 
@@ -130,37 +149,26 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="match_parent">
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/black"
                                 android:text="Uploads"
                                 android:textSize="17sp" />
+                                <ImageView
+                                    android:id="@+id/info3"
+                                    android:layout_gravity="center"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/baseline_info_outline_24_single" />
+                            </LinearLayout>
                             <TextView
                                 android:id="@+id/upload"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textStyle="bold"
-                                android:textSize="24sp"
-                                android:paddingTop="10dp"
-                                android:textColor="@color/black" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            android:layout_width="0dp"
-                            android:layout_weight="1"
-                            android:layout_height="match_parent">
-                            <TextView
-                                android:textColor="@color/black"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Downloads"
-                                android:textSize="17sp" />
-                            <TextView
-                                android:id="@+id/download"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
@@ -181,13 +189,61 @@
                                 android:layout_height="wrap_content"
                                 android:orientation="horizontal">
 
+                            <TextView
+                                android:textColor="@color/black"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Downloads"
+                                android:textSize="17sp" />
+                                <ImageView
+                                    android:id="@+id/info"
+                                    android:layout_gravity="center"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/baseline_info_outline_24_single" />
+                            </LinearLayout>
+                                <TextView
+                                android:id="@+id/download"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:textStyle="bold"
+                                android:textSize="24sp"
+                                android:paddingTop="10dp"
+                                android:textColor="@color/black" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="match_parent">
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
                                 <TextView
                                     android:textColor="@color/black"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="Coins"
                                     android:textSize="17sp" />
-                            </LinearLayout>
+                                    <ImageView
+                                        android:id="@+id/info2"
+                                        android:layout_gravity="center"
+                                        android:layout_width="16dp"
+                                        android:layout_height="16dp"
+                                        android:layout_marginStart="4dp"
+                                        android:src="@drawable/baseline_info_outline_24_single" />
+                                </LinearLayout>
+                                </LinearLayout>
                             <TextView
                                 android:id="@+id/earning"
                                 android:layout_width="wrap_content"

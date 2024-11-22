@@ -208,7 +208,16 @@ class FirstTimeActivity : AppCompatActivity() {
         })
 
         binding.phone.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) { userNumber = s.toString(); }
+            override fun afterTextChanged(s: Editable?) {
+                userNumber = s.toString()
+
+                // Validate the phone number
+                if (userNumber?.length != 10) {
+                    binding.phone.error = "Phone number must be 10 digits" // Show error if not 10 digits
+                } else {
+                    binding.phone.error = null // Clear the error if valid
+                }
+            }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })

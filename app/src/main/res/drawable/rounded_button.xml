@@ -1,24 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="true">
-        <shape android:shape="rectangle">
-            <gradient
-                android:angle="45"
-                android:startColor="@color/teal_700"
-                android:centerColor="@color/dark_blue"
-                android:endColor="@color/dark_blue"
-                android:type="linear"
-                android:useLevel="false" />
-            <corners android:radius="20dp"/>
-        </shape>
-    </item>
     <item>
         <shape android:shape="rectangle">
             <gradient
                 android:angle="45"
-                android:startColor="@color/teal_700"
-                android:centerColor="@color/dark_blue"
-                android:endColor="@color/dark_blue"
+                android:startColor="@color/greenblue"
+                android:centerColor="@color/greenblue"
+                android:endColor="@color/greenblue"
                 android:type="linear"
                 android:useLevel="false" />
             <corners android:radius="20dp"/>

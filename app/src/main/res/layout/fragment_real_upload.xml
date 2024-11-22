@@ -23,8 +23,9 @@
         android:layout_marginEnd="15dp"
         android:layout_marginStart="15dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/gradient2_background"
-        app:cardBackgroundColor="@color/dark_blue"
+        android:background="@color/greenblue"
+        android:backgroundTint="@color/greenblue"
+        app:cardBackgroundColor="@color/greenblue"
         app:layout_constraintBottom_toTopOf="@id/img"
         app:layout_constraintTop_toBottomOf="@id/img1"
         app:layout_constraintStart_toStartOf="parent"
@@ -44,7 +45,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/upload_rules"
-                android:textColor="@android:color/white"
+                android:textColor="@color/primary_font_color"
                 android:textSize="15sp"
                 android:padding="10dp" />
         </ScrollView>
@@ -62,7 +63,7 @@
             android:layout_marginStart="5dp"
             android:layout_marginTop="50dp"
             android:textSize="25sp"
-            android:textColor="@color/dark_blue"
+            android:textColor="@color/primary_font_color"
             android:textStyle="bold"
             android:fontFamily="@font/circularstd_bold"
             app:layout_constraintTop_toTopOf="parent"
@@ -99,9 +100,9 @@
         android:layout_marginBottom="80dp"
         android:layout_marginEnd="15dp"
         android:text="GO"
-        android:textColor="@color/white"
+        android:textColor="@color/primary_font_color"
         android:icon="@drawable/app1"
-        android:backgroundTint="@color/dark_blue"
+        android:backgroundTint="@color/greenblue"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
