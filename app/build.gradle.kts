@@ -69,6 +69,8 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.firebase.firestore)
     implementation(libs.androidx.activity)
+    implementation(libs.image.labeling.common)
+    implementation(libs.image.labeling.default.common)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -114,4 +116,34 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("com.google.auth:google-auth-library-oauth2-http:1.19.0")
+
+
+    // To recognize Latin script
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+
+    // To recognize Chinese script
+            implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+
+    // To recognize Devanagari script
+    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
+
+    // To recognize Japanese script
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+
+    // To recognize Korean script
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
+
+    // To recognize Chinese script
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.1")
+
+    // To recognize Devanagari script
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.1")
+
+    // To recognize Japanese script
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.1")
+
+    // To recognize Korean script
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-korean:16.0.1")
 }

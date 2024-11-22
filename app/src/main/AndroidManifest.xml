@@ -27,8 +27,11 @@
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-5109313279104968~9742976349" />
-
+            android:value="ca-app-pub-5109313279104968~9742976349"
+            />
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
         <activity
             android:name=".gmail.GmailActivity"
             android:screenOrientation="portrait"
