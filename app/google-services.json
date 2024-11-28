@@ -8,26 +8,55 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:831838121830:android:eaa378c146309fb130a2a7",
+        "mobilesdk_app_id": "1:831838121830:android:d718fdc8a0b10bb030a2a7",
         "android_client_info": {
-          "package_name": "com.example.salostop"
+          "package_name": "com.example.adminmint"
         }
       },
       "oauth_client": [
         {
-          "client_id": "831838121830-4euqqtf8i1oratg968i0jv4n7f60t70v.apps.googleusercontent.com",
+          "client_id": "831838121830-509rit66pjsfa1nernjnmkqrcbvteh3p.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.salostop",
+            "package_name": "com.example.adminmint",
             "certificate_hash": "e6f1dd3c9369fff63e7013d8f20b411ad065f230"
           }
         },
         {
-          "client_id": "831838121830-bqbku82mp7dlvido4q6l68u0sk7v4j3g.apps.googleusercontent.com",
+          "client_id": "831838121830-1qqosiqulhsarltd6pj81k7j1rsj4fpo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA80MUec6dEtSKZ5Tt7Z_zw6iz-S4t30Wg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "831838121830-1qqosiqulhsarltd6pj81k7j1rsj4fpo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831838121830:android:aec1f6d385f5cd3c30a2a7",
+        "android_client_info": {
+          "package_name": "com.studymint"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "831838121830-r0r8qd29r5bbt9i798evjllt1bsv07a8.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.salostop",
-            "certificate_hash": "ffb01cc6dedeb1917878aa6b8dcaaab440844ac2"
+            "package_name": "com.studymint",
+            "certificate_hash": "e6f1dd3c9369fff63e7013d8f20b411ad065f230"
           }
         },
         {

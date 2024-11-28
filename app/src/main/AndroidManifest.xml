@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
@@ -14,7 +15,7 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/logofirst"
+        android:icon="@drawable/logolatest"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
@@ -22,17 +23,17 @@
         tools:targetApi="31">
         <activity
             android:name=".views.onetimeinfo.FirstTimeActivityEdit"
-            android:screenOrientation="portrait"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="portrait" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-5109313279104968~9742976349" />
 
         <activity
-            android:name=".gmail.GmailActivity"
-            android:screenOrientation="portrait"
-            android:exported="true">
+            android:name="com.studymint.gmail.GmailActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -40,30 +41,30 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".PdfViewerActivity"
+            android:name="com.studymint.PdfViewerActivity"
             android:exported="false" />
         <activity
             android:name=".views.onetimeinfo.FirstTimeActivity"
-            android:screenOrientation="portrait"
             android:exported="false"
+            android:screenOrientation="portrait"
             android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".views.login.LoginActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustPan">
+        <!--        <activity-->
+        <!--            android:name=".views.login.LoginActivity"-->
+        <!--            android:exported="true"-->
+        <!--            android:windowSoftInputMode="adjustPan">-->
 
-            <!-- <intent-filter> -->
-            <!-- <action android:name="android.intent.action.MAIN" /> -->
+        <!-- <intent-filter> -->
+        <!-- <action android:name="android.intent.action.MAIN" /> -->
 
 
-            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
-            <!-- </intent-filter> -->
-        </activity>
+        <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+        <!-- </intent-filter> -->
+        <!--        </activity>-->
         <activity
             android:name=".views.MainActivity"
             android:exported="true"
-            android:screenOrientation="portrait"
-            android:label="@string/app_name">
+            android:label="@string/app_name"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -75,6 +76,7 @@
                     android:scheme="https" />
             </intent-filter>
         </activity>
+
         <service
             android:name=".notification.FirebaseMessaging"
             android:exported="false">

@@ -21,32 +21,33 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
+                android:layout_marginTop="6.50dp"
                 android:gravity="center"
-                android:layout_marginTop="6.50dp">
+                android:orientation="vertical">
+
                 <TextView
                     android:id="@+id/tvTxt"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:textColor="@color/black"
                     android:layout_marginTop="13.00dp"
                     android:text="Register"
+                    android:textColor="@color/black"
                     android:textSize="30sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
-<!--                <TextView-->
-<!--                    android:layout_gravity="center"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginTop="4dp"-->
-<!--                    android:alpha="0.9"-->
-<!--                    android:textSize="15sp"-->
-<!--                    android:fontFamily="@font/poppins_light"-->
-<!--                    android:text="Register"-->
-<!--                    android:textAlignment="center"-->
-<!--                    android:textAppearance="@style/TextAppearance.MdcTypographyStyles.TitleLarge"-->
-<!--                    android:textColor="@color/black" />-->
+                <!--                <TextView-->
+                <!--                    android:layout_gravity="center"-->
+                <!--                    android:layout_width="wrap_content"-->
+                <!--                    android:layout_height="wrap_content"-->
+                <!--                    android:layout_marginTop="4dp"-->
+                <!--                    android:alpha="0.9"-->
+                <!--                    android:textSize="15sp"-->
+                <!--                    android:fontFamily="@font/poppins_light"-->
+                <!--                    android:text="Register"-->
+                <!--                    android:textAlignment="center"-->
+                <!--                    android:textAppearance="@style/TextAppearance.MdcTypographyStyles.TitleLarge"-->
+                <!--                    android:textColor="@color/black" />-->
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -86,18 +87,20 @@
 
                             <!-- Profile Image and Add Button -->
                             <FrameLayout
-                                android:layout_marginStart="10dp"
                                 android:id="@+id/pic"
                                 android:layout_width="145dp"
                                 android:layout_height="140dp"
                                 android:layout_gravity="center_horizontal"
+                                android:layout_marginStart="10dp"
                                 android:layout_marginBottom="25dp">
+
                                 <ImageView
-                                    android:layout_marginTop="19.50dp"
                                     android:id="@+id/btnImage"
                                     android:layout_width="150dp"
                                     android:layout_height="120dp"
+                                    android:layout_marginTop="19.50dp"
                                     android:src="@drawable/baseline_account_circle_24" />
+
                                 <include
                                     layout="@layout/item_profile"
                                     android:layout_width="wrap_content"
@@ -108,17 +111,17 @@
                             <!-- Profile Name and Verification Status -->
 
                         </LinearLayout>
-                        <TextView
-                            android:layout_marginStart="10dp"
-                            android:id="@+id/mandatory_fields_label"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Mandatory Fields *"
-                            android:textSize="14sp"
-                            android:textColor="@color/black"
-                            android:layout_marginBottom="20dp"
-                            android:layout_marginTop="8dp"
-                            android:fontFamily="sans-serif-medium" />
+                        <!--                        <TextView-->
+                        <!--                            android:layout_marginStart="10dp"-->
+                        <!--                            android:id="@+id/mandatory_fields_label"-->
+                        <!--                            android:layout_width="wrap_content"-->
+                        <!--                            android:layout_height="wrap_content"-->
+                        <!--                            android:text="Mandatory Fields *"-->
+                        <!--                            android:textSize="14sp"-->
+                        <!--                            android:textColor="@color/black"-->
+                        <!--                            android:layout_marginBottom="20dp"-->
+                        <!--                            android:layout_marginTop="8dp"-->
+                        <!--                            android:fontFamily="sans-serif-medium" />-->
                         <!-- First Row: Username and Phone Number -->
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -131,29 +134,30 @@
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:layout_marginHorizontal="6dp"
-                                app:hintTextColor="@color/black"
-                                android:textColorHint="@color/hint"
-                                app:boxStrokeColor="@color/black"
-                                app:cursorColor="@color/black"
                                 android:layout_marginTop="1.30dp"
+                                android:layout_marginBottom="6dp"
+                                android:layout_weight="1"
+                                android:background="@android:color/transparent"
+                                android:textColorHint="@color/hint"
                                 app:boxCornerRadiusBottomEnd="8dp"
+                                app:boxCornerRadiusBottomStart="8dp"
                                 app:boxCornerRadiusTopEnd="8dp"
                                 app:boxCornerRadiusTopStart="8dp"
-                                app:boxCornerRadiusBottomStart="8dp"
-                                android:background="@android:color/transparent"
+                                app:boxStrokeColor="@color/black"
+                                app:cursorColor="@color/black"
                                 app:endIconMode="clear_text"
-                                android:layout_marginBottom="6dp">
+                                app:hintTextColor="@color/black">
+
                                 <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/username"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
+                                    android:drawablePadding="6dp"
+                                    android:hint="Username*"
+                                    android:inputType="text"
                                     android:textColor="@color/black"
                                     android:textColorHint="@color/black"
-                                    android:drawablePadding="6dp"
-                                    android:hint="Your Name"
-                                    android:inputType="text"
                                     android:textSize="12sp" />
                             </com.google.android.material.textfield.TextInputLayout>
 
@@ -162,28 +166,29 @@
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:layout_marginHorizontal="6dp"
-                                app:hintTextColor="@color/black"
-                                app:boxStrokeColor="@color/black"
-                                app:cursorColor="@color/black"
-                                android:textColorHint="@color/hint"
                                 android:layout_marginTop="1.30dp"
+                                android:layout_marginBottom="6dp"
+                                android:layout_weight="1"
+                                android:textColorHint="@color/hint"
                                 app:boxCornerRadiusBottomEnd="8dp"
+                                app:boxCornerRadiusBottomStart="8dp"
                                 app:boxCornerRadiusTopEnd="8dp"
                                 app:boxCornerRadiusTopStart="8dp"
-                                app:boxCornerRadiusBottomStart="8dp"
+                                app:boxStrokeColor="@color/black"
+                                app:cursorColor="@color/black"
                                 app:endIconMode="clear_text"
-                                android:layout_marginBottom="6dp">
+                                app:hintTextColor="@color/black">
+
                                 <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/phone"
                                     android:layout_width="match_parent"
-                                    android:textColor="@color/black"
-                                    android:textColorHint="@color/black"
                                     android:layout_height="wrap_content"
                                     android:drawablePadding="6dp"
-                                    android:hint="Whatsapp Number"
+                                    android:hint="Whatsapp Number*"
                                     android:inputType="number"
+                                    android:textColor="@color/black"
+                                    android:textColorHint="@color/black"
                                     android:textSize="12sp" />
                             </com.google.android.material.textfield.TextInputLayout>
                         </LinearLayout>
@@ -200,28 +205,29 @@
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:layout_marginHorizontal="6dp"
-                                app:hintTextColor="@color/black"
-                                app:boxStrokeColor="@color/black"
-                                app:cursorColor="@color/black"
-                                android:textColorHint="@color/hint"
                                 android:layout_marginTop="1.30dp"
+                                android:layout_marginBottom="6dp"
+                                android:layout_weight="1"
+                                android:textColorHint="@color/hint"
                                 app:boxCornerRadiusBottomEnd="8dp"
+                                app:boxCornerRadiusBottomStart="8dp"
                                 app:boxCornerRadiusTopEnd="8dp"
                                 app:boxCornerRadiusTopStart="8dp"
-                                app:boxCornerRadiusBottomStart="8dp"
+                                app:boxStrokeColor="@color/black"
+                                app:cursorColor="@color/black"
                                 app:endIconMode="clear_text"
-                                android:layout_marginBottom="6dp">
+                                app:hintTextColor="@color/black">
+
                                 <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/domain"
                                     android:layout_width="match_parent"
-                                    android:textColor="@color/black"
-                                    android:textColorHint="@color/black"
                                     android:layout_height="wrap_content"
                                     android:drawablePadding="6dp"
-                                    android:hint="Your domain/sector"
+                                    android:hint="Domain/sector*"
                                     android:inputType="text"
+                                    android:textColor="@color/black"
+                                    android:textColorHint="@color/black"
                                     android:textSize="12sp" />
                             </com.google.android.material.textfield.TextInputLayout>
 
@@ -230,29 +236,30 @@
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:layout_marginHorizontal="6dp"
-                                app:hintTextColor="@color/black"
-                                app:boxStrokeColor="@color/black"
-                                app:cursorColor="@color/black"
-                                android:textColorHint="@color/hint"
                                 android:layout_marginTop="1.30dp"
+                                android:layout_marginBottom="6dp"
+                                android:layout_weight="1"
+                                android:textColorHint="@color/hint"
                                 app:boxCornerRadiusBottomEnd="8dp"
+                                app:boxCornerRadiusBottomStart="8dp"
                                 app:boxCornerRadiusTopEnd="8dp"
                                 app:boxCornerRadiusTopStart="8dp"
-                                app:boxCornerRadiusBottomStart="8dp"
+                                app:boxStrokeColor="@color/black"
+                                app:cursorColor="@color/black"
                                 app:endIconMode="clear_text"
-                                android:layout_marginBottom="6dp">
+                                app:hintTextColor="@color/black">
+
                                 <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/bio"
                                     android:layout_width="match_parent"
-                                    android:textColor="@color/black"
-                                    android:textColorHint="@color/black"
-                                    android:maxLines="1"
                                     android:layout_height="wrap_content"
                                     android:drawablePadding="6dp"
-                                    android:hint="Your designation"
+                                    android:hint="Designation*"
                                     android:inputType="text"
+                                    android:maxLines="1"
+                                    android:textColor="@color/black"
+                                    android:textColorHint="@color/black"
                                     android:textSize="12sp" />
                             </com.google.android.material.textfield.TextInputLayout>
                         </LinearLayout>
@@ -278,115 +285,88 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:padding="8dp">
-                        <TextView
-                            android:layout_marginStart="10dp"
-                            android:id="@+id/optional_fields_label"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Optional Fields"
-                            android:textSize="14sp"
-                            android:textColor="@color/black"
-                            android:layout_marginBottom="20dp"
-                            android:layout_marginTop="8dp"
-                            android:fontFamily="sans-serif-medium" />
-                        <!-- First Row: LinkedIn and About Inputs -->
+
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:orientation="horizontal"
-                            android:weightSum="2">
+                            android:weightSum="1">
 
                             <!-- LinkedIn Input -->
                             <com.google.android.material.textfield.TextInputLayout
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_weight="1"
                                 android:layout_marginHorizontal="6dp"
-                                app:hintTextColor="@color/black"
-                                app:boxStrokeColor="@color/black"
-                                android:textColorHint="@color/hint"
-                                app:cursorColor="@color/black"
                                 android:layout_marginTop="1.30dp"
+                                android:layout_marginBottom="6dp"
+                                android:layout_weight="1"
+                                android:textColorHint="@color/hint"
                                 app:boxCornerRadiusBottomEnd="8dp"
+                                app:boxCornerRadiusBottomStart="8dp"
                                 app:boxCornerRadiusTopEnd="8dp"
                                 app:boxCornerRadiusTopStart="8dp"
-                                app:boxCornerRadiusBottomStart="8dp"
+                                app:boxStrokeColor="@color/black"
+                                app:cursorColor="@color/black"
                                 app:endIconMode="clear_text"
-                                android:layout_marginBottom="6dp">
+                                app:hintTextColor="@color/black">
+
                                 <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/linkedin"
                                     android:layout_width="match_parent"
-                                    android:textColor="@color/black"
-                                    android:textColorHint="@color/black"
                                     android:layout_height="wrap_content"
                                     android:drawablePadding="6dp"
-                                    android:hint="Public Profile Link"
+                                    android:hint="Social Link"
                                     android:inputType="text"
+                                    android:textColor="@color/black"
+                                    android:textColorHint="@color/black"
                                     android:textSize="12sp" />
                             </com.google.android.material.textfield.TextInputLayout>
 
                             <!-- About Input -->
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="100dp"
+                            android:layout_marginTop="5dp"
+                            android:layout_marginBottom="5dp"
+                            android:orientation="horizontal"
+                            android:weightSum="1">
+
                             <com.google.android.material.textfield.TextInputLayout
                                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                                 android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
+                                android:layout_height="match_parent"
                                 android:layout_marginHorizontal="6dp"
-                                app:hintTextColor="@color/black"
-                                app:boxStrokeColor="@color/black"
-                                android:textColorHint="@color/hint"
-                                app:cursorColor="@color/black"
                                 android:layout_marginTop="1.30dp"
+                                android:layout_marginBottom="6dp"
+                                android:layout_weight="1"
+                                android:textColorHint="@color/hint"
                                 app:boxCornerRadiusBottomEnd="8dp"
+                                app:boxCornerRadiusBottomStart="8dp"
                                 app:boxCornerRadiusTopEnd="8dp"
                                 app:boxCornerRadiusTopStart="8dp"
-                                app:boxCornerRadiusBottomStart="8dp"
+                                app:boxStrokeColor="@color/black"
+                                app:cursorColor="@color/black"
                                 app:endIconMode="clear_text"
-                                android:layout_marginBottom="6dp">
+                                app:hintTextColor="@color/black">
+
                                 <com.google.android.material.textfield.TextInputEditText
                                     android:id="@+id/about"
                                     android:layout_width="match_parent"
-                                    android:textColor="@color/black"
-                                    android:textColorHint="@color/black"
-                                    android:layout_height="wrap_content"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="start"
                                     android:drawablePadding="6dp"
+                                    android:gravity="start"
                                     android:hint="Profile Bio"
                                     android:inputType="text"
+                                    android:textColor="@color/black"
+                                    android:textColorHint="@color/black"
                                     android:textSize="12sp" />
                             </com.google.android.material.textfield.TextInputLayout>
                         </LinearLayout>
-
-                        <!-- Second Row: UPI Input -->
-                        <com.google.android.material.textfield.TextInputLayout
-                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="10dp"
-                            app:hintTextColor="@color/black"
-                            app:boxStrokeColor="@color/black"
-                            android:textColorHint="@color/hint"
-                            app:cursorColor="@color/black"
-                            android:layout_marginTop="1.30dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:endIconMode="clear_text"
-
-                            android:layout_marginBottom="6dp">
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/upi"
-                                android:layout_width="match_parent"
-                                android:textColor="@color/black"
-                                android:textColorHint="@color/black"
-                                android:layout_height="wrap_content"
-                                android:drawablePadding="6dp"
-                                android:imeOptions="normal"
-                                android:hint="Enter UPI-ID (Optional)"
-                                android:inputType="text"
-                                android:textSize="12sp" />
-                        </com.google.android.material.textfield.TextInputLayout>
 
                     </LinearLayout>
 
@@ -405,8 +385,7 @@
                     android:text="Save"
                     android:textAllCaps="false"
                     android:textColor="@color/primary_font_color"
-                    app:cornerRadius="10.40dp"
-            />
+                    app:cornerRadius="10.40dp" />
 
 
                 <!-- Save Button -->
@@ -414,11 +393,11 @@
             </LinearLayout>
 
             <FrameLayout
-                android:visibility="gone"
                 android:id="@+id/progressLayout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center">
+                android:layout_gravity="center"
+                android:visibility="gone">
 
                 <include layout="@layout/progress_dialog" />
             </FrameLayout>

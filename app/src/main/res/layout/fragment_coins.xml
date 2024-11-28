@@ -1,24 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/white"
     android:orientation="vertical"
-    tools:context=".coins.CoinsFragment">
+    tools:context="com.studymint.coins.CoinsFragment">
+
     <androidx.appcompat.widget.Toolbar
 
         android:id="@+id/OTPFragment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/greenblue"
-        app:titleTextColor="@color/primary_font_color"
-        app:title="Redeem Coins"
-        app:navigationIcon="@drawable/baseline_arrow_back_24"
-        app:layout_constraintStart_toStartOf="parent"
+        android:fontFamily="@font/poppins_light"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/baseline_arrow_back_24"
+        app:title="Redeem Coins"
+        app:titleTextColor="@color/primary_font_color" />
+
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -29,30 +32,30 @@
 
 
         <LinearLayout
-            android:background="@color/white"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/white"
             android:orientation="vertical"
             android:padding="15dp">
 
             <androidx.cardview.widget.CardView
-                android:foregroundGravity="center"
                 android:layout_width="95dp"
                 android:layout_height="95dp"
-                android:layout_marginStart="@dimen/_5sdp"
                 android:layout_gravity="center"
+                android:layout_marginStart="@dimen/_5sdp"
                 android:elevation="12dp"
+                android:foregroundGravity="center"
                 android:innerRadius="0dp"
                 app:cardCornerRadius="50dp">
 
                 <ImageView
                     android:id="@+id/ivAvatar"
                     android:layout_width="match_parent"
-                    android:layout_gravity="center"
-                    android:foregroundGravity="center"
                     android:layout_height="match_parent"
                     android:layout_alignParentTop="true"
-                    android:src="@drawable/coin">
+                    android:layout_gravity="center"
+                    android:foregroundGravity="center"
+                    android:src="@drawable/coin_pic">
 
                 </ImageView>
             </androidx.cardview.widget.CardView>
@@ -69,32 +72,35 @@
                     android:id="@+id/tvUserName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
+                    android:fontFamily="@font/poppins_semi_bold"
                     android:gravity="center"
                     android:text="Payment Adjusted Coins"
                     android:textColor="@color/black"
                     android:textSize="20sp" />
+
                 <LinearLayout
+                    android:id="@+id/imageView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
->
-                <TextView
-                    android:id="@+id/earn"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="100"
-                    android:textColor="@color/black"
-                    android:textSize="15sp" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/earn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:gravity="center"
+                        android:text="100"
+                        android:textColor="@color/black"
+                        android:textSize="22sp" />
+
                     <ImageView
-                        android:id="@+id/imageView"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
+
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:layout_marginBottom="1dp"
                         android:layout_marginStart="4dp"
+                        android:layout_marginBottom="1dp"
                         android:src="@drawable/baseline_info_outline_24_single" />
                 </LinearLayout>
 
@@ -122,9 +128,9 @@
 
 
         <LinearLayout
-            android:background="@color/white"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/white"
             android:orientation="vertical">
 
             <LinearLayout
@@ -138,16 +144,16 @@
 
                 <ImageView
                     android:id="@+id/eligible"
-                    android:src="@drawable/baseline_info_outline_24"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:layout_margin="8dp" />
+                    android:layout_margin="8dp"
+                    android:src="@drawable/baseline_info_outline_24" />
 
                 <TextView
                     android:id="@+id/eligibility"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_regular"
+                    android:fontFamily="@font/poppins_light"
                     android:padding="8dp"
                     android:text="Eligibility"
                     android:textColor="@color/black" />
@@ -155,33 +161,33 @@
 
             </LinearLayout>
 
-<!--            <LinearLayout-->
-<!--                android:id="@+id/btnReportBug"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:background="?android:attr/selectableItemBackground"-->
-<!--                android:clickable="true"-->
-<!--                android:focusable="true"-->
-<!--                android:orientation="horizontal"-->
-<!--                android:padding="8dp">-->
+            <!--            <LinearLayout-->
+            <!--                android:id="@+id/btnReportBug"-->
+            <!--                android:layout_width="match_parent"-->
+            <!--                android:layout_height="wrap_content"-->
+            <!--                android:background="?android:attr/selectableItemBackground"-->
+            <!--                android:clickable="true"-->
+            <!--                android:focusable="true"-->
+            <!--                android:orientation="horizontal"-->
+            <!--                android:padding="8dp">-->
 
-<!--                <ImageView-->
-<!--                    android:layout_width="24dp"-->
-<!--                    android:layout_height="24dp"-->
-<!--                    android:layout_margin="8dp"-->
-<!--                    android:src="@drawable/ic_bug"-->
-<!--                    app:tint="@color/black" />-->
+            <!--                <ImageView-->
+            <!--                    android:layout_width="24dp"-->
+            <!--                    android:layout_height="24dp"-->
+            <!--                    android:layout_margin="8dp"-->
+            <!--                    android:src="@drawable/ic_bug"-->
+            <!--                    app:tint="@color/black" />-->
 
-<!--                <TextView-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:fontFamily="@font/poppins_regular"-->
-<!--                    android:padding="8dp"-->
-<!--                    android:text="Report Bug"-->
-<!--                    android:textColor="@color/black" />-->
+            <!--                <TextView-->
+            <!--                    android:layout_width="wrap_content"-->
+            <!--                    android:layout_height="wrap_content"-->
+            <!--                    android:fontFamily="@font/poppins_regular"-->
+            <!--                    android:padding="8dp"-->
+            <!--                    android:text="Report Bug"-->
+            <!--                    android:textColor="@color/black" />-->
 
 
-<!--            </LinearLayout>-->
+            <!--            </LinearLayout>-->
 
             <LinearLayout
                 android:id="@+id/btnViewSourceCode"
@@ -194,16 +200,16 @@
 
                 <ImageView
                     android:id="@+id/transaction"
-                    android:src="@drawable/baseline_info_outline_24"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:layout_margin="8dp" />
+                    android:layout_margin="8dp"
+                    android:src="@drawable/baseline_info_outline_24" />
 
                 <TextView
                     android:id="@+id/transac"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_regular"
+                    android:fontFamily="@font/poppins_light"
                     android:padding="8dp"
                     android:text="Transaction Status"
                     android:textColor="@color/black" />
@@ -211,34 +217,7 @@
 
             </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/btnLogout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                android:orientation="horizontal"
-                android:padding="8dp">
 
-                <ImageView
-                    android:id="@+id/upiId"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_margin="8dp"
-                    android:src="@drawable/baseline_info_outline_24"
-                     />
-
-                <TextView
-                    android:id="@+id/upi"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_regular"
-                    android:padding="8dp"
-                    android:text="UPI-ID"
-                    android:textColor="#F44336" />
-
-
-            </LinearLayout>
             <LinearLayout
                 android:id="@+id/redeem"
                 android:layout_width="match_parent"
@@ -253,13 +232,12 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_margin="8dp"
-                    android:src="@drawable/baseline_info_outline_24"
-                     />
+                    android:src="@drawable/baseline_info_outline_24" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_regular"
+                    android:fontFamily="@font/poppins_light"
                     android:padding="8dp"
                     android:text="Click To Redeem Coins"
                     android:textColor="@color/teal_700" />

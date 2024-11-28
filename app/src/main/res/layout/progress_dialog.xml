@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:cardElevation="10.40dp"
-    app:cardCornerRadius="13.00dp"
+    android:layout_margin="32.50dp"
     android:background="@color/white"
     android:backgroundTint="@color/white"
-    android:layout_margin="32.50dp"
-    >
+    app:cardCornerRadius="13.00dp"
+    app:cardElevation="10.40dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -20,7 +19,7 @@
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:indeterminateTint="@color/purple_700"
+            android:indeterminateTint="@color/primary_font_color"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -30,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Loading"
-            android:textColor="@color/purple_700"
+            android:textColor="@color/primary_font_color"
             android:textSize="16.60sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"

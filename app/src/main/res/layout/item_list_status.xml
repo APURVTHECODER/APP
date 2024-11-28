@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_margin="@dimen/_5sdp"
-    app:cardCornerRadius="@dimen/_5sdp"
     android:backgroundTint="@color/white"
     android:elevation="@dimen/_15sdp"
+    app:cardCornerRadius="@dimen/_5sdp"
     app:cardElevation="@dimen/_5sdp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -18,14 +18,15 @@
             android:id="@+id/cvProduct"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
             android:layout_margin="13.00dp"
+            android:gravity="center"
             android:orientation="horizontal"
             android:weightSum="3"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -47,25 +48,28 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:ellipsize="end"
+                        android:fontFamily="@font/poppins_semi_bold"
                         android:maxLines="1"
                         android:text="Title"
-                        android:textColor="#808080"
+                        android:textColor="@color/black"
                         android:textSize="17.00sp" />
 
                     <TextView
                         android:id="@+id/tvStatus"
                         android:layout_width="170dp"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
                         android:layout_weight="1"
-                        android:padding="@dimen/_10sdp"
                         android:background="@drawable/rounded_button"
                         android:ellipsize="end"
+                        android:fontFamily="@font/poppins_light"
+                        android:gravity="center"
                         android:maxLines="1"
+                        android:padding="@dimen/_10sdp"
                         android:text="Approved"
                         android:textColor="@color/primary_font_color"
                         android:textSize="12.00sp" />
                 </LinearLayout>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -78,59 +82,63 @@
                         android:id="@+id/tvDesc"
                         android:layout_width="150dp"
                         android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:layout_marginEnd="30dp"
                         android:layout_weight="0.75"
                         android:ellipsize="end"
+                        android:fontFamily="@font/poppins_semi_bold"
                         android:maxLines="2"
                         android:text="Description"
-                        android:layout_gravity="end"
                         android:textColor="@color/black"
-                        android:textSize="15.00sp"
-                        android:layout_marginEnd="30dp"/>
-<!--                    <ImageView-->
-<!--                        android:id="@+id/tvEdit"-->
-<!--                        android:layout_width="wrap_content"-->
-<!--                        android:layout_height="wrap_content"-->
-<!--                        android:gravity="start"-->
-<!--                        android:textColor="@color/white"-->
-<!--                        android:textSize="19.50sp"-->
-<!--                        android:layout_marginEnd="20dp"-->
-<!--                        android:src="@drawable/baseline_edit_24"/>-->
+                        android:textSize="15.00sp" />
+                    <!--                    <ImageView-->
+                    <!--                        android:id="@+id/tvEdit"-->
+                    <!--                        android:layout_width="wrap_content"-->
+                    <!--                        android:layout_height="wrap_content"-->
+                    <!--                        android:gravity="start"-->
+                    <!--                        android:textColor="@color/white"-->
+                    <!--                        android:textSize="19.50sp"-->
+                    <!--                        android:layout_marginEnd="20dp"-->
+                    <!--                        android:src="@drawable/baseline_edit_24"/>-->
                     <ImageView
                         android:id="@+id/shareButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textColor="@color/white"
-                        android:textSize="19.50sp"
                         android:layout_marginEnd="17dp"
-                        android:src="@drawable/baseline_share_24"/>
+                        android:gravity="center"
+                        android:src="@drawable/baseline_share_24"
+                        android:textColor="@color/white"
+                        android:textSize="19.50sp" />
+
                     <ImageView
                         android:id="@+id/tvInfo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textColor="@color/white"
-                        android:textSize="19.50sp"
                         android:layout_marginEnd="17dp"
-                        android:src="@drawable/baseline_info_outline_24"/>
+                        android:gravity="center"
+                        android:src="@drawable/baseline_info_outline_24"
+                        android:textColor="@color/white"
+                        android:textSize="19.50sp" />
+
                     <ImageView
                         android:id="@+id/watch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textColor="@color/white"
-                        android:textSize="19.50sp"
                         android:layout_marginEnd="17dp"
-                        android:src="@drawable/baseline_remove_red_eye_24_new"/>
+                        android:gravity="center"
+                        android:src="@drawable/baseline_remove_red_eye_24_new"
+                        android:textColor="@color/white"
+                        android:textSize="19.50sp" />
+
                     <ImageView
                         android:id="@+id/delete"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textColor="@color/white"
-                        android:textSize="19.50sp"
                         android:layout_marginEnd="17dp"
-                        android:src="@drawable/baseline_delete_forever_24"/>
+                        android:gravity="center"
+                        android:src="@drawable/baseline_delete_forever_24"
+                        android:textColor="@color/white"
+                        android:textSize="19.50sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

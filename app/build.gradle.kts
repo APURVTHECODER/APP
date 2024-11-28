@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.salostop"
+    namespace = "com.studymint"
     compileSdk = 34
     packagingOptions {
         exclude("META-INF/DEPENDENCIES")
@@ -24,7 +24,7 @@ android {
         isAbortOnError = false
     }
     defaultConfig {
-        applicationId = "com.example.salostop"
+        applicationId = "com.studymint"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -93,9 +93,6 @@ dependencies {
     implementation("com.github.mhiew:android-pdf-viewer:3.2.0-beta.1")
 
 
-
-
-
     //Firebase
     implementation(platform("com.google.firebase:firebase-bom:32.0.0")) // Use the latest BOM version
 
@@ -114,4 +111,7 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("com.google.auth:google-auth-library-oauth2-http:1.19.0")
+
+
+    implementation("com.facebook.shimmer:shimmer:0.5.0")
 }

@@ -8,8 +8,8 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.example.salostop" />
-                  <option name="mobileSdkAppId" value="1:831838121830:android:eaa378c146309fb130a2a7" />
+                  <option name="appId" value="com.studymint" />
+                  <option name="mobileSdkAppId" value="1:831838121830:android:aec1f6d385f5cd3c30a2a7" />
                   <option name="projectId" value="monetizemynotes" />
                   <option name="projectNumber" value="831838121830" />
                 </ConnectionSetting>

@@ -6,6 +6,6 @@
 
     <fragment
         android:id="@+id/gmailFragment"
-        android:name="com.example.salostop.gmail.GmailFragment"
+        android:name="com.studymint.gmail.GmailFragment"
         android:label="GmailFragment" />
 </navigation>

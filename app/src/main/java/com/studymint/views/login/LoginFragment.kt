@@ -1,0 +1,92 @@
+package com.example.salostop.views.login
+
+import android.app.AlertDialog
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.studymint.R
+import com.studymint.Utils
+import com.studymint.databinding.FragmentLoginBinding
+
+
+class LoginFragment : Fragment() {
+    private lateinit var binding: FragmentLoginBinding
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = FragmentLoginBinding.inflate(layoutInflater)
+        getUserNumber()
+        onContinueButtonClick()
+        setupTermsClickListener()
+        return binding.root
+    }
+
+    private fun setupTermsClickListener() {
+        binding.termsTextView.setOnClickListener {
+            showTermsDialog() // Show the dialog when terms are clicked
+        }
+    }
+
+    private fun showTermsDialog() {
+        val termsText = "Your terms and conditions go here."
+        AlertDialog.Builder(requireContext())
+            .setTitle("Terms and Conditions")
+            .setMessage(termsText)
+            .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
+            .create()
+            .show()
+    }
+
+    private fun onContinueButtonClick() {
+        binding.btnContinue.setOnClickListener {
+            val number = binding.etUserNumber.text.toString()
+            if (number.isEmpty() || number.length != 10) {
+                Utils.showToast(requireContext(), "Please enter valid phone number")
+            } else {
+                val bundle = Bundle()
+                bundle.putString("number", number)
+                findNavController().navigate(R.id.action_loginFragment_to_otpFragment, bundle)
+            }
+        }
+    }
+
+    private fun getUserNumber() {
+        binding.etUserNumber.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(number: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                val len = number?.length
+                if (len == 10) {
+                    binding.btnContinue.setBackgroundColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.teal_700
+                        )
+                    )
+                } else {
+                    binding.btnContinue.setBackgroundColor(
+                        ContextCompat.getColor(
+                            requireContext(),
+                            R.color.grey
+                        )
+                    )
+                }
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+
+            }
+        })
+    }
+
+
+}
