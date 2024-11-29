@@ -117,39 +117,27 @@ class NotificationsFragment : Fragment() {
                 .setCancelable(false) // Make it non-cancelable so user cannot dismiss it without taking an action
                 .setPositiveButton("Yes") { dialogInterface, which ->
                     // When user clicks "Yes", continue with account deletion
-
+                    binding.progressBar.visibility = View.VISIBLE
                     val userUid = dummy.uid // Assuming you have the user's UID stored
-                    Utils.showToast(requireContext(), dummy.uid)
-                    // First, delete the user's profile data and files
-//                    viewModelDel.deleteUserAccount(userUid) { success ->
-//                        if (success) {
-//                            // Successfully deleted user's profile
-//                            Log.d("Delete", "User account and profile data deleted successfully.")
-//                        } else {
-//                            // Handle failure
-//                            Log.e("Delete", "Failed to delete user data.")
-//                        }
-//                    }
-//                    viewModelDel.deleteUserNotes(userUid) { success ->
-//                        if (success) {
-//                            // Successfully deleted user's profile
-//                            Log.d("Delete", "User account and profile data deleted successfully.")
-//                        } else {
-//                            // Handle failure
-//                            Log.e("Delete", "Failed to delete user data.")
-//                        }
-//                    }
-                    viewModelDel.deleteUserBugs(userUid) { isSuccess ->
-                        if (isSuccess) {
-                            Log.d(
-                                "DeleteUserFolder",
-                                "User's folder deleted successfully from Firebase Storage."
-                            )
+
+
+                    // Call the chain of deletions in one function
+                    viewModelDel.deleteUserDataChain(userUid) { success ->
+                        if (success) {
+                            binding.progressBar.visibility = View.GONE
+//                            Utils.showToast(requireContext(), dummy.uid)
+                            viewModelAuth.logout(requireContext())
+                            navigateToLogin()
+                            Log.d("Delete", "User account and all data deleted successfully.")
+
+                            // Perform logout and navigate to login screen
+                            // Example: FirebaseAuth.getInstance().signOut()
+                            // Navigation to login screen
+                            // Navigate to login activity or fragment
+                            // Example: navigateToLoginScreen()
                         } else {
-                            Log.e(
-                                "DeleteUserFolder",
-                                "Failed to delete user's folder from Firebase Storage."
-                            )
+//                            Utils.showToast(requireContext(), "fail")
+                            Log.e("Delete", "Failed to delete user data.")
                         }
                     }
                 }
@@ -157,7 +145,6 @@ class NotificationsFragment : Fragment() {
                     // When user clicks "No", simply dismiss the dialog
                     dialogInterface.dismiss()
                 }
-                // Show the dialog
                 .create()
 
             // After the dialog is shown, we can modify the button colors
