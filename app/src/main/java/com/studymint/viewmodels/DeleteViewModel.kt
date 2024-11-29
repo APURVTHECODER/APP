@@ -15,6 +15,61 @@ class DeleteViewModel : ViewModel() {
     private val userDatabaseRefRedeem = FirebaseDatabase.getInstance().getReference("Redeems")
     private val userDatabaseRefBug = FirebaseDatabase.getInstance().getReference("Bugs")
 
+
+    fun deleteUserDataChain(userUid: String, callback: (Boolean) -> Unit) {
+        deleteUserNotes(userUid) { isNotesDeleted ->
+            if (isNotesDeleted) {
+                // Step 2: Delete user redeems
+                deleteUserRedeems(userUid) { isRedeemsDeleted ->
+                    if (isRedeemsDeleted) {
+                        // Step 3: Delete user bugs
+                        deleteUserBugs(userUid) { isBugsDeleted ->
+                            if (isBugsDeleted) {
+                                // Step 4: Delete user folder from Firebase Storage
+                                deleteUserFolderFromStorage(userUid) { isFolderDeleted ->
+                                    if (isFolderDeleted) {
+                                        // Step 5: Delete user metadata (profile)
+                                        deleteUserMetadata(userUid) { isMetadataDeleted ->
+                                            if (isMetadataDeleted) {
+                                                Log.d(
+                                                    "DeleteUserDataChain",
+                                                    "User data deleted successfully."
+                                                )
+                                                callback(true) // All deletions were successful
+                                            } else {
+                                                Log.e(
+                                                    "DeleteUserDataChain",
+                                                    "Failed to delete user metadata."
+                                                )
+                                                callback(false) // Metadata deletion failed
+                                            }
+                                        }
+                                    } else {
+                                        Log.e(
+                                            "DeleteUserDataChain",
+                                            "Failed to delete user folder from Firebase Storage."
+                                        )
+                                        callback(false) // Folder deletion failed
+                                    }
+                                }
+                            } else {
+                                Log.e("DeleteUserDataChain", "Failed to delete user bugs.")
+                                callback(false) // Bugs deletion failed
+                            }
+                        }
+                    } else {
+                        Log.e("DeleteUserDataChain", "Failed to delete user redeems.")
+                        callback(false) // Redeems deletion failed
+                    }
+                }
+            } else {
+                Log.e("DeleteUserDataChain", "Failed to delete user notes.")
+                callback(false) // Notes deletion failed
+            }
+        }
+    }
+
+
     // Function to delete the user's notes from Firebase Realtime Database
 // Function to delete the user's notes (entire UID and all associated nids) from Firebase Realtime Database
     fun deleteUserNotes(userUid: String, callback: (Boolean) -> Unit) {
