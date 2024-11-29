@@ -44,7 +44,7 @@ class RedeemViewModel : ViewModel() {
         )
 
         // Reference to the "Redeems" node in the Realtime Database
-        val reference = database.getReference("Redeems").child(Id).child(name)
+        val reference = database.getReference("Redeems").child(Id)
 
         // Save the redeem request object to the database
         reference.setValue(redeemRequest)

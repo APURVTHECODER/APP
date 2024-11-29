@@ -161,12 +161,12 @@
                 android:layout_gravity="center"
                 android:background="@color/white"
                 android:orientation="vertical"
-                android:paddingBottom="@dimen/_50sdp">
+                android:paddingBottom="65dp">
                 <!-- CardView for 'Reference' Section -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/reference"
                     android:layout_width="match_parent"
-                    android:layout_height="130dp"
+                    android:layout_height="120dp"
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="20dp"
@@ -456,7 +456,7 @@
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardViewContainer"
                     android:layout_width="match_parent"
-                    android:layout_height="160dp"
+                    android:layout_height="180dp"
                     android:layout_gravity="center"
                     android:layout_marginStart="15dp"
                     android:layout_marginEnd="15dp"
@@ -535,7 +535,7 @@
                                 android:layout_height="28dp"
                                 android:layout_gravity="center"
                                 android:padding="@dimen/_3sdp"
-                                android:src="@drawable/baseline_bug_report_24" />
+                                android:src="@drawable/baseline_report_24" />
 
                             <TextView
 
@@ -544,7 +544,7 @@
                                 android:layout_gravity="center"
                                 android:fontFamily="@font/poppins_light"
                                 android:paddingLeft="5dp"
-                                android:text="Report Bug"
+                                android:text="Report"
                                 android:textColor="@color/black"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />
@@ -579,6 +579,40 @@
                                 android:fontFamily="@font/poppins_light"
                                 android:paddingLeft="5dp"
                                 android:text="Log Out"
+                                android:textColor="@color/black"
+                                android:textSize="14sp"
+                                android:textStyle="normal" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="300dp"
+                            android:layout_height="1dp"
+                            android:layout_gravity="center"
+                            android:background="@color/lightGrey" />
+
+                        <LinearLayout
+                            android:id="@+id/deleteAccount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:orientation="horizontal"
+                            android:paddingBottom="3dp">
+
+                            <ImageView
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:padding="@dimen/_3sdp"
+                                android:src="@drawable/baseline_delete_24" />
+
+                            <TextView
+                                android:id="@+id/deleteText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:fontFamily="@font/poppins_light"
+                                android:paddingLeft="5dp"
+                                android:text="Delete Account"
                                 android:textColor="@color/black"
                                 android:textSize="14sp"
                                 android:textStyle="normal" />

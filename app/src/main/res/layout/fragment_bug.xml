@@ -52,7 +52,7 @@
         android:background="@color/greenblue"
         android:fontFamily="@font/poppins_semi_bold"
         app:navigationIcon="@drawable/baseline_arrow_back_24"
-        app:title="Report Bug"
+        app:title="Report"
         app:titleTextColor="@color/primary_font_color" />
 
 
@@ -139,7 +139,7 @@
                     android:layout_height="wrap_content"
                     android:drawablePadding="9.10dp"
                     android:fontFamily="@font/poppins_light"
-                    android:hint="Bug Title *"
+                    android:hint="Report a Bug or Inappropriate Content*"
                     android:inputType="text"
                     android:textColor="@color/black" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -184,7 +184,7 @@
                     android:drawablePadding="9.10dp"
                     android:fontFamily="@font/poppins_light"
                     android:gravity="top|start"
-                    android:hint="Explain the bug *"
+                    android:hint="Explain *"
                     android:inputType="textMultiLine"
                     android:scrollbars="vertical"
                     android:textColor="@color/black" />

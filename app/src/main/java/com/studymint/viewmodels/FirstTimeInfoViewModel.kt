@@ -34,7 +34,7 @@ class FirstTimeInfoViewModel : ViewModel() {
         transaction: String,
         verificationStatus: String
     ): Task<Uri> {
-        val imageRef = storageRef.child("/uploads/$userUid.jpg")
+        val imageRef = storageRef.child("/uploads/$userUid/$userUid.jpg")
 
         return imageRef.putFile(uri).continueWithTask { task ->
             if (!task.isSuccessful) {

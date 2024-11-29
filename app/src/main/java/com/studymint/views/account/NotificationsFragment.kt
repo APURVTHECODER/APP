@@ -36,6 +36,7 @@ import com.studymint.notification.Notification
 import com.studymint.notification.NotificationApi
 import com.studymint.notification.NotificationData
 import com.studymint.viewmodels.AuthViewModel
+import com.studymint.viewmodels.DeleteViewModel
 import com.studymint.viewmodels.NotificationsViewModel
 import com.studymint.views.MainActivity
 import com.studymint.views.onetimeinfo.FirstTimeActivityEdit
@@ -46,8 +47,11 @@ class NotificationsFragment : Fragment() {
 
     private lateinit var binding: FragmentNotificationsBinding
     private lateinit var viewModel: NotificationsViewModel
+
+    //    private lateinit var delviewModel: DeleteViewModel
     private lateinit var token: String// Store selected image URI
     private val viewModelAuth: AuthViewModel by viewModels()
+    private val viewModelDel: DeleteViewModel by viewModels()
     private lateinit var dummy: User
     private val selectedImage =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
@@ -91,6 +95,7 @@ class NotificationsFragment : Fragment() {
         observeUserProfile()
         setupLogoutButton() // Set up the logout button
         onMyUploadsClick()
+        deleteAccount()
         setupRedeemCoin()
         setupVerifyInfo()
         editInfo()
@@ -102,6 +107,70 @@ class NotificationsFragment : Fragment() {
         setStatusBarColor()
         return binding.root
     }
+
+    private fun deleteAccount() {
+        binding.deleteAccount.setOnClickListener {
+            // Show the confirmation dialog first
+            val dialog = MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Warning") // Title of the dialog
+                .setMessage("All your personal data, including uploaded files, will be permanently deleted and cannot be restored. Do you want to proceed?") // Message of the dialog
+                .setCancelable(false) // Make it non-cancelable so user cannot dismiss it without taking an action
+                .setPositiveButton("Yes") { dialogInterface, which ->
+                    // When user clicks "Yes", continue with account deletion
+
+                    val userUid = dummy.uid // Assuming you have the user's UID stored
+                    Utils.showToast(requireContext(), dummy.uid)
+                    // First, delete the user's profile data and files
+//                    viewModelDel.deleteUserAccount(userUid) { success ->
+//                        if (success) {
+//                            // Successfully deleted user's profile
+//                            Log.d("Delete", "User account and profile data deleted successfully.")
+//                        } else {
+//                            // Handle failure
+//                            Log.e("Delete", "Failed to delete user data.")
+//                        }
+//                    }
+//                    viewModelDel.deleteUserNotes(userUid) { success ->
+//                        if (success) {
+//                            // Successfully deleted user's profile
+//                            Log.d("Delete", "User account and profile data deleted successfully.")
+//                        } else {
+//                            // Handle failure
+//                            Log.e("Delete", "Failed to delete user data.")
+//                        }
+//                    }
+                    viewModelDel.deleteUserBugs(userUid) { isSuccess ->
+                        if (isSuccess) {
+                            Log.d(
+                                "DeleteUserFolder",
+                                "User's folder deleted successfully from Firebase Storage."
+                            )
+                        } else {
+                            Log.e(
+                                "DeleteUserFolder",
+                                "Failed to delete user's folder from Firebase Storage."
+                            )
+                        }
+                    }
+                }
+                .setNegativeButton("No") { dialogInterface, which ->
+                    // When user clicks "No", simply dismiss the dialog
+                    dialogInterface.dismiss()
+                }
+                // Show the dialog
+                .create()
+
+            // After the dialog is shown, we can modify the button colors
+            dialog.show()
+
+            // Now we access the buttons and set their colors
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setTextColor(ContextCompat.getColor(requireContext(), R.color.teal))
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                .setTextColor(ContextCompat.getColor(requireContext(), R.color.red))
+        }
+    }
+
 
     private fun hideShimmerEffect() {
         // Hide shimmer effect and show content after loading
