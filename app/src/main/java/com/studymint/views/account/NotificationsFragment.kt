@@ -2,6 +2,7 @@ package com.studymint.views.account
 
 
 import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -25,7 +26,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.firebase.auth.FirebaseAuth
 import com.studymint.R
 import com.studymint.Utils
 import com.studymint.databinding.FragmentNotificationsBinding
@@ -42,6 +46,7 @@ import com.studymint.views.MainActivity
 import com.studymint.views.onetimeinfo.FirstTimeActivityEdit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.io.File
 
 class NotificationsFragment : Fragment() {
 
@@ -120,23 +125,48 @@ class NotificationsFragment : Fragment() {
                     binding.progressBar.visibility = View.VISIBLE
                     val userUid = dummy.uid // Assuming you have the user's UID stored
 
-
                     // Call the chain of deletions in one function
                     viewModelDel.deleteUserDataChain(userUid) { success ->
                         if (success) {
                             binding.progressBar.visibility = View.GONE
-//                            Utils.showToast(requireContext(), dummy.uid)
-                            viewModelAuth.logout(requireContext())
-                            navigateToLogin()
-                            Log.d("Delete", "User account and all data deleted successfully.")
 
-                            // Perform logout and navigate to login screen
-                            // Example: FirebaseAuth.getInstance().signOut()
-                            // Navigation to login screen
-                            // Navigate to login activity or fragment
-                            // Example: navigateToLoginScreen()
+                            // Clear SharedPreferences (local data)
+                            val sharedPreferences = requireContext().getSharedPreferences(
+                                "appPrefs",
+                                Context.MODE_PRIVATE
+                            )
+                            sharedPreferences.edit().clear().apply()
+
+                            // Sign out from Firebase
+                            FirebaseAuth.getInstance().signOut()
+                            val gso =
+                                GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                                    .requestIdToken(requireContext().getString(R.string.default_web_client_id))
+                                    .requestEmail()
+                                    .build()
+                            // Clear Google Sign-In
+                            val googleSignInClient = GoogleSignIn.getClient(requireContext(), gso)
+                            googleSignInClient.signOut().addOnCompleteListener {
+                                // Clear app cache
+                                val cacheDir = requireContext().cacheDir
+                                if (cacheDir.isDirectory) {
+                                    val children = cacheDir.list()
+                                    for (child in children!!) {
+                                        val file = File(cacheDir, child)
+                                        file.delete()
+                                    }
+                                }
+
+                                // Reset the activity stack and navigate to login
+                                val intent = Intent(requireContext(), GmailActivity::class.java)
+                                intent.flags =
+                                    Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                startActivity(intent)
+                                activity?.finish() // Finish the current activity
+
+                                Log.d("Delete", "User account and all data deleted successfully.")
+                            }
                         } else {
-//                            Utils.showToast(requireContext(), "fail")
                             Log.e("Delete", "Failed to delete user data.")
                         }
                     }
@@ -147,7 +177,6 @@ class NotificationsFragment : Fragment() {
                 }
                 .create()
 
-            // After the dialog is shown, we can modify the button colors
             dialog.show()
 
             // Now we access the buttons and set their colors
@@ -451,9 +480,40 @@ class NotificationsFragment : Fragment() {
 
     private fun navigateToLogin() {
         // Start the LoginActivity
-        val intent = Intent(requireActivity(), GmailActivity::class.java)
-        startActivity(intent)
-        requireActivity().finish() // Optionally finish the current activity
+        val sharedPreferences = requireContext().getSharedPreferences(
+            "appPrefs",
+            Context.MODE_PRIVATE
+        )
+        sharedPreferences.edit().clear().apply()
+
+        // Sign out from Firebase
+        FirebaseAuth.getInstance().signOut()
+        val gso =
+            GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(requireContext().getString(R.string.default_web_client_id))
+                .requestEmail()
+                .build()
+        // Clear Google Sign-In
+        val googleSignInClient = GoogleSignIn.getClient(requireContext(), gso)
+        googleSignInClient.signOut().addOnCompleteListener {
+            // Clear app cache
+            val cacheDir = requireContext().cacheDir
+            if (cacheDir.isDirectory) {
+                val children = cacheDir.list()
+                for (child in children!!) {
+                    val file = File(cacheDir, child)
+                    file.delete()
+                }
+            }
+
+            // Reset the activity stack and navigate to login
+            val intent = Intent(requireContext(), GmailActivity::class.java)
+            intent.flags =
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            activity?.finish() // Finish the current activity
+
+        }
     }
 
     private fun observeUserProfile() {
